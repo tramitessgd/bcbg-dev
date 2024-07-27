@@ -1,0 +1,14 @@
+server:
+  port: 8888
+spring:
+  application:
+    name: config-server
+  cloud:
+    config:
+      server:
+        git:
+          uri: https://github.com/tramitessgd/bcbg-config.git
+          skipSslValidation: true
+          default-label: main
+          username: tramitessgd
+          password: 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

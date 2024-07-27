@@ -1,0 +1,11 @@
+server:
+  port: 8716
+
+spring:
+  application:
+    name: MEDIA-SERVICES  #-> SERVICE ID
+  profiles:
+    #active: test
+    #active: prod
+    active: dev
+    #active: test

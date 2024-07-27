@@ -1,0 +1,28 @@
+https://kifarunix.com/enable-authentication-on-mongodb/
+mongo --port 27017
+
+use admin
+ 
+db.createUser(
+  {
+    user: "origami-docs",
+    pwd: "Xr0Jhqlojm@H3Bd",
+    roles: [ { role: "userAdminAnyDatabase", db: "admin" }, "readWriteAnyDatabase" ]
+  }
+)
+
+---------Produccion----------
+db.createUser(
+  {
+    user: "origami-docs",
+    pwd: "oRD$Fq@i5jE87he",
+    roles: [ { role: "userAdminAnyDatabase", db: "admin" }, "readWriteAnyDatabase" ]
+  }
+)
+
+
+quit ()
+
+mongodump  --db origami-docs  --out C:\Users\administrador.BCBG1\Documents\origami-docs --username origami-docs --password oRD$Fq@i5jE87he
+
+mongorestore --db origami-docs --verbose C:\Users\administrador.BCBG1\Documents\origami-docs --username origami-docs --password oRD$Fq@i5jE87he

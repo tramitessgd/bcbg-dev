@@ -1,0 +1,41 @@
+app:
+  keyFiles: 12345
+  archivos: C:/archivos/tramites/
+  documentos: C:/archivos/documentos/
+  imagenes: C:/archivos/imagenesTemporales/
+  archivoFirmados: C:/archivos/firmados/
+  manuales: C:/archivos/manuales/
+  notas: C:/archivos/notas/
+  urlResource: http://127.0.0.1:8713/servicios-archivos/bcbg/api/ #URL del zull con el contexto del ws de archivos
+
+spring:
+  datasource:
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+    url: jdbc:sqlserver://192.10.10.47:1433;databaseName=db_origamigt
+    username: sa
+    password: bcbg@2007
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 5
+      pool-name: ArchivosWS
+      max-lifetime: 30300
+
+  jpa:
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.SQLServer2012Dialect
+
+  main:
+    allow-bean-definition-overriding: true
+
+
+eureka:
+  instance:
+    leaseRenewalIntervalInSeconds: 5
+    leaseExpirationDurationInSeconds: 3
+    appname: MEDIA-SERVICES
+  client:
+    fetch-registry: false
+    register-with-eureka: false

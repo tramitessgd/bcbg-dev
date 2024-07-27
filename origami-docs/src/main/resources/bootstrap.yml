@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: ws-docs
+  profiles:
+    active: dev
+    #active: prod
+    #active: test
+  cloud:
+    config:
+      uri: http://127.0.0.1:8888
+#      uri: http://app-config-server:7777
+

@@ -1,0 +1,27 @@
+[sistema]
+ejbRuta = java:global/origamiGT/
+
+
+rutaFirmasElectronicas = C:/archivos/firmasElectronicas/
+rutaRepositorioArchivo = C:/archivos/tramites/
+rutaRepositorioDocumental = C:/archivos/documentos/
+rutaRepositorioFirmado = C:/archivos/firmados/
+rutaRepositorioNotas = C:/archivos/notas/
+keyFiles = 12345
+
+ws = http://192.168.4.30:8713
+wsUser = 9G4u8q0GnXBkNY7LCBuF
+wsPass = ULdI1c8qukgxcjANqIwh
+
+wsDinardap = http://192.168.4.30:8790/api/
+wsDinardapUser = adminVentanilla
+wsDinardapPass = adminVentanilla
+
+[ejbs]
+entityManager = java:module/manager
+bpmBaseEngine = java:module/bpmBaseEngine
+bpmProcessEngine = java:module/bpmProcessEngine
+datasource = java:module/dataSource
+
+[zoning]
+region = EC

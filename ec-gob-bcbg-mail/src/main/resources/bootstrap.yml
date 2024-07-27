@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: ws-email
+  profiles:
+    #active: dev
+    active: prod
+  cloud:
+    config:
+      uri: http://127.0.0.1:8888
+#      uri: http://app-config-server:7777

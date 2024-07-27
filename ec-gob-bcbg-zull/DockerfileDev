@@ -1,0 +1,9 @@
+FROM adoptopenjdk/openjdk11:alpine-jre
+COPY ./target/ec-gob-loja-zull-0.0.1-SNAPSHOT.jar /opt/app/
+WORKDIR /opt/app
+RUN sh -c 'touch ec-gob-loja-zull-0.0.1-SNAPSHOT.jar'
+EXPOSE 8713
+ENTRYPOINT ["java","-Dspring.profiles.active=test","-jar","ec-gob-loja-zull-0.0.1-SNAPSHOT.jar"]
+
+#docker create -e TZ=America/Guayaquil --name andy-origami -p 8770:8770 andy-origami
+ #-e TZ=America/Guayaquil -v /servers_files/:/servers_files/

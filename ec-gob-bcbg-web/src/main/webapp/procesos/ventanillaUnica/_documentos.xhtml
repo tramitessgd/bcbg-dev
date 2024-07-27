@@ -1,0 +1,219 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:c="http://xmlns.jcp.org/jsp/jstl/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+    <p:panelGrid id="pnlDocs" columns="1" layout="grid">
+        <h:panelGroup id="panelSubirDoc">
+            <!--            
+            <p:fieldset>
+                <p:outputLabel value="ÚLTIMA OBSERVACIÓN USUARIO: #{ventanillaUnicaMB.ultimaObservacion.userCre.toUpperCase()}" style="font-weight: bold; color: #4ea4fb;"/><br/>
+                <p:outputLabel value="#{ventanillaUnicaMB.ultimaObservacion.observacion.toUpperCase()}"/>
+            </p:fieldset>
+            -->
+            <p:fieldset legend="Nuevos documentos">
+                <div align="rigth">
+                    <p:commandButton value="Agregar" style="float: right" icon="fa fa-plus"  
+                                     styleClass="info-button text-button rounded-button p-mr-2 p-mb-2" 
+                                     actionListener="#{ventanillaUnicaMB.abrirDlgArchivos(null, null)}"
+                                     rendered="#{ventanillaUnicaMB.puedeSUbir}"/>
+                </div>
+                <br/>
+                <br/>
+                <br/>
+                <p:dataTable id="docNuevos" value="#{ventanillaUnicaMB.documentosNuevos}" 
+                             var="doc" emptyMessage="No existen documentos nuevos" rowIndexVar="i">
+                    <p:column headerText="**" width="20">
+                        <center>#{i+1}</center>
+                    </p:column>
+                    <p:column headerText="Fecha">
+                        <p:outputLabel value="#{doc.fechaCreacion}" >
+                            <f:convertDateTime pattern="dd-MM-yyyy HH:mm:ss" />
+                        </p:outputLabel>
+                    </p:column>
+                    <p:column headerText="Documento">
+                        <p:outputLabel value="#{doc.descripcion}" styleClass="saltolinea"/><br/>
+                        <p:outputLabel value="#{doc.requisito.nombre}" rendered="#{doc.requisito ne null}" styleClass="saltolinea"/><br/>
+                        <p:outputLabel value="#{doc.nombreArchivo}" styleClass="saltolinea"/> 
+
+                    </p:column>
+                    <p:column headerText="Adjuntar">
+                        <p:selectBooleanCheckbox value="#{doc.check}"/>
+                    </p:column>
+                    <p:column headerText="Acción" width="100">
+                        <center>
+                            <p:commandButton  icon="pi pi-pencil" styleClass="info-button text-button rounded-button p-mr-2 p-mb-2" 
+                                              actionListener="#{ventanillaUnicaMB.editarArchivos(doc.codigoVerificacion)}"/>    
+                            <p:commandButton  icon="pi pi-bookmark" styleClass="info-button text-button rounded-button p-mr-2 p-mb-2" 
+                                              actionListener="#{ventanillaUnicaMB.getPDF(doc)}"/>    
+                            <p:commandButton update="docNuevos"  icon="fa fa-trash" styleClass="danger-button text-button rounded-button p-mr-2 p-mb-2" 
+                                             actionListener="#{ventanillaUnicaMB.eliminarDocumento(i)}"/>    
+                        </center>
+                    </p:column>
+                </p:dataTable>
+                <br></br>
+                <center>
+                    <p:commandButton value="Guardar Sin Reasignar" 
+                                     icon="pi pi-save" title="Guardar sin reasignar" 
+                                     actionListener="#{ventanillaUnicaMB.GuardarDoscSinReasignar()}"
+                                     styleClass="success-button rounded-button"
+                                     update="pnlDocs">
+                    </p:commandButton>
+                </center>                
+            </p:fieldset>
+        </h:panelGroup>
+        <h:panelGroup id="panelDocs">
+            <c:forEach items="#{ventanillaUnicaMB.documentosXFase}" var="docXFase" varStatus="loopF" >
+                <p:fieldset class="contentXFase" style="margin-bottom: 15px;">
+                    <strong>
+                        <h:outputText escape="true" value="#{docXFase.fase}" />
+                    </strong>
+                    <h:outputText id="numVisibF#{loopF.index}" escape="true" value=" (#{docXFase.numVisibles} documentos)" />
+                    <p:commandButton style="float: right;" icon="pi pi-angle-double-down" action="#{docXFase.enabletable()}" update="pnl#{loopF.index}">
+                    </p:commandButton>
+                    <!--
+                    <br></br><br></br>
+                    <p:commandButton value="Ver Documentos" action="#{docXFase.enabletable()}" update="pnl#{loopF.index}">
+                    </p:commandButton>
+                    -->
+                    <p:panel id="pnl#{loopF.index}"  toggleable="false">
+                        <c:forEach items="#{docXFase.documentosXSubFase}" var="docXSubFase"  varStatus="loopSF">
+
+                            <p:fieldset class="contentXSubFase" rendered="#{docXFase.showtable}">                            
+                                <div style="font-weight: bold; margin:15px 0px 10px 0px;" >
+                                    <h:outputText escape="true" value="#{docXSubFase.subfase}" rendered="#{docXSubFase.btnvisible}" />
+                                    <h:outputText id="numVisibSF#{loopF.index}#{loopSF.index}" escape="true" value=" (#{docXSubFase.numVisibles} documentos) " rendered="#{docXSubFase.btnvisible}" />
+                                    <p:commandButton icon="pi pi-angle-double-down" action="#{docXSubFase.enabletable()}" 
+                                                 update="p#{loopF.index}#{loopSF.index}" rendered="#{docXSubFase.btnvisible}">
+                                    </p:commandButton>
+                                </div>
+                                
+                                <p:panel id="p#{loopF.index}#{loopSF.index}" style="border: none !important;">
+                                    <p:commandButton icon="pi pi-download" title="Descargar todo" actionListener="#{ventanillaUnicaMB.getDownloadFileFase(docXSubFase.documentos, docXFase.fase, docXSubFase.subfase)}"
+                                                     style="background-color: green; margin-right: 10px" rendered="#{docXSubFase.showtable}">
+                                    </p:commandButton>
+                                    <p:commandButton icon="pi pi-filter-slash" title="Ver más detalle" action="#{ventanillaUnicaMB.ObtenerDocumentosXFaseDetalle(loopF.index, loopSF.index, docXFase.mostrarDetalle, true)}"
+                                                     update="pnl#{loopF.index}" style="background-color: green;" rendered="#{docXSubFase.btndetalle}">
+                                    </p:commandButton>
+                                    <p:commandButton icon="pi pi-filter" title="Ver más detalle" action="#{ventanillaUnicaMB.ObtenerDocumentosXFaseDetalle(loopF.index, loopSF.index, docXFase.mostrarDetalle, false)}"
+                                                     update="pnl#{loopF.index}" style="background-color: green;" rendered="#{docXSubFase.btndetalle2}">
+                                    </p:commandButton>
+                                    <h:outputText id="numNoVisibSF#{loopF.index}#{loopSF.index}" escape="true" value=" (#{docXSubFase.numNoVisibles}) " rendered="#{docXSubFase.showtable}" />
+                                    <p:dataTable id="docs#{loopF.index}#{loopSF.index}" value="#{docXSubFase.documentos}" var="doc"
+                                             emptyMessage="No existen documentos" rowIndexVar="i" rendered="#{docXSubFase.showtable}">
+                                        <p:column headerText="Usuario" width="100" >
+                                            <h:panelGroup rendered="#{doc.esvisible}">
+                                                <p:outputLabel value="#{doc.usuario}" /><br/>
+                                                <p:outputLabel value="#{doc.fechaCreacion}" >
+                                                    <f:convertDateTime pattern="dd-MM-yyyy HH:mm:ss" />
+                                                </p:outputLabel>
+                                            </h:panelGroup>                                            
+                                        </p:column>
+                                        <p:column headerText="Requisito" width="150">
+                                            <h:panelGroup rendered="#{doc.esvisible}">
+                                                <p:outputLabel value="#{doc.requisito.nombre}" style="float: left"/><br/>
+                                                <p:outputLabel value="#{doc.nombreArchivo}" style="float: left"/>
+                                            </h:panelGroup>
+                                        </p:column>
+                                        <p:column headerText="Final" width="20">
+                                            <h:panelGroup rendered="#{doc.esvisible}">
+                                            <center>
+                                                <p:selectBooleanCheckbox value="#{doc.esfinal}" disabled="#{empty doc.nombreArchivo or doc.nombreArchivo eq 'Archivo no cargado'}">
+                                                    <p:ajax listener="#{ventanillaUnicaMB.asignarVisibilidadDocumento(loopF.index, loopSF.index,i)}" />
+                                                    <f:ajax render="numVisibF#{loopF.index} numVisibSF#{loopF.index}#{loopSF.index} numNoVisibSF#{loopF.index}#{loopSF.index}" />
+                                                </p:selectBooleanCheckbox>
+                                            </center>
+                                            </h:panelGroup>
+                                        </p:column>
+                                        <p:column headerText="Acción" width="150" style="text-align: center">
+                                            <h:panelGroup rendered="#{doc.esvisible}">
+                                                <center>
+                                                    <p:commandButton  icon="pi pi-pencil" styleClass="info-button text-button rounded-button p-mr-2 p-mb-2" title="Agregar notas al documento" rendered="#{doc.tipoArchivo eq 'application/pdf'}"
+                                                                      actionListener="#{ventanillaUnicaMB.editarArchivos(doc.codigoVerificacion)}">
+                                                    </p:commandButton>
+                                                    <p:commandButton  icon="pi pi-bookmark" styleClass="info-button text-button rounded-button p-mr-2 p-mb-2"
+                                                                  actionListener="#{ventanillaUnicaMB.getPDF(doc)}"
+                                                                  disabled="#{empty doc.nombreArchivo or doc.nombreArchivo eq 'Archivo no cargado'}">
+                                                    </p:commandButton>
+                                                    <p:commandButton  icon="pi pi-download" styleClass="info-button text-button rounded-button p-mr-2 p-mb-2" title="Descargar documento"
+                                                                  actionListener="#{ventanillaUnicaMB.getDownloadFile(doc)}" 
+                                                                  disabled="#{empty doc.nombreArchivo or doc.nombreArchivo eq 'Archivo no cargado'}">
+                                                    </p:commandButton>
+                                                    <p:commandButton update="docs#{loopF.index}#{loopSF.index}"  icon="fa fa-sync" styleClass="success-button text-button rounded-button p-mr-2 p-mb-2" title="Reemplazar documento"
+                                                                 actionListener="#{ventanillaUnicaMB.abrirDlgReemplazo(loopF.index, loopSF.index,i)}" rendered="#{ventanillaUnicaMB.reemplazaEliminaArchivo and userSession.name_user eq doc.usuario }">
+                                                        <p:confirm header="Esta seguro" message="Reemplazar documento #{doc.nombreArchivo}"/>
+                                                    </p:commandButton>
+                                                    <p:commandButton update="docs#{loopF.index}#{loopSF.index}"  icon="fa fa-trash" styleClass="danger-button text-button rounded-button p-mr-2 p-mb-2" 
+                                                                 actionListener="#{ventanillaUnicaMB.eliminarDocumentoBD(loopF.index, loopSF.index,i)}" rendered="#{ventanillaUnicaMB.reemplazaEliminaArchivo and userSession.name_user eq doc.usuario}">
+                                                        <p:confirm header="Esta seguro" message="Eliminar documento #{doc.nombreArchivo}"/>
+                                                    </p:commandButton>
+                                                </center>
+                                            </h:panelGroup>                                            
+                                        </p:column>
+                                    </p:dataTable>
+                                </p:panel>
+                            </p:fieldset>
+                        </c:forEach>
+                    </p:panel>	
+                </p:fieldset>                
+            </c:forEach>
+            
+            <div class="ui-g-12" >
+                <br/>
+                <br/>
+                <br/>
+                <center>
+                    <h:panelGroup id="panelButtonsTramite"  rendered="#{!ventanillaUnicaMB.devolucionTramite}" >
+                        <p:commandButton value="Finalizar Trámite"
+                                         icon="fa fa-check"
+                                         styleClass="warning-button rounded-button p-mr-2 p-mb-2"
+                                         update="pnlInfo"
+                                         actionListener="#{ventanillaUnicaMB.completarTareaAsignarAtenderSolicitud(1)}"
+                                         process="@form">
+                            <p:confirm header="Confirmación de Finalización de Trámite"
+                                       message="¿Está seguro de finalizar el trámite #{ventanillaUnicaMB.historicoTramites.codigo}?, una vez finalizado ya no se podrá continuar con el mismo."
+                                       icon="fa fa-exclamation-triangle" />
+                        </p:commandButton>
+                        <p:spacer width="10" />
+                        <p:commandButton value="Reasignar trámite"
+                                         icon="fa fa-user"
+                                         styleClass="success-button rounded-button"
+                                         update="frmReasignar"
+                                         oncomplete="PF('reasignarDlg').show()"
+                                         />
+
+                        <p:spacer width="10" /> 
+<!--                        <p:commandButton icon="fa fa-times" value="Devolver el trámite"
+                                         styleClass="danger-button rounded-button p-mr-2 p-mb-2"
+                                         process="@this"
+                                         update="frmContinuar"
+                                         oncomplete="PF('rechazoDlg').show()">
+                            <p:confirm header="Confirmación de devolución del trámite"
+                                       message="¿Está seguro devolver el trámite?"
+                                       icon="fa fa-exclamation-triangle" />
+                        </p:commandButton>-->
+                    </h:panelGroup>
+
+                    <!--cuando se esta resolviendo la devolución de trámites entre diferentes áreas se muestra este boton-->
+                    <h:panelGroup id="panelButtonDevolucion"  rendered="#{ventanillaUnicaMB.devolucionTramite}" >
+                        <p:commandButton icon="fa fa-times" value="Continuar trámite"
+                                         styleClass="info-button rounded-button p-mr-2 p-mb-2"
+                                         process="@this"
+                                         oncomplete="PF('resolverDevolucionDlg').show()"/>  
+                    </h:panelGroup>
+
+                </center>
+            </div>
+        </h:panelGroup>
+    </p:panelGrid>
+    <script type="text/javascript">
+      $('.contentXFase').click(function () {
+          $(this).closest('.child').find('.parent-toggle').hide();
+      });
+    </script>
+</html>
+

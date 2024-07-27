@@ -1,0 +1,15 @@
+server:
+  port: 8888
+spring:
+  application:
+    name: config-server
+  cloud:
+    config:
+      server:
+        git:
+          uri: https://github.com/origamigt/bcdg-config.git
+          skipSslValidation: true
+          default-label: main
+          username: origamigt
+          password: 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
+
