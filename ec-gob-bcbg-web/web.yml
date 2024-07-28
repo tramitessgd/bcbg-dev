@@ -9,8 +9,8 @@ services:
       - rutaFirmasElectronicas=/servers_files/firmasElectronicas/
       - rutaRepositorioArchivo=/servers_files/archivos/
       - rutaArchivoFirmadoPDF=/servers_files/fd/
-      - appWEB=http://ventanillaInteligente:8713
-      - ws=http://ventanillaInteligente:8713
+      - appWEB=http://ventanillaInteligente:8720
+      - ws=http://ventanillaInteligente:8720
       - wsUser=9G4u8q0GnXBkNY7LCBuF
       - wsPass=ULdI1c8qukgxcjANqIwh
       - wsDinardap=http://186.101.220.187:8790/api/

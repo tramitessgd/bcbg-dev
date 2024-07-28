@@ -902,7 +902,7 @@ public abstract class BpmManageBeanBaseRoot implements Serializable {
         }
         ss.borrarDatos();
         ss.setUrlWebService(Utils.getUrlViewFile(doc.getRutaArchivo()));
-        JsfUti.redirectNewTab("/origamiGT/ReporteWS");
+        JsfUti.redirectNewTab("/origamiBCBG/ReporteWS");
     }
 
     public void getPDF(String ruta) {
@@ -924,7 +924,7 @@ public abstract class BpmManageBeanBaseRoot implements Serializable {
         }
         ss.borrarDatos();
         ss.setUrlWebService(Utils.getUrlViewFile(ruta));
-        JsfUti.redirectNewTab("/origamiGT/ReporteWS");
+        JsfUti.redirectNewTab("/origamiBCBG/ReporteWS");
     }
 
     public void getDownloadFile(SolicitudDocumentos doc) {

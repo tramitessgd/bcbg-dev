@@ -1,8 +1,8 @@
 app:
-  nombre: ORIGAMIGT
-  origamiGT: http://192.168.4.30:8713
+  nombre: ORIGAMIBCBG
+  origamiBCBG: http://192.168.4.34:8720
   paramVisor: 123456a@
-  imagenDoc: http://127.0.0.1:8712/bcbg/api/firmaElectronica/docImagen/
+  imagenDoc: http://127.0.0.1:8725/bcbg/api/firmaElectronica/docImagen/
   rutaArchivos: C:/archivos/firmasElectronicas/
   archivosPCLocal: C:/archivos/documentos/
   imagenesPCLocal: C:/archivos/imagenes/

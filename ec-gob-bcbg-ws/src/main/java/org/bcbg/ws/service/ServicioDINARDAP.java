@@ -57,7 +57,7 @@ public class ServicioDINARDAP {
                     calculoEdad(persona);
                     System.out.println("persona.getEdad(): " + persona.getEdad());
                 } catch (Exception e) {
-                    System.out.println("Error al conusltar al origamiGT");
+                    System.out.println("Error al conusltar al origamiBCBG");
                     e.printStackTrace();
                 }
                 return persona;

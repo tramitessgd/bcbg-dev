@@ -76,8 +76,8 @@ import java.util.List;
 @Service
 public class FirmaElectronicaService {
 
-    @Value("${app.origamiGT}")
-    private String origamiGT;
+    @Value("${app.origamiBCBG}")
+    private String origamiBCBG;
     @Value("${app.paramVisor}")
     private String paramVisor;
     @Value("${app.rutaArchivos}")
@@ -262,7 +262,7 @@ public class FirmaElectronicaService {
                         fos.close();
                         File file = new File(nombreDocumento);
                         firmaElectronica.setArchivoFirmado(nombreDocumento);
-                        firmaElectronica.setUrlArchivoFirmado(origamiGT + Constantes.apiArchivos + "ar_" + file.getName());
+                        firmaElectronica.setUrlArchivoFirmado(origamiBCBG + Constantes.apiArchivos + "ar_" + file.getName());
                         guardarDocumentoFirmado(firmaElectronica, nombreDocumento);
                         System.out.println("nombreDocumento: " + nombreDocumento);
                         if (showFile != null) {
@@ -338,7 +338,7 @@ public class FirmaElectronicaService {
             fos.close();
             File file = new File(nombreDocumento);
             firmaElectronica.setArchivoFirmado(file.getName());
-            firmaElectronica.setUrlArchivoFirmado(origamiGT + Constantes.apiArchivos + "ar_" + file.getName());
+            firmaElectronica.setUrlArchivoFirmado(origamiBCBG + Constantes.apiArchivos + "ar_" + file.getName());
             guardarDocumentoFirmado(firmaElectronica, nombreDocumento);
         }
 
@@ -375,7 +375,7 @@ public class FirmaElectronicaService {
             File target = new File(archivo);
             try {
                 // System.out.println(appProps.getSgr() + "generarPDF/" + local.getDocumento());
-                ResponseEntity<Resource> responseEntity = restTemplate.exchange(origamiGT + Constantes.apiArchivos + "generarPDF/" + local.getDocumento(), HttpMethod.GET, new HttpEntity<>(headers), Resource.class);
+                ResponseEntity<Resource> responseEntity = restTemplate.exchange(origamiBCBG + Constantes.apiArchivos + "generarPDF/" + local.getDocumento(), HttpMethod.GET, new HttpEntity<>(headers), Resource.class);
                 is = responseEntity.getBody().getInputStream();
                 try ( InputStream inputStream = responseEntity.getBody().getInputStream()) {
                     org.apache.commons.io.FileUtils.copyInputStreamToFile(inputStream, target);
@@ -399,7 +399,7 @@ public class FirmaElectronicaService {
                         local.setArchivoFirmado(Base64.getEncoder().encodeToString(docByteArry));
                         System.out.println("local: " + local.getArchivoFirmado().length());
                         HttpEntity<Object> request = new HttpEntity<>(local, headers);
-                        ResponseEntity<FirmaDocumento> response = restTemplate.exchange(origamiGT + Constantes.apiArchivos + "actualizarDocumento", HttpMethod.POST, request, FirmaDocumento.class);
+                        ResponseEntity<FirmaDocumento> response = restTemplate.exchange(origamiBCBG + Constantes.apiArchivos + "actualizarDocumento", HttpMethod.POST, request, FirmaDocumento.class);
                         if (response.hasBody()) {
                             FirmaDocumento dl = response.getBody();
                             if (!local.getDocumento().equals(dl.getDocumento())) {
@@ -462,7 +462,7 @@ public class FirmaElectronicaService {
 
                     local.setArchivoFirmado(Base64.getEncoder().encodeToString(docByteArry));
                     HttpEntity<Object> request = new HttpEntity<>(local, headers);
-                    ResponseEntity<FirmaDocumento> response = restTemplate.exchange(origamiGT + Constantes.apiArchivos + "actualizarDocumento", HttpMethod.POST, request, FirmaDocumento.class);
+                    ResponseEntity<FirmaDocumento> response = restTemplate.exchange(origamiBCBG + Constantes.apiArchivos + "actualizarDocumento", HttpMethod.POST, request, FirmaDocumento.class);
                     if (response.hasBody()) {
                         FirmaDocumento dl = response.getBody();
                         if (!local.getDocumento().equals(dl.getDocumento())) {
@@ -505,7 +505,7 @@ public class FirmaElectronicaService {
             HttpHeaders headers = new HttpHeaders();
             headers.setContentType(MediaType.APPLICATION_JSON);
             HttpEntity<Object> request = new HttpEntity<>(documentoFirmado, headers);
-            restTemplate.exchange(origamiGT + Constantes.apiDocumentos, HttpMethod.POST, request, FirmaDocumento.class);
+            restTemplate.exchange(origamiBCBG + Constantes.apiDocumentos, HttpMethod.POST, request, FirmaDocumento.class);
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -518,7 +518,7 @@ public class FirmaElectronicaService {
             HttpHeaders headers = new HttpHeaders();
             headers.setContentType(MediaType.APPLICATION_JSON);
             HttpEntity<Object> request = new HttpEntity<>(documentosScan, headers);
-            ResponseEntity<DocumentosScan> response = restTemplate.exchange(origamiGT + Constantes.apiDocumentosScan, HttpMethod.POST, request, DocumentosScan.class);
+            ResponseEntity<DocumentosScan> response = restTemplate.exchange(origamiBCBG + Constantes.apiDocumentosScan, HttpMethod.POST, request, DocumentosScan.class);
             if (response != null && response.getBody() != null) {
 
                 String command = "\"C:\\Origami\\Visor.exe\" " + response.getBody().getId() + ";" + paramVisor;

@@ -64,7 +64,7 @@ body {
   background-color: var(--clr-grey-10);
   line-height: var(--line-height);
   overflow-x: hidden; 
-   background-image: url('/origamiGT/navidad/images/nieve.gif');
+   background-image: url('/origamiBCBG/navidad/images/nieve.gif');
   position: relative;
 }
 h1 {

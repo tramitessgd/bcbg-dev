@@ -1,5 +1,5 @@
 server:
-  port: 8714
+  port: 8721
 spring:
   application:
     name: ws-transaction #-> SERVICE ID

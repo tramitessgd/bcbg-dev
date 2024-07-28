@@ -3,7 +3,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>org.bcbg</groupId>
-    <artifactId>origamiGT</artifactId>
+    <artifactId>origamiBCBG</artifactId>
     <version>1.1</version>
     <packaging>war</packaging>
 

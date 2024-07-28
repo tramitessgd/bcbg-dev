@@ -7,6 +7,6 @@ spring:
     #active: test
   cloud:
     config:
-      uri: http://127.0.0.1:8888
+      uri: http://127.0.0.1:8889
 #      uri: http://app-config-server:7777
 

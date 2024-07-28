@@ -1,5 +1,5 @@
 server:
-  port: 8713
+  port: 8720
 spring:
   application:
     name: ws-zuul

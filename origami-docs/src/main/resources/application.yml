@@ -1,5 +1,5 @@
 server:
-  port: 8718
+  port: 8723
 
 spring:
   servlet:
