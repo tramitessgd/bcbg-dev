@@ -12,15 +12,12 @@ import java.io.IOException;
 import java.io.Serializable;
 import java.nio.file.Files;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.Formatter;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Objects;
 import java.util.logging.Level;
-import java.util.logging.Logger;
 import javax.annotation.PostConstruct;
 import javax.faces.view.ViewScoped;
 import javax.inject.Named;
@@ -40,7 +37,6 @@ import org.bcbg.entities.Departamento;
 import org.bcbg.entities.Dominio;
 import org.bcbg.entities.HistoricoTramites;
 import org.bcbg.entities.Persona;
-import org.bcbg.entities.Rol;
 import org.bcbg.entities.SecuenciaTramites;
 import org.bcbg.entities.ServiciosDepartamento;
 import org.bcbg.entities.ServiciosDepartamentoRequisitos;
@@ -90,7 +86,7 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
     private Departamento departamentoNotificar;
     private ListaRequisitosModel requisitosModel;
     private List<ListaRequisitosModel> requisitosModelList;
-    private SolicitudDocumentos solicitudDocumentos;
+    private SolicitudDocumentos solicitudDocumentos,documento;
     private List<TipoProceso> procesoList;
     private TipoProceso proceso;
             
@@ -116,8 +112,11 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
     private List<Tesauro> sugerencias;
     private VentanillaUnicaMB ventanilla;
     private String usuariosSeleccionadosText;
-
-    @PostConstruct
+    private File file;
+    private UploadedFile uploadedFile;
+    private List<SolicitudDocumentos> documentos, documentosNuevos;
+    
+     @PostConstruct
     public void init() {
         loadModel();
     }
@@ -169,6 +168,9 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
         solicitudInterna = Boolean.FALSE;
         ventanilla = new VentanillaUnicaMB();
         userListSeleccionados = new ArrayList<>();
+        indice = new Indexacion();
+        documentosNuevos = new ArrayList<>();
+        documento = new SolicitudDocumentos();
     }
 
     public void mostrarPasoUno() {
@@ -624,7 +626,33 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
         } catch (Exception e) {
             System.out.println("//Exception Requisitos " + e.getMessage());
         }
+    }
+    public String getArchivoPermitido() {
+//        System.out.println("doucmento requisito:"+documento.getRequisito());
+        if (documento.getRequisito() != null && !documento.getRequisito().getNombre().isEmpty()) {
+            return documento.getRequisito().getFormato_archivo().contains("pdf") ? "PDF"
+                    : documento.getRequisito().getFormato_archivo().contains("zip") ? "ZIP"
+                    : documento.getRequisito().getFormato_archivo().contains("word") ? "WORD"
+                    : documento.getRequisito().getFormato_archivo().contains("excel")
+                    ? "EXCEL"
+                    : "JPEG";
+        }
+        return "";
+    }
 
+    public String getTipoArchivo() {
+        if (documento.getRequisito() != null && !documento.getRequisito().getNombre().isEmpty()) {
+            System.out.println("formato:" + documento.getRequisito().getFormato_archivo());
+            return documento.getRequisito().getFormato_archivo().contains("pdf") ? "/(\\.|\\/)(pdf)$/"
+                    : documento.getRequisito().getFormato_archivo().contains("zip")
+                    ? "/(\\.|\\/)(zip)$/"
+                    : documento.getRequisito().getFormato_archivo().contains("word")
+                    ? "/(\\.|\\/)(doc|docx)$/"
+                    : documento.getRequisito().getFormato_archivo().contains("excel")
+                    ? "/(\\.|\\/)(xls|xlsx)$/"
+                    : "/(\\.|\\/)(jpe?g)$/";
+        }
+        return "/(\\.|\\/)(gif|jpe?g|png|pdf)$/i";
     }
 
     public void cargarArchivos(FilesUploadEvent event) {
@@ -659,8 +687,8 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
                 }
             }
             try {
-                File f = FilesUtil.copyFileServer(event.getFile(), SisVars.rutaRepositorioArchivo);
-                anadirFiles(f, event.getFile(), false);
+                file = FilesUtil.copyFileServer(event.getFile(), SisVars.rutaRepositorioArchivo);
+                anadirFiles(file, event.getFile(), false);
                 JsfUti.update("messages");
                 JsfUti.messageInfo(null, "Información", "El archivo se subió correctamente.");
 
@@ -676,6 +704,68 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
         JsfUti.executeJS("PF('DlgoDocumento').hide()");
         JsfUti.update("formDocumento");
     }
+    
+    public void agregarDocumento(Boolean tieneFirma, String archivo) {
+        try {
+            if (file != null && uploadedFile != null && documento != null) {
+//            SolicitudDocumentos documento = new SolicitudDocumentos();
+                documento.setEstado("A");
+                documento.setFechaCreacion(new Date());
+                String nombreU = file.getAbsolutePath().substring(file.getAbsolutePath().lastIndexOf('\\') + 1, file.getAbsolutePath().length());
+                documento.setNombreArchivo(nombreU);
+                documento.setTipoArchivo(uploadedFile.getContentType());
+                documento.setTieneFirmaElectronica(tieneFirma);
+                documento.setRutaArchivo(!archivo.isEmpty() ? archivo : file.getAbsolutePath());
+                documento.setUsuario(session.getName_user());
+               //documento.setSolicitud(new SolicitudServicios(solicitudServicios.getId()));
+                documento.setEsfinal(true);
+                documentosNuevos.add(documento);
+
+                JsfUti.executeJS("PF('DlgoDocumento').hide()");
+                file = null;
+                uploadedFile = null;
+            } else {
+                JsfUti.messageError(null, "Debe subir un documento para continuar y escribir una despcripción", "");
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+     public void agregarFirmarDocumento(Boolean imagenPDF) {
+        try {
+            if (file != null && uploadedFile != null) {
+                if (session.getFirmaElectronica() != null) {
+                    FirmaElectronica fe = session.getFirmaElectronica();
+                    fe.setArchivoFirmar(file.getAbsolutePath());
+                   // fe.setMotivo(solicitudServicios.getTipoServicio().getNombre().toUpperCase());
+
+                    fe.setNumeroPagina(1);
+                    fe.setUrlQr("");
+
+                    FirmaElectronicaModel firma = new FirmaElectronicaModel();
+                    firma.setFechaCreacion(new Date());
+                    firma.setFechaFirmar(new Date());
+                    firma.setFirmaElectronica(fe);
+
+                    ss.instanciarParametros();
+
+                    ss.agregarParametro("firmaElectronicaModel", firma);
+                    ss.agregarParametro("imagenPDF", imagenPDF);
+                    ss.agregarParametro("fechaFirma", new Date());
+                    JsfUti.openDialogFrame("/resources/dialog/dlgFirmaElectronicaFecha.xhtml", "95%", "95%");
+
+                } else {
+                    JsfUti.messageError(null, "Debe cargar y validar su firma electrónica para continuar", "");
+                }
+            } else {
+                JsfUti.messageError(null, "Debe subir un documento para continuar", "");
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }        
+    
 
     public void anadirFiles(File f, UploadedFile uploadedFile, Boolean estaFirmado) {
         try {
@@ -1044,32 +1134,6 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
         JsfUti.executeJS("PF('DlgoDocumento').hide()");
         JsfUti.update("formDocumento");
         JsfUti.update("formMain");
-    }
-
-    public String getTipoArchivo() {
-        if (requisitosModel != null) {
-            return requisitosModel.getServiciosRequisitos().getFormato_archivo().contains("pdf") ? "/(\\.|\\/)(pdf)$/"
-                    : requisitosModel.getServiciosRequisitos().getFormato_archivo().contains("zip")
-                            ? "/(\\.|\\/)(zip)$/"
-                            : requisitosModel.getServiciosRequisitos().getFormato_archivo().contains("word")
-                                    ? "/(\\.|\\/)(doc|docx)$/"
-                                    : requisitosModel.getServiciosRequisitos().getFormato_archivo().contains("excel")
-                                            ? "/(\\.|\\/)(xls|xlsx)$/"
-                                            : "/(\\.|\\/)(jpe?g)$/";
-        }
-        return "/(\\.|\\/)(gif|jpe?g|png|pdf)$/i";
-    }
-
-    public String getArchivoPermitido() {
-        if (requisitosModel != null) {
-            return requisitosModel.getServiciosRequisitos().getFormato_archivo().contains("pdf") ? "PDF"
-                    : requisitosModel.getServiciosRequisitos().getFormato_archivo().contains("zip") ? "ZIP"
-                            : requisitosModel.getServiciosRequisitos().getFormato_archivo().contains("word") ? "WORD"
-                                    : requisitosModel.getServiciosRequisitos().getFormato_archivo().contains("excel")
-                                            ? "EXCEL"
-                                            : "JPEG";
-        }
-        return "";
     }
 
     public void loadDominios() {
@@ -1570,6 +1634,22 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
      */
     public void setProcesoList(List<TipoProceso> procesoList) {
         this.procesoList = procesoList;
+    }
+    
+    public List<SolicitudDocumentos> getDocumentosNuevos() {
+        return documentosNuevos;
+    }
+
+    public void setDocumentosNuevos(List<SolicitudDocumentos> documentosNuevos) {
+        this.documentosNuevos = documentosNuevos;
+    }
+    
+    public SolicitudDocumentos getDocumento() {
+        return documento;
+    }
+
+    public void setDocumento(SolicitudDocumentos documento) {
+        this.documento = documento;
     }
 
 }

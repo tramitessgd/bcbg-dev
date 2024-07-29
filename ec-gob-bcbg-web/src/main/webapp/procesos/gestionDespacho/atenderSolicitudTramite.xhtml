@@ -484,7 +484,7 @@
         </p:dialog>
 
 
-        <p:dialog id="DlgoDocumento" width="900"   widgetVar="DlgoDocumento" modal="true" showEffect="fade" header="Documentos"
+        <p:dialog id="DlgoDocumento" width="900"   widgetVar="DlgoDocumento" modal="true" showEffect="fade" header="Documentos--"
                   hideEffect="fade" resizable="false"  height="600" closeOnEscape="true">
             <h:form id="formDocumento"  prependId="false">
                 <p:panelGrid id="pnlDocumento" columns="2" columnClasses="fifty-percent, fifty-percent" styleClass="ui-panelgrid-blank" style="width: 100% !important" >
@@ -492,10 +492,10 @@
                         <p:panelGrid id="pnlIndex" columns="1" styleClass="ui-panelgrid-blank" style="width: 100% !important" >
                             <h:panelGroup> 
                                 <p:outputLabel value="Indexación: " style="width: 100%; font-weight: bolder"/><br/>
-                                <p:selectOneMenu value="#{ventanillaUnicaMB.indice}" converter="dtoConverter" style="width: 100%">
+                                <p:selectOneMenu value="#{iniciarTramiteDespachoMB.indice}" converter="dtoConverter" style="width: 100%">
                                     <p:ajax update="dtIndicesFrm, fileUpload" />
                                     <f:selectItem itemLabel="Seleccione" itemValue="#{null}"/>
-                                    <f:selectItems var="i" value="#{ventanillaUnicaMB.indices}" itemLabel="#{i.descripcion}" itemValue="#{i}"/>
+                                    <f:selectItems var="i" value="#{iniciarTramiteDespachoMB.indices}" itemLabel="#{i.descripcion}" itemValue="#{i}"/>
                                 </p:selectOneMenu>
                             </h:panelGroup>
                             <h:panelGroup> 
@@ -562,27 +562,27 @@
                         </h:panelGroup><br/><br/>-->
 
                         <!--<p:outputLabel value="Los tipo de archivos permitidos: pdf" class="Fs15" style="font-weight: bolder"/><br/>-->
-                        <p:outputLabel id="archivoRequisito" value="Los tipos de archivos permitidos: #{ventanillaUnicaMB.getArchivoPermitido()} " 
+                        <p:outputLabel id="archivoRequisito" value="Los tipos de archivos permitidos: #{iniciarTramiteDespachoMB.getArchivoPermitido()} " 
                                        class="Fs15" style="font-weight: bolder"/>
                         <br/>
-                        <p:outputLabel id="tamanioRequisito" value="Tamaño máximo de archivo: #{ventanillaUnicaMB.documento.requisito.tamanio}" 
+                        <p:outputLabel id="tamanioRequisito" value="Tamaño máximo de archivo: #{iniciarTramiteDespachoMB.documento.requisito.tamanio}" 
                                        class="Fs15" style="font-weight: bolder"/>
 
-                        <p:fileUpload listener="#{iniciarTramiteDespachoMB.handleFileUpload}"  style="width: 100%" disabled="#{ventanillaUnicaMB.indice eq null}"
-                                      skinSimple="true" allowTypes="#{ventanillaUnicaMB.getTipoArchivo()}" mode="advanced" dragDropSupport="true" 
+                        <p:fileUpload listener="#{iniciarTramiteDespachoMB.handleFileUpload}"  style="width: 100%" disabled="#{iniciarTramiteDespachoMB.indice eq null}"
+                                      skinSimple="true" allowTypes="#{iniciarTramiteDespachoMB.getTipoArchivo()}" mode="advanced" dragDropSupport="true" 
                                       label="Buscar" uploadLabel="Subir" cancelLabel="Cancelar"  previewWidth="60"   />
                         <br></br>
                         <center>
                             <p:commandButton value="Firmar y Grabar" update="tbSolicitud:docNuevos" 
                                              icon="fa fa-copyright"  
-                                             actionListener="#{ventanillaUnicaMB.agregarFirmarDocumento(true)}"
+                                             actionListener="#{iniciarTramiteDespachoMB.agregarFirmarDocumento(true)}"
                                              style="width: auto;" >
-                                <p:ajax event="dialogReturn" listener="#{ventanillaUnicaMB.archivoFirmado}" 
+                                <p:ajax event="dialogReturn" listener="#{iniciarTramiteDespachoMB.archivoFirmado}" 
                                         update="tbSolicitud:docNuevos"/>
                             </p:commandButton>
                             <p:spacer width="5" />
-                            <p:commandButton value="Grabar" update="tbSolicitud:docNuevos" 
-                                             actionListener="#{ventanillaUnicaMB.agregarDocumento(false, '')}" icon="fa fa-check" style="width: auto;" />
+                            <p:commandButton value="Grabar+" update="tbSolicitud:docNuevos" 
+                                             actionListener="#{iniciarTramiteDespachoMB.agregarDocumento(false, '')}" icon="fa fa-check" style="width: auto;" />
                             <p:spacer width="5" />
                             <p:commandButton value="Cancelar" icon="fa fa-close" onclick="PF('DlgoDocumento').hide()" style="width: auto;" />
                         </center>
