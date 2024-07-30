@@ -6,12 +6,12 @@ app:
   archivoFirmados: C:/archivos/firmados/
   manuales: C:/archivos/manuales/
   notas: C:/archivos/notas/
-  urlResource: http://192.168.4.30:8713/servicios-archivos/bcbg/api/ #URL del zull con el contexto del ws de archivos
+  urlResource: http://192.168.4.34:8720/servicios-archivos/bcbg/api/ #URL del zull con el contexto del ws de archivos
 
 spring:
   datasource:
     driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
-    url: jdbc:sqlserver://192.168.4.32:1433;databaseName=origamigt
+    url: jdbc:sqlserver://192.10.10.47:1433;databaseName=origamigt
     username: sgd
     password: u$erSGD2022
     hikari:
