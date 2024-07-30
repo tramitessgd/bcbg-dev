@@ -6,7 +6,7 @@ app:
   archivoFirmados: C:/archivos/firmados/
   notas: C:/archivos/notas/
   manuales: C:/archivos/manuales/
-  urlResource: http://127.0.0.1:8713/servicios-archivos/bcbg/api/ #URL del zull con el contexto del ws de archivos
+  urlResource: http://127.0.0.1:8720/servicios-archivos/bcbg/api/ #URL del zull con el contexto del ws de archivos
 
 
 spring:
