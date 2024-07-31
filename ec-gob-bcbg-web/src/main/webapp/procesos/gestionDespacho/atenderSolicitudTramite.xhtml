@@ -572,21 +572,22 @@
                                       skinSimple="true" allowTypes="#{iniciarTramiteDespachoMB.getTipoArchivo()}" mode="advanced" dragDropSupport="true" 
                                       label="Buscar" uploadLabel="Subir" cancelLabel="Cancelar"  previewWidth="60"   />
                         <br></br>
+                        <h:form id="formDocumentoSave"  prependId="false" enctype="multipart/form-data">
                         <center>
-                            <p:commandButton value="Firmar y Grabar" update="tbSolicitud:docNuevos" 
+                            <!--<p:commandButton value="Firmar y Grabar" update="tbSolicitud:docNuevos" 
                                              icon="fa fa-copyright"  
                                              actionListener="#{iniciarTramiteDespachoMB.agregarFirmarDocumento(true)}"
                                              style="width: auto;" >
                                 <p:ajax event="dialogReturn" listener="#{iniciarTramiteDespachoMB.archivoFirmado}" 
                                         update="tbSolicitud:docNuevos"/>
-                            </p:commandButton>
+                            </p:commandButton>-->
                             <p:spacer width="5" />
-                            <p:commandButton value="Grabar+" update="tbSolicitud:docNuevos" 
+                            <p:commandButton value="Grabar" update="tbSolicitud:docNuevos" process="formDocumentoSave"
                                              actionListener="#{iniciarTramiteDespachoMB.agregarDocumento(false, '')}" icon="fa fa-check" style="width: auto;" />
                             <p:spacer width="5" />
                             <p:commandButton value="Cancelar" icon="fa fa-close" onclick="PF('DlgoDocumento').hide()" style="width: auto;" />
                         </center>
-
+                        </h:form>
 
                     </h:panelGroup>
 

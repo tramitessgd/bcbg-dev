@@ -59,7 +59,7 @@
                 <center>
                     <p:commandButton value="Guardar Sin Reasignar" 
                                      icon="pi pi-save" title="Guardar sin reasignar" 
-                                     actionListener="#{ventanillaUnicaMB.GuardarDoscSinReasignar()}"
+                                     actionListener="#{iniciarTramiteDespachoMB.GuardarDoscSinReasignar()}"
                                      styleClass="success-button rounded-button"
                                      update="pnlDocs">
                     </p:commandButton>
@@ -172,7 +172,7 @@
                                          icon="fa fa-check"
                                          styleClass="warning-button rounded-button p-mr-2 p-mb-2"
                                          update="pnlInfo"
-                                         actionListener="#{ventanillaUnicaMB.completarTareaAsignarAtenderSolicitud(1)}"
+                                         actionListener="#{ventanillaUnicaMB.completarTareaAsignarAtenderTramite(1)}"
                                          process="@form">
                             <p:confirm header="Confirmación de Finalización de Trámite"
                                        message="¿Está seguro de finalizar el trámite #{ventanillaUnicaMB.historicoTramites.codigo}?, una vez finalizado ya no se podrá continuar con el mismo."

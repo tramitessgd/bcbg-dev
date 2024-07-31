@@ -830,6 +830,7 @@ public class VentanillaUnicaMB extends BpmManageBeanBaseRoot implements Serializ
             LOG.log(Level.SEVERE, null, e);
         }
     }
+    
 
     public void completarTareaValidarSolicitud(Boolean aprobar) {
         try {
@@ -1102,6 +1103,244 @@ public class VentanillaUnicaMB extends BpmManageBeanBaseRoot implements Serializ
             LOG.log(Level.SEVERE, null, e);
         }
     }
+    
+    public void completarTareaAsignarAtenderTramite(Integer tipo) {
+        try {
+            HashMap<String, Object> params = new HashMap<>();
+            Integer asignar = 0;
+            Correo correo = new Correo();
+            String usuarioAsignado = "";
+            //correo.setAsunto(obtenerUltimosRequisitos() + " TRAMITE: " + solicitudServicios.getTipoServicio().getNombre());
+            correo.setNumeroTramite(historicoTramites.getCodigo());
+            correo.setRemitente(session.getUsuarioDocs());
+            String mensaje = "";
+            Boolean enviarCorreo = Boolean.TRUE;
+            switch (tipo) {
+                case 1://ATENDER
+                    if (solicitudServicios.getInforme() == null || solicitudServicios.getInforme().isEmpty()) {
+                        JsfUti.messageError(null, "Ingrese una Respuesta/Informe", "");
+                        return;
+                    }
+                    //¿Require validación del trámite?
+                    if (false) {//solicitudServicios.getTipoServicio().getValidar()
+                        //ENVIAR A LA TAREA DE VALIDAR
+                        asignar = 3;
+                        //BUSCA EL USUARIO VALIDADOR
+                        if (Utils.isNotEmptyString(solicitudServicios.getCorreoNotificacion())) {
+                            correo.setDestinatario(solicitudServicios.getCorreoNotificacion());
+                            correo.setDestino(new UsuarioDocs(solicitudServicios.getUsuarioIngreso().getId(), solicitudServicios.getUsuarioIngreso().getNombreUsuario(), solicitudServicios.getUsuarioIngreso().getUsuarioNombre()));
+                            mensaje = Utils.mailHtmlNotificacion("Trámite: " + solicitudServicios.getTipoServicio().getNombre(),
+                                    "¡Hola! " + solicitudServicios.getEnteSolicitante().getNombreCompleto()
+                                    + " se le notifica que el trámite N° " + historicoTramites.getCodigo()
+                                    + " se encuentra en validación de solicitud, por favor mantengase atento a su bandeja de correo electrónico.",
+                                    "Gracias por la Atención Brindada",
+                                    "Este correo fue enviado de forma automática y no requiere respuesta.");
+                        }
+                        appServices.guardarObservacionHT(historicoTramites, this.getTaskDataByTaskID().getName(), solicitudServicios.getInforme());
+                    } else {
+                        //FINALIZA EL TRÁMITE
+                        asignar = 1;
+                        if (Utils.isNotEmptyString(solicitudServicios.getCorreoNotificacion())) {
+                            correo.setDestinatario(solicitudServicios.getCorreoNotificacion());
+                            correo.setRemitente(session.getUsuarioDocs());
+                            correo.setDestino(new UsuarioDocs(solicitudServicios.getUsuarioIngreso().getId(), solicitudServicios.getUsuarioIngreso().getNombreUsuario(), solicitudServicios.getUsuarioIngreso().getUsuarioNombre()));
+                            mensaje = Utils.mailHtmlNotificacion("Trámite: " /*+ solicitudServicios.getTipoServicio().getNombre()*/,
+                                    "¡Hola! " + solicitudServicios.getEnteSolicitante().getNombres()
+                                    + " se le notifica la finalización del trámite N° " + historicoTramites.getCodigo(),
+                                    "Gracias por la Atención Brindada",
+                                    "Este correo fue enviado de forma automática y no requiere respuesta.");
+                        }
+                        solicitudServicios.setFinalizado(Boolean.TRUE);
+                        appServices.actualizarSolicitudServicios(solicitudServicios);
+                        appServices.guardarObservacionHT(historicoTramites, SisVars.finalizaSolicitud, solicitudServicios.getInforme());
+                    }
+                    break;
+                case 2://REASIGNAR
+                    if (observacionReasignacion == null || observacionReasignacion.isEmpty()) {
+                        JsfUti.messageError(null, "Ingrese una observación", "");
+                        return;
+                    }
+
+                    if (Utils.isEmpty(usuariosSeleccionados)) {
+                        JsfUti.messageError(null, "Debe reasignar al menos a un usuario al trámite", "");
+                        return;
+                    }
+                    for (User ur : usuariosSeleccionados) {
+                        if (!ur.getDisponible()) {
+                            JsfUti.messageError(null, ur.getEstadoDisponible(), "");
+                            return;
+                        }
+
+                    }
+
+                    asignar = 2;
+                    usuariosSeleccionadosTemp.addAll(usuariosSeleccionados);
+
+                    usuariosSeleccionados = usuariosSeleccionadosTemp.stream().distinct().collect(Collectors.toList());
+                    if (usuarioSeleccionadoAdm != null) {
+                        if (usuarioSeleccionadoAdm.getId() != null) // xD haber xD
+                        {
+                            usuariosSeleccionados.add(usuarioSeleccionadoAdm);
+                        }
+                    }
+                    usuarioAsignado = appServices.getCandidateUserByList(usuariosSeleccionados);
+                    System.out.println("usuarios asignados:" + usuarioAsignado);
+                    params.put("asignarUsuario", usuarioAsignado);
+                    observacionReasignacion = observacionReasignacion + ". Usuario asignado: " + usuarioAsignado;
+                    enviarCorreo = Boolean.FALSE;
+                    appServices.guardarObservacionHT(historicoTramites, SisVars.reasignacionSolicitud, observacionReasignacion);
+                    break;
+                case 3://RECHAZAR
+                    if (observacionReasignacion == null || observacionReasignacion.isEmpty()) {
+                        JsfUti.messageError(null, "Ingrese una observación", "");
+                        return;
+                    }
+
+                    if (Utils.isEmpty(usuariosSeleccionados) && Utils.isEmpty(usuariosSeleccionadosRechazo)) {
+                        JsfUti.messageError(null, "Debe reasignar al menos a un usuario al trámite", "");
+                        return;
+                    }
+                    for (User ur : usuariosSeleccionados) {
+                        if (!ur.getDisponible()) {
+                            JsfUti.messageError(null, ur.getEstadoDisponible(), "");
+                            return;
+                        }
+
+                    }
+//                    if (tipoDevolucion == null) {
+//                        JsfUti.messageError(null, "Debe seleccionar un tipo de devolución", "");
+//                        return;
+//                    }
+
+                    //LA TAREA SE ASIGNA A LA PERSONA QUE INICIO EL TRÁMITE
+                    asignar = 2;
+                    initServiciosDepartamentos();
+                    usuariosSeleccionadosRechazo = usuariosSeleccionadosTempRechazo;
+                    if (!usuariosSeleccionadosRechazo.isEmpty()) {
+                        if (!usuariosSeleccionados.isEmpty()) {
+                            usuariosSeleccionados.addAll(usuariosSeleccionadosRechazo);
+                            usuariosSeleccionados = usuariosSeleccionados.stream().distinct().collect(Collectors.toList());
+                        } else {
+                            usuariosSeleccionados = usuariosSeleccionadosRechazo.stream().distinct().collect(Collectors.toList());
+                        }
+                    }
+                    usuarioAsignado = appServices.getCandidateUserByList(usuariosSeleccionados);
+                    System.out.println("usuario asignado activity:" + usuarioAsignado);
+                    params.put("asignarUsuario", usuarioAsignado);
+                    observacionReasignacion = observacionReasignacion + "\n <br> Usuario asignado: " + usuarioAsignado;
+                    enviarCorreo = Boolean.FALSE;
+                    appServices.guardarObservacionHT(historicoTramites, SisVars.rechazoSolicitud, observacionReasignacion);
+                    break;
+                //RESOLUCIÓN DE DEVOLUCIONES DE TRÁMITES
+                case 4:
+                    if (observacionReasignacion == null || observacionReasignacion.isEmpty()) {
+                        JsfUti.messageError(null, "Ingrese una observación", "");
+                        return;
+                    }
+                    if (solicitudDepartamento.getObservacion().contains("INDIVIDUALMENTE") || solicitudDepartamentoDevolucionFinal != null) {
+                        System.out.println("lista devolucion save size:" + userListDevolucion.size());
+                        if (!userListDevolucion.isEmpty()) {
+                            for (int i = 0; i < userListDevolucion.size(); i++) {
+                                /*Comparar el departamento actual de la persona que esta resolviendo el trámite
+                                con el departamento de la lista de usuario quienes tienen que resolver la devolución
+                                del trámite*/
+                                if (session.getDepts().get(0).equals(userListDevolucion.get(i).getDepartamentoId())) {
+//                                    System.out.println("usuario devolucion: " + userListDevolucion.get(i).getRecursoHumano().getPersona().getNombres());
+                                    /*En caso de encontrar coincidencias se procede a deshabilitar las solicitudes departamento 
+                                    de los usuarios encontrados.*/
+                                    if (!solicitudesDepartamentosUsuarios.isEmpty()) {
+                                        for (SolicitudDepartamento solicitudesDisabled : solicitudesDepartamentosUsuarios) {
+                                            if (solicitudesDisabled.getResponsables().trim().equalsIgnoreCase(userListDevolucion.get(i).getUsuarioNombre().trim())) {
+                                                System.out.println("solicitudes disabled:" + solicitudesDisabled.toString());
+                                                SolicitudDepartamento soli;
+                                                soli = solicitudesDisabled;
+                                                soli.setEstado(Boolean.FALSE);
+                                                soli.setDevolucion(Boolean.FALSE);
+                                                soli.setFecha(new Date());
+                                                appServices.actualizarSolicitudDepartamento(soli);
+                                            }
+                                        }
+                                    }
+                                    userListDevolucion.remove(i--);
+                                }
+                            }
+                            System.out.println("user list devolucion final:" + userListDevolucion.size());
+                            if (solicitudDepartamentoDevolucionFinal != null) {
+                                usuarioAsignado = solicitudDepartamento.getUsuarioIngreso();
+                            } else {
+                                usuarioAsignado = appServices.getCandidateUserByList(userListDevolucion);
+                            }
+                        }
+                        System.out.println("usuario asignado activity:" + usuarioAsignado);
+                        params.put("asignarUsuario", usuarioAsignado);
+                    } else {
+                        usuarioAsignado = solicitudDepartamento.getUsuarioIngreso();
+                        System.out.println("usuario asignado activity else:" + usuarioAsignado);
+                        params.put("asignarUsuario", usuarioAsignado);
+                    }
+
+                    asignar = 2;
+                    observacionReasignacion = observacionReasignacion + "\n <br> Usuario asignado: " + usuarioAsignado;
+                    enviarCorreo = Boolean.FALSE;
+                    appServices.guardarObservacionHT(historicoTramites, SisVars.reasignacionSolicitud, observacionReasignacion);
+                    break;
+            }
+            if (asignar == 0) {
+                JsfUti.messageError(null, "Error de la aplicación, intente nuevamente", "");
+                return;
+            }
+            params.put("asignar", asignar);
+            if (actualizarSolicitud(usuarioAsignado, tipo)) {
+                if (Utils.isNotEmptyString(correo.getDestinatario()) && enviarCorreo) {
+                    correo.setMensaje(mensaje);
+                    if(notificar){
+                        appServices.enviarCorreo(correo);
+                    }
+                }
+                if (!enviarCorreo) {
+                    for (User ur : usuariosSeleccionados) {
+                        if (ur.getRecursoHumano() != null && ur.getRecursoHumano().getPersona() != null && Utils.isNotEmptyString(ur.getRecursoHumano().getPersona().getCorreo())) {
+                            correo.setDestinatario(ur.getRecursoHumano().getPersona().getCorreo());
+                            correo.setRemitente(session.getUsuarioDocs());
+                            correo.setDestino(new UsuarioDocs(ur.getId(), ur.getNombreUsuario(), ur.getUsuarioNombre()));
+                            if (tipo == 2) {
+                                mensaje = Utils.mailHtmlNotificacion(obtenerUltimosRequisitos() + " Trámite: " + solicitudServicios.getTipoServicio().getNombre(),
+                                        "¡Hola! " + ur.getRecursoHumano().getPersona().getDetalleNombre()
+                                        + " se le notifica la reasignación del trámite N° " + historicoTramites.getCodigo()
+                                        + "<br> Código de Proceso: " + solicitudServicios.getCodigoProceso()
+                                        + "<br> Objecto de Contratación: " + solicitudServicios.getAsunto()
+                                        + "<br><br> <strong>Observación: " + observacionReasignacion + "</strong>"
+                                        + "<br> Últimos Documentos: " + obtenerUltimosRequisitos()
+                                        + (solicitudServicios.getFechaMaximaRespuesta() != null
+                                        ? " <strong>con fecha máxima de respuesta: </strong> " + new SimpleDateFormat("dd-MM-yyyy").format(solicitudServicios.getFechaMaximaRespuesta()) : ""),
+                                        "Gracias por la Atención Brindada",
+                                        "Este correo fue enviado de forma automática y no requiere respuesta.");
+                            } else {
+                                mensaje = Utils.mailHtmlNotificacion(obtenerUltimosRequisitos() + " Trámite: " + solicitudServicios.getTipoServicio().getNombre(),
+                                        "¡Hola! " + solicitudServicios.getUsuarioIngreso().getRecursoHumano().getPersona().getDetalleNombre()
+                                        + " se le notifica que el trámite N° " + historicoTramites.getCodigo() + "presenta novedades"
+                                        + "<br><strong>Observacion:   </strong>" + txtAdicional,
+                                        "Gracias por la Atención Brindada",
+                                        "Este correo fue enviado de forma automática y no requiere respuesta.");
+                            }
+                            correo.setMensaje(mensaje);
+                            if(notificar){
+                                appServices.enviarCorreo(correo);
+                            }
+                        }
+                    }
+
+                }
+                this.reasignarTarea(this.getTaskId(), session.getName_user());
+                this.completeTask(this.getTaskId(), params);
+                this.continuar();
+            }
+        } catch (Exception e) {
+            JsfUti.messageError(null, Messages.error, "");
+            LOG.log(Level.SEVERE, null, e);
+        }
+    }
+
     
     public String getCandidateUsuarioResponsable(List<UsuarioResponsable> usuarios) {
         String cadena = "";

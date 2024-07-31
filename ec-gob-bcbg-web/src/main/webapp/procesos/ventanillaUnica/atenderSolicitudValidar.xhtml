@@ -205,7 +205,7 @@
                     </p:commandButton>
                     <p:spacer width="5" />
                     <p:commandButton value="Grabar" update="tbSolicitud:docNuevos" 
-                                     actionListener="#{ventanillaUnicaMB.agregarDocumento(false, '')}" icon="fa fa-check" style="width: auto;" />
+                                     onclick="#{ventanillaUnicaMB.agregarDocumento(false, '')}" icon="fa fa-check" style="width: auto;" />
                     <p:spacer width="5" />
                     <p:commandButton value="Cancelar" icon="fa fa-close" onclick="PF('DlgoDocumento').hide()" style="width: auto;" />
                 </center>

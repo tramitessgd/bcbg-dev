@@ -211,7 +211,7 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
         historicoTramites.setSecuencial(secuencia.longValue());
         historicoTramites.setNumTramite(num.getId());
         String codigoExterno = solicitudInterna ? "INT-" : "EXT-";
-        historicoTramites.setCodigo(codigoExterno + item.getAbreviatura() + "-"
+        historicoTramites.setCodigo("BCBG-DDVI-"
                 + fmt.format("%05d", historicoTramites.getSecuencial()) + "-" + anio);
 
     }
@@ -676,7 +676,7 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
     }
 
 
-    public void handleFileUpload(FileUploadEvent event) {
+    /*public void handleFileUpload(FileUploadEvent event) {
         if (indice != null) {
             for (IndexacionCampo ic : indice.getCampos()) {
                 if (ic.getObligatorio()) {
@@ -697,6 +697,58 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
             }
         } else {
             JsfUti.messageError(null, "Debe escoger el tipo de índexación", "");
+        }
+    }*/
+    
+    public void handleFileUpload(FileUploadEvent event) {
+        try {
+            if (indice != null) {
+
+                for (IndexacionCampo ic : indice.getCampos()) {
+                    if (ic.getObligatorio()) {
+                        if (Utils.isEmptyString(ic.getDetalle())) {
+                            JsfUti.messageError(null, Messages.camposObligatorios, "");
+                            return;
+                        }
+                    }
+                }
+                uploadedFile = event.getFile();
+                file = FilesUtil.copyFileServer(event.getFile(), SisVars.rutaRepositorioArchivo);
+                JsfUti.messageInfo(null, "Información", "El archivo se subió correctamente.");
+
+                ArchivoIndexDto archivoIndex = new ArchivoIndexDto();
+                //archivoIndex.setTramite(historicoTramites.getCodigo());//solicitudServicios.getTipoServicio().getNombre()
+                //archivoIndex.setNumTramite(historicoTramites.getCodigo());
+                archivoIndex.setEstado(Boolean.TRUE);
+
+                if (documento.getRequisito() != null) {
+                    if (Utils.isNotEmptyString(documento.getDescripcion())) {
+                        archivoIndex.setDetalleDocumento(documento.getDescripcion() + " " + documento.getRequisito().getNombre());
+                    } else {
+                        archivoIndex.setDetalleDocumento(documento.getRequisito().getNombre());
+                    }
+                } else if (Utils.isNotEmptyString(documento.getDescripcion())) {
+                    archivoIndex.setDetalleDocumento(documento.getDescripcion());
+                } else {
+                    //archivoIndex.setDetalleDocumento(historicoTramites.getCodigo());//solicitudServicios.getTipoServicio().getNombre()
+                }
+
+                archivoIndex.setTipoIndexacion(indice.getDescripcion());
+                List<ArchivoIndexCampoDto> detalles = new ArrayList<>();
+                for (IndexacionCampo ic : indice.getCampos()) {
+                    detalles.add(new ArchivoIndexCampoDto(ic.getTipoDato(), ic.getDescripcion(), ic.getCategorias(), ic.getDetalle(), ic.getObligatorio()));
+                }
+                archivoIndex.setDetalles(detalles);
+                ArchivoDocs docs = documentalService.guardarArchivo(uploadedFile, archivoIndex);
+                if (docs != null) {
+                    documento.setCodigoVerificacion(docs.getId());
+                }
+            } else {
+                JsfUti.messageError(null, "Debe escoger el tipo de índexación", "");
+            }
+
+        } catch (Exception e) {
+            JsfUti.messageError(null, "Ocurrió un error al subir el archivo", "");
         }
     }
 
@@ -766,6 +818,18 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
         }
     }        
     
+      public void GuardarDoscSinReasignar() throws IOException {
+        if (Utils.isNotEmpty(documentosNuevos)) {
+           /* documentosNuevos.forEach(docs -> {
+                docs.setSolicitud(new SolicitudServicios(solicitudServicios.getId()));
+            });*/
+            appServices.actualizarSolicitudDocumentos(documentosNuevos);
+           /* documentos = appServices.buscarSolicitudDocumentos(new SolicitudDocumentos(new SolicitudServicios(solicitudServicios.getId())));
+            //ObtenerDocumentosXFase();
+            documentosNuevos = new ArrayList<>();
+            solicitudServicios.setDocumentos(documentos);*/
+        }
+    }
 
     public void anadirFiles(File f, UploadedFile uploadedFile, Boolean estaFirmado) {
         try {
