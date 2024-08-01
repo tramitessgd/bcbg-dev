@@ -28,6 +28,9 @@ public class ServiciosDepartamentoRequisitos implements Serializable {
     private String subfase;
     private String urlDocumento;
     private String idOrigamiDocs;
+    private TipoProceso tipoProceso;
+
+
     
     public ServiciosDepartamentoRequisitos() {
         this.estado = Boolean.TRUE;
@@ -40,6 +43,10 @@ public class ServiciosDepartamentoRequisitos implements Serializable {
 
     public ServiciosDepartamentoRequisitos(TipoTramite tipoTramite) {
         this.tipoTramite = tipoTramite;
+    }
+    
+        public ServiciosDepartamentoRequisitos(TipoProceso tipoProceso) {
+        this.tipoProceso = tipoProceso;
     }
 
     public ServiciosDepartamentoRequisitos(Long id) {
@@ -165,6 +172,14 @@ public class ServiciosDepartamentoRequisitos implements Serializable {
     public void setSubfase(String subfase) {
         this.subfase = subfase;
     }  
+    
+    public TipoProceso getTipoProceso() {
+        return tipoProceso;
+    }
+
+    public void setTipoProceso(TipoProceso tipoProceso) {
+        this.tipoProceso = tipoProceso;
+    }
        
     @Override
     public int hashCode() {

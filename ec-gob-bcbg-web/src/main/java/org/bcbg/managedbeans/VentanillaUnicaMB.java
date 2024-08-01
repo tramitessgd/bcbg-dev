@@ -886,7 +886,7 @@ public class VentanillaUnicaMB extends BpmManageBeanBaseRoot implements Serializ
                         return;
                     }*/
                     //¿Require validación del trámite?
-                    if (sol_serv.getTipoServicio().getValidar()) {
+                    if (false) {//sol_serv.getTipoServicio().getValidar()
                         //ENVIAR A LA TAREA DE VALIDAR
                         asignar = 3;
                         //BUSCA EL USUARIO VALIDADOR
@@ -904,7 +904,7 @@ public class VentanillaUnicaMB extends BpmManageBeanBaseRoot implements Serializ
                     } else {
                         //FINALIZA EL TRÁMITE
                         asignar = 1;
-                        if (Utils.isNotEmptyString(sol_serv.getCorreoNotificacion())) {
+                        if (false) {//Utils.isNotEmptyString(sol_serv.getCorreoNotificacion())
                             correo.setDestinatario(sol_serv.getCorreoNotificacion());
                             correo.setRemitente(session.getUsuarioDocs());
                             correo.setDestino(new UsuarioDocs(sol_serv.getUsuarioIngreso().getId(), sol_serv.getUsuarioIngreso().getNombreUsuario(), sol_serv.getUsuarioIngreso().getUsuarioNombre()));
@@ -1304,11 +1304,11 @@ public class VentanillaUnicaMB extends BpmManageBeanBaseRoot implements Serializ
                             correo.setRemitente(session.getUsuarioDocs());
                             correo.setDestino(new UsuarioDocs(ur.getId(), ur.getNombreUsuario(), ur.getUsuarioNombre()));
                             if (tipo == 2) {
-                                mensaje = Utils.mailHtmlNotificacion(obtenerUltimosRequisitos() + " Trámite: " + solicitudServicios.getTipoServicio().getNombre(),
+                                mensaje = Utils.mailHtmlNotificacion(obtenerUltimosRequisitos() + " Trámite: " /*+ solicitudServicios.getTipoServicio().getNombre()*/,
                                         "¡Hola! " + ur.getRecursoHumano().getPersona().getDetalleNombre()
                                         + " se le notifica la reasignación del trámite N° " + historicoTramites.getCodigo()
-                                        + "<br> Código de Proceso: " + solicitudServicios.getCodigoProceso()
-                                        + "<br> Objecto de Contratación: " + solicitudServicios.getAsunto()
+                                        /*+ "<br> Código de Proceso: " + solicitudServicios.getCodigoProceso()*/
+                                        + "<br> Objeto de Tramite: " + solicitudServicios.getAsunto()
                                         + "<br><br> <strong>Observación: " + observacionReasignacion + "</strong>"
                                         + "<br> Últimos Documentos: " + obtenerUltimosRequisitos()
                                         + (solicitudServicios.getFechaMaximaRespuesta() != null
@@ -1987,7 +1987,7 @@ public class VentanillaUnicaMB extends BpmManageBeanBaseRoot implements Serializ
         this.visiblePanelUsuarios = !this.visiblePanelUsuarios;
         if (this.visiblePanelUsuarios) {
             this.visiblePanelAdmContrato = !this.visiblePanelUsuarios;
-        }
+           }
         //PrimeFaces.current().executeScript("dialogScroll('dlgReasignar', 'frmReasignar');");
     }
 

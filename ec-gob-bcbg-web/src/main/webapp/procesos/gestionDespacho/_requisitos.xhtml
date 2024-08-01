@@ -22,7 +22,7 @@
 
                 <h:panelGroup>
                     <!--<p:outputLabel value="Código de Proceso:" style="font-weight: bold" /> <br></br>
-                    <p:inputText value="#{iniciarTramiteMB.codigoProceso}" style="text-transform: uppercase;width: 98%" /><br/>-->
+                    <p:inputText value="#{iniciarTramiteDespachoMB.codigoProceso}" style="text-transform: uppercase;width: 98%" /><br/>-->
                     <p:outputLabel value="Asunto:"  style="font-weight: bold"/> <br></br>
                     <p:inputTextarea cols="35" rows="6" placeholder="Ingrese el asunto del tramite" 
                                      value="#{iniciarTramiteDespachoMB.asunto}" style="text-transform: uppercase;width: 100%"/>
@@ -43,9 +43,9 @@
                 </h:panelGroup>
             </h:panelGrid>
             <br/>
-            <h:panelGroup>
-                <!--<p:dataTable id="dtRequisitos"
-                             value="#{iniciarTramiteMB.requisitosModelList}" var="dato"
+            <!--<h:panelGroup>
+                <p:dataTable id="dtRequisitos"
+                             value="#{iniciarTramiteDespachoMB.requisitosModelList}" var="dato"
                              widgetVar="dtDatos"  rowIndexVar="i" 
                              emptyMessage="No existen registros"  style="font-size: 12px; ">
                     <p:column headerText="**" width="7">
@@ -73,8 +73,8 @@
                         <center> 
                             <p:commandButton title="Buscar archivo" icon="fa fa-search" 
                                              styleClass="rounded-button text-button" 
-                                             actionListener="#{iniciarTramiteMB.abrirDlgBuscarDocs(dato)}" >
-                                <p:ajax event="dialogReturn" listener="#{iniciarTramiteMB.documentoSeleccionado}" 
+                                             actionListener="#{iniciarTramiteDespachoMB.abrirDlgBuscarDocs(dato)}" >
+                                <p:ajax event="dialogReturn" listener="#{iniciarTramiteDespachoMB.documentoSeleccionado}" 
                                         process="@this"
                                         update=":formMain:dtRequisitos"
                                         />
@@ -82,16 +82,16 @@
                             <p:spacer width="2"/>
                             <p:commandButton title="Cargar archivo" icon="fa fa-upload" 
                                              styleClass="rounded-button text-button" 
-                                             actionListener="#{iniciarTramiteMB.abrirDlgArchivos(dato)}" />
+                                             actionListener="#{iniciarTramiteDespachoMB.abrirDlgArchivos()}" />
                             <p:spacer width="2"/>
                             <p:commandButton title="Borrar Archivo" icon="fa fa-trash" 
                                              styleClass="rounded-button text-button" 
-                                             actionListener="#{iniciarTramiteMB.setFile(dato)}" 
+                                             actionListener="#{iniciarTramiteDespachoMB.setFile(dato)}" 
                                              update=":formMain:dtRequisitos" disabled="#{empty dato.file}" />
                         </center>
                     </p:column>
-                </p:dataTable>-->
-            </h:panelGroup><br/>
+                </p:dataTable>
+            </h:panelGroup><br/>-->
 <!--            <h:panelGroup>
                 <p:commandButton value="Anterior" icon="pi pi-chevron-left" 
                                  actionListener="#{iniciarTramiteMB.mostrarPasoUno()}" 

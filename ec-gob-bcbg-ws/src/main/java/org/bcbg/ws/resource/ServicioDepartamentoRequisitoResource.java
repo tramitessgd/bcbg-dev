@@ -72,5 +72,10 @@ public class ServicioDepartamentoRequisitoResource {
             return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
         }
     }
+        
+    @RequestMapping(value = "requisitos/proceso/{procesoId}", method = RequestMethod.GET)
+    public ResponseEntity<?> findReqProceso(@PathVariable Long procesoId) {
+        return new ResponseEntity<>(service.findReqProceso(procesoId), HttpStatus.OK);
+    }
 
 }

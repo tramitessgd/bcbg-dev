@@ -24,6 +24,9 @@ public class ServiciosDepartamentoItemsRequisitoServices {
         return mapper.toDto(repository.findByTipoTramite_Id(id));
     }
     
+    public List<ServiciosDepartamentoRequisitos> findReqProceso(Long id) {
+        return repository.findByTipoProceso_Id(id);
+    }
     
     public List<ServiciosDepartamentoRequisitos> findRequisitosByServicioDepartamentoAbreviatura(String abrev) {
         return repository.findAllByServiciosDepartamento_Abreviatura(abrev);

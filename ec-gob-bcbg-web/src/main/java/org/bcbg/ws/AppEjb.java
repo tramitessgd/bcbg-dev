@@ -124,6 +124,11 @@ public class AppEjb implements AppServices {
     public List<ServiciosDepartamentoRequisitos> getDeptsItemsRequisito(ServiciosDepartamentoRequisitos serviciosDepartamentoItemRequisitos) {
         return service.methodListGET(SisVars.ws + "serviciosDepartamentoItemsRequisitos/find" + Utils.armarUrlCamposObj(serviciosDepartamentoItemRequisitos, ServiciosDepartamentoRequisitos.class, null), ServiciosDepartamentoRequisitos[].class);
     }
+    
+    @Override
+    public List<ServiciosDepartamentoRequisitos> getRequisitoProceso(Long id) {
+        return service.methodListGET(SisVars.ws + "requisitos/proceso/procesoId=" + id,ServiciosDepartamentoRequisitos[].class);
+    }
 
     @Override
     public List<Rol> getRolesDepartamento(Long id) {

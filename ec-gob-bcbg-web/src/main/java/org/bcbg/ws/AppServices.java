@@ -138,6 +138,8 @@ public interface AppServices {
     public List<ServiciosDepartamento> getListItems(ServiciosDepartamento item);
 
     public List<ServiciosDepartamentoRequisitos> getDeptsItemsRequisito(ServiciosDepartamentoRequisitos serviciosDepartamentoItemRequisitos);
+    
+    public List<ServiciosDepartamentoRequisitos> getRequisitoProceso(Long id); 
 
     public List<UsuarioResponsable> getUsuarioXDepts(Long departamento,Long departamentoBcbg);
 

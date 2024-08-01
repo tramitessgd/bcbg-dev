@@ -11,6 +11,9 @@ public interface ServiciosDepartamentoItemsRequisitoRepository extends JpaReposi
 
     @Query("SELECT new org.bcbg.ws.entities.origami.ServiciosDepartamentoRequisitos(req.id,req.nombre, req.descripcion, req.requerido, req.estado, req.formato_archivo, req.fase, req.subfase) FROM ServiciosDepartamentoRequisitos req WHERE req.tipoTramite.id=:id AND req.nombre <> 'REQUISITOS DE INGRESO'")
     List<ServiciosDepartamentoRequisitos> findByTipoTramite_Id(Long id);
+    
+    @Query("SELECT new org.bcbg.ws.entities.origami.ServiciosDepartamentoRequisitos(req.id,req.nombre, req.descripcion, req.requerido, req.estado, req.formato_archivo, req.fase, req.subfase) FROM ServiciosDepartamentoRequisitos req WHERE req.tipoProceso.id=:id")
+    List<ServiciosDepartamentoRequisitos> findByTipoProceso_Id(Long id);
 
     List<ServiciosDepartamentoRequisitos> findAllByServiciosDepartamento_Abreviatura(String abreviatura);
 

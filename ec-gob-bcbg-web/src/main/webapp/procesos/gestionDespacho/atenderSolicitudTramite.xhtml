@@ -363,7 +363,7 @@
                         </p:panel>
                     </p:fieldset>
                     
-                    <p:fieldset class="contentXFase contentUsuarios" style="margin-bottom: 15px;">
+                    <p:fieldset class="contentXFase contentUsuarios" style="margin-bottom: 15px;" rendered="false">
                         <strong>
                             <p:outputLabel value="ADMINISTRADOR DE CONTRATO" style="font-weight: bold"/>
                         </strong>
@@ -430,7 +430,7 @@
                                      icon="fa fa-check"
                                      styleClass="success-button rounded-button"
                                      update="frmReasignar"
-                                     actionListener="#{ventanillaUnicaMB.completarTareaAsignarAtenderSolicitud(2)}"
+                                     actionListener="#{ventanillaUnicaMB.completarTareaAsignarAtenderTramite(2)}"
                                      process="frmReasignar" />
                     <p:spacer width="5" />
                     <p:commandButton value="Cerrar"

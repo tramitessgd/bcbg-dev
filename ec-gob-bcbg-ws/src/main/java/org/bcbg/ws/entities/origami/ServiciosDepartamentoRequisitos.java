@@ -25,6 +25,10 @@ public class ServiciosDepartamentoRequisitos implements Serializable {
     @ManyToOne(fetch = FetchType.EAGER)
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private TipoTramite tipoTramite;
+    @JoinColumn(name = "tipo_proceso_id", referencedColumnName = "id")
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    private TipoProceso tipoProceso;
     private Long tamanioArchivo;
     @Transient
     private String tamanio;
@@ -178,6 +182,14 @@ public class ServiciosDepartamentoRequisitos implements Serializable {
 
     public void setSubfase(String subfase) {
         this.subfase = subfase;
+    }
+    
+    public TipoProceso getTipoProceso() {
+        return tipoProceso;
+    }
+
+    public void setTipoProceso(TipoProceso tipoProceso) {
+        this.tipoProceso = tipoProceso;
     }
     
     @Override

@@ -16,6 +16,12 @@ public class TipoProceso implements Serializable{
     private Long departamentoId;
     private String respuesta;
     private Departamento departamento;
+    
+    public TipoProceso(Long id) {
+        this.id = id;
+    }
+    
+    public TipoProceso() {}
 
     /**
      * @return the id

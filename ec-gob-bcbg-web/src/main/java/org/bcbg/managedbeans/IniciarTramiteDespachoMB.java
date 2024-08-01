@@ -418,8 +418,8 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
                             }                            
                             item = new ServiciosDepartamento();
                             proceso = new TipoProceso();
-                            ventanilla.completarAsignarAtenderTramite(1, sol_serv,
-                                    historicoTramites, usuariosAsignados,session.getUsuarioDocs(),userListSeleccionados,observacion);
+                            /*ventanilla.completarAsignarAtenderTramite(1, sol_serv,
+                                    historicoTramites, usuariosAsignados,session.getUsuarioDocs(),userListSeleccionados,observacion);*/
                             JsfUti.update("formMain");
                             JsfUti.update("frmContinuar");
                         } else {
@@ -605,16 +605,19 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
             requisitosModelList = new ArrayList<>();
             departamento = proceso.getDepartamento();
             /*solicitudInterna = (item.getInterno() && !item.getExterno()) ? Boolean.TRUE
-                    : (!item.getInterno() && item.getExterno()) ? Boolean.FALSE : null;
+                    : (!item.getInterno() && item.getExterno()) ? Boolean.FALSE : null;*/
 
             ServiciosDepartamentoRequisitos req = null;
-            if (validarTipoServicio && item != null) {
+            /*if (validarTipoServicio && item != null) {
                 req = new ServiciosDepartamentoRequisitos(new ServiciosDepartamento(item.getId()));
             } else if (!validarTipoServicio && item == null) {
                 req = new ServiciosDepartamentoRequisitos(new TipoTramite(tipoTramite.getId()));
-            }
+            }*/
+            /*req = new ServiciosDepartamentoRequisitos(new TipoProceso(proceso.getId()));
+            
             if (req != null) {
-                serviciosRequisitoList = appServices.getDeptsItemsRequisito(req);
+                //serviciosRequisitoList = appServices.getDeptsItemsRequisito(req);
+                serviciosRequisitoList = appServices.getRequisitoProceso(req.getTipoProceso().getId());
                 for (ServiciosDepartamentoRequisitos sv : serviciosRequisitoList) {
                     requisitosModel = new ListaRequisitosModel();
                     requisitosModel.setServiciosRequisitos(sv);
