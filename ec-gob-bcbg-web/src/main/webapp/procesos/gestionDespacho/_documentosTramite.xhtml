@@ -9,12 +9,6 @@
 
     <p:panelGrid id="pnlDocs" columns="1" layout="grid">
         <h:panelGroup id="panelSubirDoc">
-            <!--            
-            <p:fieldset>
-                <p:outputLabel value="ÚLTIMA OBSERVACIÓN USUARIO: #{ventanillaUnicaMB.ultimaObservacion.userCre.toUpperCase()}" style="font-weight: bold; color: #4ea4fb;"/><br/>
-                <p:outputLabel value="#{ventanillaUnicaMB.ultimaObservacion.observacion.toUpperCase()}"/>
-            </p:fieldset>
-            -->
             <p:fieldset legend="Nuevos documentos">
                 <div align="rigth">
                     <p:commandButton value="Agregar" style="float: right" icon="fa fa-plus"  
@@ -75,11 +69,11 @@
                     <h:outputText id="numVisibF#{loopF.index}" escape="true" value=" (#{docXFase.numVisibles} documentos)" />
                     <p:commandButton style="float: right;" icon="pi pi-angle-double-down" action="#{docXFase.enabletable()}" update="pnl#{loopF.index}">
                     </p:commandButton>
-                    <!--
+                    
                     <br></br><br></br>
                     <p:commandButton value="Ver Documentos" action="#{docXFase.enabletable()}" update="pnl#{loopF.index}">
                     </p:commandButton>
-                    -->
+                    
                     <p:panel id="pnl#{loopF.index}"  toggleable="false">
                         <c:forEach items="#{docXFase.documentosXSubFase}" var="docXSubFase"  varStatus="loopSF">
 
@@ -188,15 +182,6 @@
                                          />
 
                         <p:spacer width="10" /> 
-<!--                        <p:commandButton icon="fa fa-times" value="Devolver el trámite"
-                                         styleClass="danger-button rounded-button p-mr-2 p-mb-2"
-                                         process="@this"
-                                         update="frmContinuar"
-                                         oncomplete="PF('rechazoDlg').show()">
-                            <p:confirm header="Confirmación de devolución del trámite"
-                                       message="¿Está seguro devolver el trámite?"
-                                       icon="fa fa-exclamation-triangle" />
-                        </p:commandButton>-->
                     </h:panelGroup>
 
                     <!--cuando se esta resolviendo la devolución de trámites entre diferentes áreas se muestra este boton-->

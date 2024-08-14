@@ -487,6 +487,10 @@ public abstract class BpmManageBeanBaseRoot implements Serializable {
     public void continuar() {
         JsfUti.redirectFaces("/procesos/dashBoard");
     }
+    
+    public void continuarTramite() {
+        JsfUti.redirectFaces("/procesos/gestionDespacho/dashBoardTramites");
+    }
 
     public void tareaResuelta() {
         JsfUti.redirectFaces("/procesos/tareaResuelta");

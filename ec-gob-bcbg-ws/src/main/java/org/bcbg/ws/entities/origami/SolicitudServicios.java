@@ -41,9 +41,12 @@ public class SolicitudServicios {
     @JoinColumn(name = "tipo_tramite_id", referencedColumnName = "id")
     @ManyToOne(fetch = FetchType.EAGER)
     private TipoTramite tipoTramite;
-    @JoinColumn(name = "ente_solicitante_id", referencedColumnName = "id")
+    @JoinColumn(name = "ente_solicitante_id", referencedColumnName = "id")    
     @ManyToOne(fetch = FetchType.EAGER)
     private Persona enteSolicitante;
+    @JoinColumn(name = "tipo_proceso_id", referencedColumnName = "id")
+    @ManyToOne(fetch = FetchType.EAGER)
+    private TipoProceso tipoProceso;
     @Transient
     private List<SolicitudDocumentos> documentos;
     private Boolean finalizado;
@@ -333,5 +336,18 @@ public class SolicitudServicios {
                 ", documentos=" + documentos +
                 ",finalizado=" + finalizado +
                 '}';
+    }
+    /**
+     * @return the tipoProceso
+     */
+    public TipoProceso getTipoProceso() {
+        return tipoProceso;
+    }
+
+    /**
+     * @param tipoProceso the tipoProceso to set
+     */
+    public void setTipoProceso(TipoProceso tipoProceso) {
+        this.tipoProceso = tipoProceso;
     }
 }

@@ -54,6 +54,7 @@ public class SolicitudServiciosDTO {
     private DepartamentoDTO departamento;
     private List<UserTask> usersTasks;
     private String correoNotificacion;
+    private TipoProcesoDTO tipoProceso;
 
     private String fecha; //ESTO ES FECHA DESDE
 
@@ -423,6 +424,20 @@ public class SolicitudServiciosDTO {
 
     public void setAdministradorContratoId(Long administradorContratoId) {
         this.administradorContratoId = administradorContratoId;
+    }
+    
+     /**
+     * @return the tipoProceso
+     */
+    public TipoProcesoDTO getTipoProceso() {
+        return tipoProceso;
+    }
+
+    /**
+     * @param tipoProceso the tipoProceso to set
+     */
+    public void setTipoProceso(TipoProcesoDTO tipoProceso) {
+        this.tipoProceso = tipoProceso;
     }
     
     @Override

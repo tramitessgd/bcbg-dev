@@ -26,6 +26,10 @@ import javax.mail.internet.MimeMultipart;
 import java.io.File;
 import java.io.IOException;
 import java.util.*;
+import javax.activation.DataHandler;
+import javax.activation.DataSource;
+import javax.activation.FileDataSource;
+import org.bcbg.mail.model.CorreoAdjuntoDTO;
 
 @Service
 public class CorreoService {
@@ -87,13 +91,13 @@ public class CorreoService {
             correo.setFechaEnvio(EmailUtils.getFechaMongo());
             correo.setArchivos(new ArrayList<>());
             if (EmailUtils.isNotEmpty(correoDTO.getAdjuntos()) && correo.getId() != null) {
-                for (File f : correoDTO.getAdjuntos()) {
+                /*for (File f : correoDTO.getAdjuntos()) {
                     CorreoArchivo correoArchivo = new CorreoArchivo();
                     correoArchivo.setNombreArchivo(f.getName());
                     correoArchivo.setRutaArchivo(f.getAbsolutePath());
                     correoArchivo.setTipoArchivo(FilenameUtils.getExtension(f.getAbsolutePath()));
                     correo.getArchivos().add(correoArchivo);
-                }
+                }*/
             }
             repository.save(correo);
         }
@@ -144,12 +148,26 @@ public class CorreoService {
             //ADJUNTAR LOS ARCHIVO EN PARTES
             if (EmailUtils.isNotEmpty(correoDTO.getAdjuntos())) {
                 MimeBodyPart file;
-                for (File f : correoDTO.getAdjuntos()) {
+                /*for (File f : correoDTO.getAdjuntos()) {
                     file = new MimeBodyPart();
-                    file.attachFile(f);
+                    String filename = f.getName();
+                    DataSource source = new FileDataSource(filename);
+                    //file.attachFile(f);
+                    file.setDataHandler(new DataHandler(source));
+                    file.setFileName(filename);
+                    multipart.addBodyPart(file);
+                }*/
+                for (CorreoAdjuntoDTO f : correoDTO.getAdjuntos()) {
+                    file = new MimeBodyPart();
+                    String filename = f.getPath();
+                    DataSource source = new FileDataSource(filename);
+                    //file.attachFile(f);
+                    file.setDataHandler(new DataHandler(source));
+                    file.setFileName(filename);
                     multipart.addBodyPart(file);
                 }
             }
+            //System.out.println("enviarCorreo..."+correoDTO.getAdjuntos().size());
             //AGREGAR MULTIPART EN CUERPO DEL MENSAJE
             mimeMessage.setContent(multipart);
             // ENVIAR MENSAJE

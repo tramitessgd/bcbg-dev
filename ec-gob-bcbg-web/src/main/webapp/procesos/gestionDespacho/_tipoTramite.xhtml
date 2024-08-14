@@ -16,7 +16,7 @@
                                      style="min-width:100% !important; max-width: 0 !important" autoWidth="true">
                         <p:ajax listener="#{iniciarTramiteDespachoMB.initProcesosDepartamentos()}" 
                                 update="formMain"/>
-                        <f:selectItem class="select_one_menu" itemLabel="Seleccione" itemValue="#{null}"/>
+                        <!--<f:selectItem class="select_one_menu" itemLabel="Seleccione" itemValue="#{null}"/>-->
                         <f:selectItems value="#{iniciarTramiteDespachoMB.departamentos}" var="dpt" 
                                        itemLabel="#{dpt.nombre}" itemValue="#{dpt}" class="select_one_menu"/>
                     </p:selectOneMenu>    
@@ -54,7 +54,7 @@
                                      rowKey="#{user.id}" 
                                      selection="#{iniciarTramiteDespachoMB.usuariosSelect}">
                             <p:ajax event="rowSelect" listener="#{iniciarTramiteDespachoMB.onRowSelect}" update="dtUsuariosSelect" />
-                            <p:ajax event="rowSelectCheckbox" listener="#{iniciarTramiteDespachoMB.onRowSelect}"  update="dtUsuariosSelect"  />
+                            <p:ajax event="rowSelectCheckbox" listener="#{iniciarTramiteDespachoMB.onRowSelect}"  />
     <!--                    <p:ajax event="rowUnselectCheckbox"  update="dtUsuariosSelect"  />
                             <p:ajax event="rowUnselect" update="dtUsuariosSelect" />
                             <p:ajax event="toggleSelect"  update="dtUsuariosSelect" />-->
@@ -134,58 +134,17 @@
                     </h:panelGroup>
 
                 </h:panelGrid>
-                <!--<h:panelGroup>
-                        <p:outputLabel value="Dirección" /> <br></br>
-                        <p:inputText id="direccionSolicitante"  value="#{iniciarTramiteMB.solicitante.direccion}" style="text-transform: uppercase;width: 98%">
-                            <p:keyFilter regEx="/[0-9-a-zA-ZÀ-ú\\s\\ ]+/"/>
-                        </p:inputText>
-                    </h:panelGroup>-->
+
                 <h:panelGroup>
-                    <p:outputLabel value="Correo*" /> <br></br>
+                    <p:outputLabel value="Correo" /> <br></br>
                     <div class="ui-inputgroup">
-                        <p:inputText id="intputcorreoEdit" value="#{iniciarTramiteDespachoMB.correo}" disabled="#{iniciarTramiteDespachoMB.deshabilitarCorreo()}"
-                                     size="#{iniciarTramiteDespachoMB.size}" style="min-width:90% !important; max-width: 0 !important">
+                        <p:inputText id="intputcorreoEdit" value="#{iniciarTramiteDespachoMB.correo}" disabled="true"
+                                     size="#{iniciarTramiteDespachoMB.size}" style="width:98%">
                             <p:keyFilter for="intputcorreoEdit" testFunction="return c != '@';"/>
                         </p:inputText>
-                        <!--<p:selectOneMenu id="hideNoselectionOption" value="#{iniciarTramiteDespachoMB.dominio}" 
-                                         disabled="#{iniciarTramiteDespachoMB.deshabilitarCorreo()}"
-                                         style="min-width:27% !important; max-width: 0 !important" autoWidth="false"
-                                         editable="true" filter="true" filterMatchMode="contains">
-                            <f:selectItems value="#{iniciarTramiteDespachoMB.dominios}"
-                                           var="d"
-                                           itemLabel="#{d.descripcion}" itemValue="#{d.descripcion}"/>                                    
-                        </p:selectOneMenu>-->
-                        <div class="ui-inputgroup-addon">
-                            <p:selectBooleanCheckbox id="selectPrim" value="#{iniciarTramiteDespachoMB.seleccionarCorreo}"/>
-                        </div>
-                    </div>
+                     </div>
                 </h:panelGroup>
-                <!--<h:panelGroup rendered="#{iniciarTramiteMB.habilitarCorreoSecundario()}">
-                    <p:outputLabel value="Correo Secundario" /> <br></br>
-                    <div class="ui-inputgroup">
-                        <p:inputText id="intputcorreoInstEdit" value="#{iniciarTramiteDespachoMB.correoSecundario}"
-                                     size="#{iniciarTramiteMB.size}" style="min-width:63% !important; max-width: 0 !important">
-                            <p:keyFilter for="intputcorreoInstEdit" testFunction="return c != '@';"/>
-                        </p:inputText>
-                        <p:selectOneMenu id="hideintputcorreoInst" value="#{iniciarTramiteMB.dominioSecundario}"
-                                         style="min-width:27% !important; max-width: 0 !important" autoWidth="false"
-                                         editable="true" filter="true" filterMatchMode="contains">
-                            <f:selectItems value="#{iniciarTramiteMB.dominios}"
-                                           var="d"
-                                           itemLabel="#{d.descripcion}" itemValue="#{d.descripcion}"/>                                    
-                        </p:selectOneMenu>
-                        <div class="ui-inputgroup-addon">
-                            <p:selectBooleanCheckbox id="selectSecund" rendered="#{iniciarTramiteMB.habilitarCorreoSecundario()}"
-                                                     value="#{iniciarTramiteMB.selecionarCorreoSecundario}"/>
-                        </div>
-                    </div>
-                </h:panelGroup>-->
                 <h:panelGrid columns="2">
-                    <!--                    <h:panelGroup>
-                                            <p:outputLabel value="Celular:" /> <br></br>
-                                            <p:inputMask mask="9999999999" value="#{iniciarTramiteMB.solicitante.celular}" 
-                                                         style="text-transform: uppercase;width: 98%"/>
-                                        </h:panelGroup>-->
                     <h:panelGroup>
                         <p:outputLabel value="Teléfono:" /> <br></br>
                         <p:inputMask mask="(99)9999999" value="#{iniciarTramiteDespachoMB.solicitante.telefono}" 

@@ -27,6 +27,7 @@ public class RemoteService {
             System.out.println("STATUS CORREO " + response.getStatusCode());
             if (response.getStatusCode() == HttpStatus.OK) {
                 //   return response.getBody();
+                System.out.println("--enviarCorreo--");                
             }
             //return null;
         } catch (Exception e) {

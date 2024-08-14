@@ -64,6 +64,7 @@ import org.primefaces.event.RowEditEvent;
 import org.primefaces.event.SelectEvent;
 import org.primefaces.event.UnselectEvent;
 import org.primefaces.model.file.UploadedFile;
+import java.util.stream.Collectors;
 
 
 /**
@@ -76,6 +77,7 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
 
     private List<TipoTramite> tipoTramites;
     private TipoTramite tipoTramite;
+    private SolicitudServicios solicitudServicios;
     private HistoricoTramites historicoTramites;
     private ServiciosDepartamentoRequisitos serviciosDepartamentoItemRequisito;
     private List<ServiciosDepartamentoRequisitos> serviciosRequisitoList;
@@ -114,6 +116,7 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
     private String usuariosSeleccionadosText;
     private File file;
     private UploadedFile uploadedFile;
+    private List<File> listFile;
     private List<SolicitudDocumentos> documentos, documentosNuevos;
     
      @PostConstruct
@@ -171,6 +174,8 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
         indice = new Indexacion();
         documentosNuevos = new ArrayList<>();
         documento = new SolicitudDocumentos();
+        listFile = new ArrayList<>();
+        solicitudServicios = appServices.buscarSolicitudServicios(new SolicitudServicios(new HistoricoTramites(null, session.getNumTramite())));
     }
 
     public void mostrarPasoUno() {
@@ -217,6 +222,7 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
     }
 
     private Boolean validarPasoUno() {
+        
         if (solicitante.getId() == null) {
             JsfUti.messageError(null, "Debe ingresar los datos el solicitante", "");
             return Boolean.FALSE;
@@ -224,51 +230,7 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
         if (!validarSolicitante()) {
             return Boolean.FALSE;
         }
-        //proceso = new TipoProceso();
-        /*if (departamento == null || departamento.getId() == null) {
-            JsfUti.messageError(null, "Debe escoger el departamento", "");
-            return Boolean.FALSE;
-        }*/
-        /*if (validarTipoServicio) {
-            if (tipoTramite == null || tipoTramite.getId() == null) {
-                JsfUti.messageError(null, "Debe escoger el tipo de trámite", "");
-                return Boolean.FALSE;
-            }
-            if (item == null || item.getId() == null) {
-                JsfUti.messageError(null, "Debe escoger el servicio", "");
-                return Boolean.FALSE;
-            }
-        }*/
-        if (solicitante.getCorreo() != null && !solicitante.getCorreo().isEmpty()) {
-            if (!Utils.validacionCorreos(solicitante.getCorreo())) {
-                JsfUti.messageError(null, "Ingrese un email correcto", "");
-                return Boolean.FALSE;
-            }
-        }
-        if (solicitudInterna == null) {
-            JsfUti.messageError(null, "Especifique si es un trámite interno o externo", "");
-            return Boolean.FALSE;
-        }
-        /*if (habilitarCorreoSecundario()) {*/
-            if (!seleccionarCorreo) {
-                JsfUti.messageError(null, "Debe seleccionar el correo para las notificaciones", "");
-                return Boolean.FALSE;
-            }
-            // if (seleccionarCorreo && selecionarCorreoSecundario) {
-            // JsfUti.messageError(null, "Debe seleccionar solo un correo.", "");
-            // return Boolean.FALSE;
-            // }
-        /*}*/
-        /*if (Utils.isEmpty(usuariosSelect)) {
-            JsfUti.messageError(null, "Debe asignar al menos a un usuario al trámite", "");
-            return Boolean.FALSE;
-        }*/
-        /*for (UsuarioResponsable ur : usuariosSelect) {
-            if (!ur.getUsuario().getDisponible()) {
-                JsfUti.messageError(null, ur.getUsuario().getEstadoDisponible(), "");
-                return Boolean.FALSE;
-            }
-        }*/
+
         return Boolean.TRUE;
     }
 
@@ -296,10 +258,17 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
                                 ,
                                 "<strong>Gracias por la Atención Brindada</strong><br>",
                                 "Este correo fue enviado de forma automática y no requiere respuesta."));
+                        correoEnviar.setAdjuntos(listFile);                        
                         correoEnviar.setRemitente(session.getUsuarioDocs());
                         correoEnviar.setDestino(new UsuarioDocs(ur.getUsuario().getId(),
                                 ur.getUsuario().getNombreUsuario(), ur.getUsuario().getUsuarioNombre()));
                         appServices.enviarCorreo(correoEnviar);
+                        try{
+                            listFile.clear();
+                            uploadedFile.delete();
+                        }catch(Exception e){
+                            e.printStackTrace();
+                        }
                     }
                 }
             }
@@ -311,14 +280,7 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
             correoEnviar.setNumeroTramite(historicoTramites.getCodigo());
             correoEnviar.setNombresDetinatario(solicitante.getNombreCompleto());
             correoEnviar.setAsunto("TRAMITE: " + proceso.getDescripcion());
-            /*sif (seleccionarCorreo && !selecionarCorreoSecundario) {
-                correoEnviar.setDestinatario(solicitante.getCorreo());
-            } else if (seleccionarCorreo && selecionarCorreoSecundario) {
-                String solicitantes = solicitante.getCorreo() + ";" + solicitante.getCorreoSecundario();
-                correoEnviar.setDestinatario(solicitantes);
-            } else {
-                correoEnviar.setDestinatario(solicitante.getCorreoSecundario());
-            }*/
+
             correoEnviar.setDestinatario(solicitante.getCorreo());
             
             correoEnviar.setMensaje(Utils.mailHtmlNotificacion(
@@ -404,8 +366,9 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
                         sol_serv = solicitudDepartamento.getSolicitud();
                         solicitudDepartamento.setResponsables(usuariosAsignados);
                         solicitudDepartamento.setFecha(new Date());
-                        solicitudDepartamento = (SolicitudDepartamento) service.methodPOST(solicitudDepartamento,
-                                SisVars.ws + "solicitudDepartamentos/guardar", SolicitudDepartamento.class);
+                        /*solicitudDepartamento = (SolicitudDepartamento) service.methodPOST(solicitudDepartamento,
+                                SisVars.ws + "solicitudDepartamentos/guardar", SolicitudDepartamento.class);*/
+                        solicitudDepartamento = appServices.guardarSolicitudDepartamento(solicitudDepartamento);
                         observacion = "";
                         asunto = "";
                         if (solicitudDepartamento != null && solicitudDepartamento.getId() != null) {
@@ -444,22 +407,11 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
 
     public Boolean validacionesTramite() {
         try {
-            /*if (tipoTramite.getId() == null) {
-                JsfUti.messageInfo(null, Messages.iniciarProcesoError, "");
-                return Boolean.FALSE;
-            }
-            if (validarRequisitos()) {
-                JsfUti.messageError(null, Messages.iniciarProcesoRequisitosError, "");
-                return Boolean.FALSE;
-            }*/
+
             if (asunto == null || asunto.isEmpty()) {
                 JsfUti.messageError(null, "", "Ingrese un asunto");
                 return Boolean.FALSE;
             }
-            /*if (observacion == null || observacion.isEmpty()) {
-                JsfUti.messageError(null, "", "Ingrese una observacion");
-                return Boolean.FALSE;
-            }*/
             if (solicitudInterna == null) {
                 JsfUti.messageError(null, "", "Especifique si es un trámite externo o interno");
                 return Boolean.FALSE;
@@ -483,15 +435,6 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
         solicitudServicios.setFechaCreacion(new Date());
         solicitudServicios.setStatus("A");
         solicitudServicios.setPrioridad(50);
-        /*if (habilitarCorreoSecundario()) {
-            if (seleccionarCorreo && !selecionarCorreoSecundario) {
-                solicitudServicios.setCorreoNotificacion(solicitante.getCorreo());
-            } else {
-                solicitudServicios.setCorreoNotificacion(solicitante.getCorreoSecundario());
-            }
-        } else {
-            solicitudServicios.setCorreoNotificacion(solicitante.getCorreo());
-        }*/
         solicitudServicios.setCorreoNotificacion(solicitante.getCorreo());
         historicoTramites.setCorreoNotificacion(solicitudServicios.getCorreoNotificacion());
         solicitudServicios.setDepartamento(departamento);
@@ -561,6 +504,11 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
 
     private void initDepartamentos() {
         departamentos = appServices.findAllCustomDireccionDepartamento();
+        departamentos = departamentos.stream()
+                    .filter(d->"DEP-64".equals(d.getCodigo().trim()))
+                    .collect(Collectors.toList());
+        procesoList = new ArrayList<>();
+        procesoList = appServices.getProcesosXDepartamento(departamentos.get(0).getId());
     }
 
     public void initDepartamentoDesdeTipoTramite() {
@@ -604,16 +552,8 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
             serviciosRequisitoList = new ArrayList<>();
             requisitosModelList = new ArrayList<>();
             departamento = proceso.getDepartamento();
-            /*solicitudInterna = (item.getInterno() && !item.getExterno()) ? Boolean.TRUE
-                    : (!item.getInterno() && item.getExterno()) ? Boolean.FALSE : null;*/
-
             ServiciosDepartamentoRequisitos req = null;
-            /*if (validarTipoServicio && item != null) {
-                req = new ServiciosDepartamentoRequisitos(new ServiciosDepartamento(item.getId()));
-            } else if (!validarTipoServicio && item == null) {
-                req = new ServiciosDepartamentoRequisitos(new TipoTramite(tipoTramite.getId()));
-            }*/
-            /*req = new ServiciosDepartamentoRequisitos(new TipoProceso(proceso.getId()));
+            req = new ServiciosDepartamentoRequisitos(new TipoProceso(proceso.getId()));
             
             if (req != null) {
                 //serviciosRequisitoList = appServices.getDeptsItemsRequisito(req);
@@ -624,12 +564,35 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
                     requisitosModel.setFile(requisitosModel.getFile());
                     requisitosModelList.add(requisitosModel);
                 }
-            }*/
+            }
             initListUsuarios();
         } catch (Exception e) {
             System.out.println("//Exception Requisitos " + e.getMessage());
         }
     }
+        public void findRequisitos() {
+        try {
+            serviciosRequisitoList = new ArrayList<>();
+            requisitosModelList = new ArrayList<>();
+
+            ServiciosDepartamentoRequisitos req = null;
+            req = new ServiciosDepartamentoRequisitos(new TipoProceso(solicitudServicios.getTipoProceso().getId()));
+            
+            if (req != null) {
+                //serviciosRequisitoList = appServices.getDeptsItemsRequisito(req);
+                serviciosRequisitoList = appServices.getRequisitoProceso(req.getTipoProceso().getId());
+                for (ServiciosDepartamentoRequisitos sv : serviciosRequisitoList) {
+                    requisitosModel = new ListaRequisitosModel();
+                    requisitosModel.setServiciosRequisitos(sv);
+                    requisitosModel.setFile(requisitosModel.getFile());
+                    requisitosModelList.add(requisitosModel);
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("//Exception Requisitos " + e.getMessage());
+        }
+    }
+    
     public String getArchivoPermitido() {
 //        System.out.println("doucmento requisito:"+documento.getRequisito());
         if (documento.getRequisito() != null && !documento.getRequisito().getNombre().isEmpty()) {
@@ -657,7 +620,7 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
         }
         return "/(\\.|\\/)(gif|jpe?g|png|pdf)$/i";
     }
-
+ 
     public void cargarArchivos(FilesUploadEvent event) {
         try {
             System.out.println("cargarArchivos");
@@ -677,36 +640,68 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
             JsfUti.messageError(null, "Ocurrió un error al subir el archivo", "");
         }
     }
-
-
-    /*public void handleFileUpload(FileUploadEvent event) {
-        if (indice != null) {
-            for (IndexacionCampo ic : indice.getCampos()) {
-                if (ic.getObligatorio()) {
-                    if (Utils.isEmptyString(ic.getDetalle())) {
-                        JsfUti.messageError(null, Messages.camposObligatorios, "");
-                        return;
-                    }
-                }
-            }
-            try {
-                file = FilesUtil.copyFileServer(event.getFile(), SisVars.rutaRepositorioArchivo);
-                anadirFiles(file, event.getFile(), false);
-                JsfUti.update("messages");
-                JsfUti.messageInfo(null, "Información", "El archivo se subió correctamente.");
-
-            } catch (IOException e) {
-                JsfUti.messageError(null, "Ocurrió un error al subir el archivo", "");
-            }
-        } else {
-            JsfUti.messageError(null, "Debe escoger el tipo de índexación", "");
+      
+    public void cargarArchivo(FileUploadEvent event) {
+        this.uploadedFile = null;
+        System.out.println("event.getFile().getContentType():  " + event.getFile().getContentType());
+        uploadedFile  = event.getFile();
+        if (uploadedFile != null && uploadedFile.getContent() != null && uploadedFile.getContent().length > 0 && uploadedFile.getFileName() != null) {
+            System.out.println("file: " + uploadedFile.getContentType());
+            this.uploadedFile = uploadedFile;
+            JsfUti.messageInfo(null, "Archivo cargado correctamente", "");
         }
-    }*/
+    }
+    
+        public void grabarArchivo() {
+        try {
+                if (uploadedFile != null) {
+                    ArchivoDocs docs = documentalService.guardarArchivo(uploadedFile, crearAchivoDto(uploadedFile.getContentType()));
+
+                    file = new File(docs.getRuta());
+                    listFile.add(file);
+
+                    if (docs != null) {
+                        if (Utils.isNotEmpty(docs.getImagenes())) {
+                            ss.borrarDatos();
+                            ss.instanciarParametros();
+                            ss.agregarParametro("archivoId", docs.getId());
+                             JsfUti.messageInfo(null, "Archivo guardado correctamente", "");
+                            closeDialogDoc();
+                        } else if (Utils.isNotEmptyString(docs.getId())) {
+                            JsfUti.messageInfo(null, "Archivo cargado correctamente", "");
+                        } else {
+                            JsfUti.messageError(null, Messages.intenteNuevamente, "");
+                        }
+                    } else {
+                        JsfUti.messageError(null, Messages.intenteNuevamente, "");
+                    }
+                } else {
+                    JsfUti.messageError(null, Messages.subirArchivo, "");
+                }            
+        } catch (Exception e) {
+            e.printStackTrace();            
+        }
+
+    }
+        
+     public ArchivoIndexDto crearAchivoDto(String contentType) {
+        ArchivoIndexDto archivoIndex = new ArchivoIndexDto();
+        archivoIndex.setDetalleDocumento(indice.getDescripcionArchivo());
+        archivoIndex.setEstado(Boolean.TRUE);
+        archivoIndex.setTipoIndexacion(indice.getDescripcion());
+        archivoIndex.setFormatoUpload(contentType);
+        List<ArchivoIndexCampoDto> detalles = new ArrayList<>();
+        for (IndexacionCampo ic : indice.getCampos()) {
+            detalles.add(new ArchivoIndexCampoDto(ic.getTipoDato(), ic.getDescripcion(), ic.getCategorias(), ic.getDetalle(), ic.getObligatorio()));
+        }
+        archivoIndex.setDetalles(detalles);
+        return archivoIndex;
+    }
+ 
     
     public void handleFileUpload(FileUploadEvent event) {
         try {
             if (indice != null) {
-
                 for (IndexacionCampo ic : indice.getCampos()) {
                     if (ic.getObligatorio()) {
                         if (Utils.isEmptyString(ic.getDetalle())) {
@@ -715,7 +710,7 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
                         }
                     }
                 }
-                uploadedFile = event.getFile();
+                setUploadedFile(event.getFile());
                 file = FilesUtil.copyFileServer(event.getFile(), SisVars.rutaRepositorioArchivo);
                 JsfUti.messageInfo(null, "Información", "El archivo se subió correctamente.");
 
@@ -742,7 +737,7 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
                     detalles.add(new ArchivoIndexCampoDto(ic.getTipoDato(), ic.getDescripcion(), ic.getCategorias(), ic.getDetalle(), ic.getObligatorio()));
                 }
                 archivoIndex.setDetalles(detalles);
-                ArchivoDocs docs = documentalService.guardarArchivo(uploadedFile, archivoIndex);
+                ArchivoDocs docs = documentalService.guardarArchivo(getUploadedFile(), archivoIndex);
                 if (docs != null) {
                     documento.setCodigoVerificacion(docs.getId());
                 }
@@ -762,23 +757,25 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
     
     public void agregarDocumento(Boolean tieneFirma, String archivo) {
         try {
-            if (file != null && uploadedFile != null && documento != null) {
+            if (file != null && getUploadedFile() != null && documento != null) {
 //            SolicitudDocumentos documento = new SolicitudDocumentos();
+                findRequisitos();
                 documento.setEstado("A");
                 documento.setFechaCreacion(new Date());
                 String nombreU = file.getAbsolutePath().substring(file.getAbsolutePath().lastIndexOf('\\') + 1, file.getAbsolutePath().length());
                 documento.setNombreArchivo(nombreU);
-                documento.setTipoArchivo(uploadedFile.getContentType());
+                documento.setTipoArchivo(getUploadedFile().getContentType());
                 documento.setTieneFirmaElectronica(tieneFirma);
                 documento.setRutaArchivo(!archivo.isEmpty() ? archivo : file.getAbsolutePath());
                 documento.setUsuario(session.getName_user());
-               //documento.setSolicitud(new SolicitudServicios(solicitudServicios.getId()));
+                documento.setSolicitud(new SolicitudServicios(solicitudServicios.getId()));
                 documento.setEsfinal(true);
+                documento.setRequisito(requisitosModelList.get(0).getServiciosRequisitos());
                 documentosNuevos.add(documento);
 
                 JsfUti.executeJS("PF('DlgoDocumento').hide()");
                 file = null;
-                uploadedFile = null;
+                setUploadedFile(null);
             } else {
                 JsfUti.messageError(null, "Debe subir un documento para continuar y escribir una despcripción", "");
             }
@@ -788,7 +785,7 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
     }
      public void agregarFirmarDocumento(Boolean imagenPDF) {
         try {
-            if (file != null && uploadedFile != null) {
+            if (file != null && getUploadedFile() != null) {
                 if (session.getFirmaElectronica() != null) {
                     FirmaElectronica fe = session.getFirmaElectronica();
                     fe.setArchivoFirmar(file.getAbsolutePath());
@@ -826,7 +823,12 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
            /* documentosNuevos.forEach(docs -> {
                 docs.setSolicitud(new SolicitudServicios(solicitudServicios.getId()));
             });*/
+           try{
             appServices.actualizarSolicitudDocumentos(documentosNuevos);
+            JsfUti.messageInfo(null, "Información", "El archivo se guardo correctamente.");
+            }catch(Exception e){
+            System.out.print("GuardarDoscSinReasignar-"+e.getMessage());
+            }
            /* documentos = appServices.buscarSolicitudDocumentos(new SolicitudDocumentos(new SolicitudServicios(solicitudServicios.getId())));
             //ObtenerDocumentosXFase();
             documentosNuevos = new ArrayList<>();
@@ -1156,13 +1158,7 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
                 return Boolean.FALSE;
             }
         }
-        // if (habilitarCorreoSecundario()) {
-        // if (correoSecundario == null || correoSecundario.isEmpty()) {
-        // JsfUti.messageError(null, "Ingrese el correo secundario del solicitante",
-        // "");
-        // return Boolean.FALSE;
-        // }
-        // }
+
         if (correo == null || correo.isEmpty()) {
             JsfUti.messageError(null, "Ingrese el correo del solicitante", "");
             return Boolean.FALSE;
@@ -1717,6 +1713,33 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
 
     public void setDocumento(SolicitudDocumentos documento) {
         this.documento = documento;
+    }
+        /**
+     * @return the uploadedFile
+     */
+    public UploadedFile getUploadedFile() {
+        return uploadedFile;
+    }
+
+    /**
+     * @param uploadedFile the uploadedFile to set
+     */
+    public void setUploadedFile(UploadedFile uploadedFile) {
+        this.uploadedFile = uploadedFile;
+    }
+
+    /**
+     * @return the listFile
+     */
+    public List<File> getListFile() {
+        return listFile;
+    }
+
+    /**
+     * @param listFile the listFile to set
+     */
+    public void setListFile(List<File> listFile) {
+        this.listFile = listFile;
     }
 
 }

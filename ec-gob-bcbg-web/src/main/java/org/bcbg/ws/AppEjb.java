@@ -127,7 +127,7 @@ public class AppEjb implements AppServices {
     
     @Override
     public List<ServiciosDepartamentoRequisitos> getRequisitoProceso(Long id) {
-        return service.methodListGET(SisVars.ws + "requisitos/proceso/procesoId=" + id,ServiciosDepartamentoRequisitos[].class);
+        return service.methodListGET(SisVars.ws + "requisitos/proceso/findProcesoId/" + id,ServiciosDepartamentoRequisitos[].class);
     }
 
     @Override

@@ -51,33 +51,6 @@
                         <f:convertDateTime pattern="dd/MM/yyyy HH:mm"/>
                     </p:outputLabel>
                 </p:column>
-                <!--
-                <p:column headerText="Fecha Entrega" width="100">
-                    <p:outputLabel value="#{v_task.fechaEntrega}" style="font-size: 12px">
-                        <f:convertDateTime pattern="dd/MM/yyyy HH:mm"/>
-                    </p:outputLabel>
-                </p:column>
-                -->
-                <!--<p:column headerText="Objeto Contratación" style="text-align: center;" width="150" filterMatchMode="contains" filterBy="#{v_task.asunto}" filterStyle="width: 90%">
-                    <p:outputLabel value="#{v_task.asunto}" style="font-size: 12px">
-                    </p:outputLabel>
-                </p:column>-->
-                <!--<p:column headerText="Objeto Contratación" filterBy="#{v_task.asunto}" style="text-align: center" filterMatchMode="contains">
-                     <h:outputText value="#{v_task.asunto}" />
-                </p:column>-->
-                <!--<p:column headerText="Código de Proceso" filterBy="#{v_task.ciRucSolicitante}" width="100"
-                          style="text-align: center;">
-                    <p:outputLabel value="#{v_task.codigoProceso}" style="text-transform: uppercase; font-size: 12px"/>
-                </p:column>-->
-                <!--<p:column headerText="Código de Proceso" filterBy="#{v_task.codigoProceso}">
-                    <p:outputLabel value="#{v_task.codigoProceso}" />
-                </p:column>-->
-                <!--
-                <p:column headerText="Identificación" filterBy="#{v_task.ciRucSolicitante}" width="100"
-                          style="text-align: center;">
-                    <p:outputLabel value="#{v_task.ciRucSolicitante}" style="text-transform: uppercase; font-size: 12px"/>
-                </p:column>
-                -->
                 <p:column headerText="Trámite" style="text-align: center;" filterMatchMode="contains" filterBy="#{v_task.codigo}" filterStyle="width: 90%" width="150">
                     <center>
                         <p:outputLabel value="#{v_task.codigo==null?'--':v_task.codigo}" style="text-transform: uppercase; font-size: 12px"/>

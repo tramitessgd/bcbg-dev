@@ -8,12 +8,14 @@
                 xmlns="http://www.w3.org/1999/xhtml">
     <ui:define name="title">Atender Tramite</ui:define>
     <ui:define name="content">
+         <style type="text/css">
+            .ui-fileupload-row {
+                display: flex !important;
+                flex-direction: column !important;
+            }
+        </style>
         <h:form id="formMain" prependId="false">
-
-
-
             <script  type="text/javascript">
-
                 function urlIframe() {
                     //     const iframeReference = document.getElementById("frameTramite");
                     var iframes = document.getElementById("frameTramite").contentDocument.referrer;
@@ -90,13 +92,16 @@
                                                 <!--<p:outputLabel value="Código de Proceso"
                                                                style="font-weight: bold;"/><br/>
                                                 <p:outputLabel value="#{ventanillaUnicaMB.solicitudServicios.codigoProceso}"/><br/><br/>-->
-                                                <p:outputLabel value="Objeto de la Contratación"
-                                                               style="font-weight: bold;"/><br/>
+                                                <p:outputLabel value="Asunto del Tramite:" style="font-weight: bold;"/><br/>
                                                 <p:outputLabel value="#{ventanillaUnicaMB.solicitudServicios.asunto}"/><br/><br/>
                                                 <!--<p:outputLabel value="Observación de Inicio del trámite" style="font-weight: bold;"/><br/>
                                                 <p:outputLabel value="#{ventanillaUnicaMB.solicitudServicios.descripcionInconveniente}"/><br/><br/>-->
                                                 <p:outputLabel value="Última observación usuario: #{ventanillaUnicaMB.ultimaObservacion.userCre}" style="font-weight: bold;"/><br/>
-                                                <p:outputLabel value="#{ventanillaUnicaMB.ultimaObservacion.observacion}"/>
+                                                <p:outputLabel value="#{ventanillaUnicaMB.ultimaObservacion.observacion}"/><br/>
+                                                <p:outputLabel value="Tiempo de atención: " style="font-weight: bold;"/>
+                                                <p:outputLabel value="#{ventanillaUnicaMB.solicitudServicios.tipoProceso.horas==null?
+                                                                        ventanillaUnicaMB.solicitudServicios.tipoProceso.dias.toString().concat(' Dias') 
+                                                                        :ventanillaUnicaMB.solicitudServicios.tipoProceso.horas.toString().concat(' Horas') }"/>
                                             </div>
                                         </div>
                                     </div>
@@ -108,47 +113,11 @@
                                     </div><br/> 
 
                                     <br/>
-                                    <!--
-                                    <h:panelGroup  style="vertical-align: top !important">
-                                        <p:outputLabel value="Referencia:" title="Número de referencia del trámite, ejemplo: NRO PROCESO, NRO INCENDIO ..."  style="font-weight: bold" /><br/>
-                                        <p:inputText value="#{ventanillaUnicaMB.solicitudServicios.campoReferencia}"  style=" width: 100%" />        
-                                    </h:panelGroup>
-                                    -->
-                                    <!--<h:panelGroup  style="vertical-align: top !important">
-                                        <p:outputLabel value="Código de Proceso" title="Código de Proceso, ejemplo: SIE-BCBG- ..."  style="font-weight: bold" /><br/>
-                                        <p:inputText value="#{ventanillaUnicaMB.solicitudServicios.codigoProceso}"  style=" width: 100%" />        
-                                    </h:panelGroup>-->
-                                    <br/><br/>
+                                     <br/><br/>
                                     <h:panelGroup  style="vertical-align: top !important">
                                         <p:outputLabel value="Respuesta" style="font-weight: bold" /><br/>
                                         <p:inputTextarea value="#{ventanillaUnicaMB.solicitudServicios.informe}" rows="10"  style=" width: 100%" cols="50"/>        
                                     </h:panelGroup><br/><br/>
-                                    <!--<h:panelGroup  >
-                                        <p:outputLabel value="Url relacionada" style="font-weight: bold; width: 100%" /><br/>
-                                        <div class="ui-inputgroup">
-                                            <p:inputText id="txtUrl" value="#{ventanillaUnicaMB.urls}" style=" width: 100%"   />
-
-                                            <p:commandButton id="btnaddurl" icon="fa fa-plus" actionListener="#{ventanillaUnicaMB.agregarUrl()}" update="tbSolicitud:dtUrls"/> 
-
-                                        </div>
-                                        <br/>
-                                        <p:dataTable id="dtUrls" value="#{ventanillaUnicaMB.solicitudServicios.urls}" var="u"
-                                                     rowIndexVar="index" 
-                                                     emptyMessage="No existen url relacionadas">
-                                            <p:column headerText="URLs">
-                                                #{u}
-                                            </p:column>
-                                            <p:column headerText="**" width="90">
-                                                <p:commandButton id="btnIframe" icon="fa fa-eye" styleClass="info-button text-button rounded-button" actionListener="#{ventanillaUnicaMB.verUrl(u)}"
-                                                                 oncomplete="PF('dlgUrlDoc').show()" update="frmUrlDocs"/>
-                                                <p:spacer width="10"/>
-                                                <p:commandButton id="btnEliminarUrl" icon="fa fa-trash" styleClass="danger-button text-button rounded-button"
-                                                                 actionListener="#{ventanillaUnicaMB.eliminarUrl(u)}" process="tbSolicitud:dtUrls"
-                                                                 update="tbSolicitud:dtUrls"/>
-                                            </p:column>
-                                        </p:dataTable>
-                                    </h:panelGroup>-->
-
                                 </div>
                             </div>
                             <br/>
@@ -329,7 +298,7 @@
                                 <p:selectOneMenu id="cmbDepartamento" value="#{ventanillaUnicaMB.departamento}" filter="true"
                                                  converter="dtoConverter" autoWidth="true"  
                                                  style="width: 100%" filterMatchMode="contains">
-                                    <p:ajax listener="#{ventanillaUnicaMB.initServiciosDepartamentos()}" process="frmReasignar"  update="dtUsuarios"/>
+                                    <p:ajax listener="#{ventanillaUnicaMB.initServiciosDepartamentos()}" process="frmReasignar"  update="dtUsuarios, panelItems"/>
                                     <f:selectItem itemLabel="Seleccione..." itemValue="#{null}" />
                                     <f:selectItems value="#{ventanillaUnicaMB.departamentos}" var="dpt" 
                                                    itemLabel="#{dpt.nombre}" itemValue="#{dpt}"/>
@@ -417,7 +386,17 @@
 
                         </center>   
                     </h:panelGroup>
-                </div> 
+                </div>
+                <h:panelGroup id="panelItems">
+                    <p:outputLabel id="lblServicios" value="Tramite" style="font-weight: bolder"/><br></br>
+                    <p:selectOneMenu value="#{ventanillaUnicaMB.proceso}" 
+                                     converter="dtoConverter" style="min-width:100% !important; max-width: 0 !important"
+                                     filter="true" filterMatchMode="contains" autoWidth="true">
+                        <f:selectItem itemLabel="Seleccione" itemValue="#{null}" />
+                        <f:selectItems value="#{ventanillaUnicaMB.procesoList}"
+                                       var="proceso" itemLabel="#{proceso.descripcion}" itemValue="#{proceso}"/>                        
+                    </p:selectOneMenu>   
+                </h:panelGroup><br/>
                 <p:messages id="messagess"  closable="true"/>
                 <h:panelGrid columns="1" style="width: 100%">
                     <p:inputTextarea value="#{ventanillaUnicaMB.observacionReasignacion}"
@@ -484,7 +463,7 @@
         </p:dialog>
 
 
-        <p:dialog id="DlgoDocumento" width="900"   widgetVar="DlgoDocumento" modal="true" showEffect="fade" header="Documentos--"
+        <p:dialog id="DlgoDocumento" width="1000"   widgetVar="DlgoDocumento" modal="true" showEffect="fade" header="Documentos"
                   hideEffect="fade" resizable="false"  height="600" closeOnEscape="true">
             <h:form id="formDocumento"  prependId="false">
                 <p:panelGrid id="pnlDocumento" columns="2" columnClasses="fifty-percent, fifty-percent" styleClass="ui-panelgrid-blank" style="width: 100% !important" >
@@ -549,24 +528,15 @@
 
                     </h:panelGroup>
                     <h:panelGroup id="fileUpload">
-                        <!--<h:panelGroup>
-                            <p:outputLabel value="URL del documento" class="Fs15" style="font-weight: bolder"/><br/>
-                            <p:inputText  value="#{ventanillaUnicaMB.documento.descripcion}" class="Fs15" style="font-weight: bolder; width: 100%"/><br/>
-                            <p:outputLabel for="requisitoDocumento" value="Requisito" style="font-weight: bolder; font-size: 12px;" /><br></br>  
-                            <p:selectOneMenu  id="requisitoDocumento" value="#{ventanillaUnicaMB.documento.requisito}" converter="dtoConverter" 
-                                              rendered="#{ventanillaUnicaMB.documento.id eq null}" style="width: 100%" >
-                                <f:selectItem itemValue="#{null}" itemLabel="Seleccione" />
-                                <f:selectItems value="#{ventanillaUnicaMB.requisitos}" var="req" itemLabel="#{req.nombre}" itemValue="#{req}"/>
-                                <p:ajax update="fileUpload" process="fileUpload"/>
-                            </p:selectOneMenu>
-                        </h:panelGroup><br/><br/>-->
-
-                        <!--<p:outputLabel value="Los tipo de archivos permitidos: pdf" class="Fs15" style="font-weight: bolder"/><br/>-->
                         <p:outputLabel id="archivoRequisito" value="Los tipos de archivos permitidos: #{iniciarTramiteDespachoMB.getArchivoPermitido()} " 
                                        class="Fs15" style="font-weight: bolder"/>
                         <br/>
                         <p:outputLabel id="tamanioRequisito" value="Tamaño máximo de archivo: #{iniciarTramiteDespachoMB.documento.requisito.tamanio}" 
                                        class="Fs15" style="font-weight: bolder"/>
+                        <br/>
+                        <p:outputLabel value="El nombre del documento puede contener: 
+                                   espacios, números, guion bajo o guion medio." class="Fs15" style="font-weight: bold"/><br/>
+                        <p:outputLabel value="El nombre del documento no debe contener: * - + { } ' = ¡ ! ` ´ , ; @ $ [ ] % ^ # / | \\ ( ) ." class="Fs15" style="font-weight: bold"/><br/><br/>
 
                         <p:fileUpload listener="#{iniciarTramiteDespachoMB.handleFileUpload}"  style="width: 100%" disabled="#{iniciarTramiteDespachoMB.indice eq null}"
                                       skinSimple="true" allowTypes="#{iniciarTramiteDespachoMB.getTipoArchivo()}" mode="advanced" dragDropSupport="true" 
@@ -574,13 +544,6 @@
                         <br></br>
                         <h:form id="formDocumentoSave"  prependId="false" enctype="multipart/form-data">
                         <center>
-                            <!--<p:commandButton value="Firmar y Grabar" update="tbSolicitud:docNuevos" 
-                                             icon="fa fa-copyright"  
-                                             actionListener="#{iniciarTramiteDespachoMB.agregarFirmarDocumento(true)}"
-                                             style="width: auto;" >
-                                <p:ajax event="dialogReturn" listener="#{iniciarTramiteDespachoMB.archivoFirmado}" 
-                                        update="tbSolicitud:docNuevos"/>
-                            </p:commandButton>-->
                             <p:spacer width="5" />
                             <p:commandButton value="Grabar" update="tbSolicitud:docNuevos" process="formDocumentoSave"
                                              actionListener="#{iniciarTramiteDespachoMB.agregarDocumento(false, '')}" icon="fa fa-check" style="width: auto;" />
@@ -588,12 +551,8 @@
                             <p:commandButton value="Cancelar" icon="fa fa-close" onclick="PF('DlgoDocumento').hide()" style="width: auto;" />
                         </center>
                         </h:form>
-
                     </h:panelGroup>
-
-
                 </p:panelGrid> 
-
             </h:form>
         </p:dialog>
 

@@ -46,11 +46,12 @@ public class AppController {
     public ResponseEntity<?> enviarCorreo(@RequestBody CorreoDTO correoDTO) {
         try {
             Boolean send = Boolean.FALSE;
-            if (correoDTO.getArchivos() != null) {
+            /*if (correoDTO.getArchivos() != null) {
                 correoDTO.setAdjuntos(convertToFiles(correoDTO.getArchivos()));
-            } else {
-                correoDTO.setAdjuntos(null);
             }
+            else {
+                correoDTO.setAdjuntos(null);
+            }*/
             if (correoDTO.getDestinatario() != null && !correoDTO.getDestinatario().isEmpty()) {
                 String[] destinatario = correoDTO.getDestinatario().split(";");
                 if (destinatario.length > 1) {
@@ -70,8 +71,7 @@ public class AppController {
             e.printStackTrace();
             return new ResponseEntity<>(null, HttpStatus.NO_CONTENT);
         }
-
-    }
+    } 
 
 
     private List<File> convertToFiles(List<CorreoArchivoDTO> correoArchivoDTOS) {

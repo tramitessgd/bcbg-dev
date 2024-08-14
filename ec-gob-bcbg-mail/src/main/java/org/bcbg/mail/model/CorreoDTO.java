@@ -13,7 +13,7 @@ public class CorreoDTO {
     private Usuario remitente;
     private Usuario destino;
     private List<CorreoArchivoDTO> archivos;
-    private List<File> adjuntos;
+    private List<CorreoAdjuntoDTO> adjuntos;
 
     public CorreoDTO() {
     }
@@ -23,6 +23,14 @@ public class CorreoDTO {
         this.asunto = asunto;
         this.mensaje = mensaje;
         this.archivos = archivos;
+    }
+    
+     public CorreoDTO(String destinatario, String asunto, String mensaje, List<CorreoArchivoDTO> archivos,List<CorreoAdjuntoDTO> adjuntos) {
+        this.destinatario = destinatario;
+        this.asunto = asunto;
+        this.mensaje = mensaje;
+        this.archivos = archivos;
+        this.adjuntos = adjuntos;
     }
 
     public String getDestinatario() {
@@ -57,11 +65,11 @@ public class CorreoDTO {
         this.archivos = archivos;
     }
 
-    public List<File> getAdjuntos() {
+    public List<CorreoAdjuntoDTO> getAdjuntos() {
         return adjuntos;
     }
 
-    public void setAdjuntos(List<File> adjuntos) {
+    public void setAdjuntos(List<CorreoAdjuntoDTO> adjuntos) {
         this.adjuntos = adjuntos;
     }
 

@@ -1,5 +1,6 @@
 package org.bcbg.mail.entity;
 
+import java.io.File;
 import org.bson.codecs.pojo.annotations.BsonId;
 import org.springframework.data.mongodb.core.mapping.Document;
 
@@ -8,6 +9,7 @@ import java.util.List;
 
 @Document("correo")
 public class Correo {
+
     @BsonId
     private String id;
     private String destinatario;
@@ -20,6 +22,7 @@ public class Correo {
     private Usuario destino;
 
     private List<CorreoArchivo> archivos;
+    private List<File> adjuntos;
 
     public Correo() {
     }
@@ -104,14 +107,29 @@ public class Correo {
         this.destino = destino;
     }
 
+    /**
+     * @return the adjuntos
+     */
+    public List<File> getAdjuntos() {
+        return adjuntos;
+    }
+
+    /**
+     * @param adjuntos the adjuntos to set
+     */
+    public void setAdjuntos(List<File> adjuntos) {
+        this.adjuntos = adjuntos;
+    }
+
     @Override
     public String toString() {
-        return "Correo{" +
-                "id=" + id +
-                ", destinatario='" + destinatario + '\'' +
-                ", asunto='" + asunto + '\'' +
-                ", mensaje='" + mensaje + '\'' +
-                ", enviado=" + enviado +
-                '}';
+        return "Correo{"
+                + "id=" + id
+                + ", destinatario='" + destinatario + '\''
+                + ", asunto='" + asunto + '\''
+                + ", mensaje='" + mensaje + '\''
+                + ", enviado=" + enviado
+                + '}';
     }
+
 }

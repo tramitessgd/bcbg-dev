@@ -179,7 +179,6 @@ public class SolicitudServiciosService {
             tramites = tramiteService.registrar(tramites, data.getTipoServicio(), data.getSolicitudInterna());
             tramiteService.guardarObservacionInicial(tramites, u.getUsuarioNombre());
 
-
             if (data.getTipoServicio() != null) {
                 dias = data.getTipoServicio().getDiasRespuesta() != null ? data.getTipoServicio().getDiasRespuesta() : 0;
                 horas = data.getTipoServicio().getHora() != null ? data.getTipoServicio().getHora() : 0;
@@ -192,7 +191,6 @@ public class SolicitudServiciosService {
                 tramites.setFechaEntrega(appServices.diasEntregaTramite(tramites.getFechaIngreso(), dias, horas, minute));
 
             }
-
             tramites = tramiteService.actualizar(tramites);
             data.setTramite(tramites);
             data.setUsuarioCreacion(data.getUsuarioIngreso().getId());

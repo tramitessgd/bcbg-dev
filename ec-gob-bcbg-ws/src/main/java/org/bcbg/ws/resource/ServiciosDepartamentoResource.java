@@ -39,6 +39,7 @@ public class ServiciosDepartamentoResource {
     @RequestMapping(value = "serviciosDepartamentoItems/guardar", method = RequestMethod.POST)
     public ResponseEntity<?> registrar(@RequestBody ServiciosDepartamento data) {
         try {
+            System.out.println("registrar-ServiciosDepartamento:1");
             return new ResponseEntity<>(service.registrarActualizar(data), HttpStatus.OK);
         } catch (Exception e) {
             e.printStackTrace();

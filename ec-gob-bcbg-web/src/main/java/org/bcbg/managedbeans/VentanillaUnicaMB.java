@@ -64,6 +64,7 @@ import org.bcbg.entities.SolicitudDepartamento;
 import org.bcbg.entities.SolicitudDocumentos;
 import org.bcbg.entities.SolicitudServicios;
 import org.bcbg.entities.TareasActivas;
+import org.bcbg.entities.TipoProceso;
 import org.bcbg.entities.TipoTramite;
 import org.bcbg.entities.User;
 import org.bcbg.entities.UsuarioResponsable;
@@ -95,7 +96,6 @@ import org.primefaces.model.file.UploadedFile;
 @ViewScoped
 public class VentanillaUnicaMB extends BpmManageBeanBaseRoot implements Serializable {
 
- 
     @Inject
     private UserSession us;
 
@@ -153,6 +153,8 @@ public class VentanillaUnicaMB extends BpmManageBeanBaseRoot implements Serializ
     private Boolean visiblePanelUsuarios;
     private Boolean visiblePanelAdmContrato;
     private Boolean puedeSUbir, notificar;
+    private TipoProceso proceso;
+    private List<TipoProceso> procesoList;
 
     @PostConstruct
     public void init() {
@@ -503,12 +505,13 @@ public class VentanillaUnicaMB extends BpmManageBeanBaseRoot implements Serializ
         try {
 
             if (departamento != null && departamento.getId() != null) {
-
+                procesoList = new ArrayList<>();
                 getUserSeleccionados(usuariosSeleccionados, usuariosSeleccionadosTemp);
                 getUserSeleccionados(usuariosSeleccionadosRechazo, usuariosSeleccionadosTempRechazo);
 
                 userList = appServices.getUserXDepts(departamento.getIdBcbg());
                 //userListAdm = userList;
+                procesoList = appServices.getProcesosXDepartamento(departamento.getId());
                 System.out.println("user list:" + userList.size());
             }
         } catch (Exception e) {
@@ -1189,6 +1192,9 @@ public class VentanillaUnicaMB extends BpmManageBeanBaseRoot implements Serializ
                     observacionReasignacion = observacionReasignacion + ". Usuario asignado: " + usuarioAsignado;
                     enviarCorreo = Boolean.FALSE;
                     appServices.guardarObservacionHT(historicoTramites, SisVars.reasignacionSolicitud, observacionReasignacion);
+                    //actualizar proceso
+                    solicitudServicios.setTipoProceso(this.proceso);
+                    appServices.actualizarSolicitudServicios(solicitudServicios);
                     break;
                 case 3://RECHAZAR
                     if (observacionReasignacion == null || observacionReasignacion.isEmpty()) {
@@ -1333,7 +1339,7 @@ public class VentanillaUnicaMB extends BpmManageBeanBaseRoot implements Serializ
                 }
                 this.reasignarTarea(this.getTaskId(), session.getName_user());
                 this.completeTask(this.getTaskId(), params);
-                this.continuar();
+                this.continuarTramite();
             }
         } catch (Exception e) {
             JsfUti.messageError(null, Messages.error, "");
@@ -2384,5 +2390,32 @@ public class VentanillaUnicaMB extends BpmManageBeanBaseRoot implements Serializ
     public void setUserListSeleccionadosTemp(List<UsuarioResponsable> userListSeleccionadosTemp) {
         this.userListSeleccionadosTemp = userListSeleccionadosTemp;
     }
+      /**
+     * @return the proceso
+     */
+    public TipoProceso getProceso() {
+        return proceso;
+    }
+
+    /**
+     * @param proceso the proceso to set
+     */
+    public void setProceso(TipoProceso proceso) {
+        this.proceso = proceso;
+    }
+      /**
+     * @return the procesoList
+     */
+    public List<TipoProceso> getProcesoList() {
+        return procesoList;
+    }
+
+    /**
+     * @param procesoList the procesoList to set
+     */
+    public void setProcesoList(List<TipoProceso> procesoList) {
+        this.procesoList = procesoList;
+    }
+
 
 }

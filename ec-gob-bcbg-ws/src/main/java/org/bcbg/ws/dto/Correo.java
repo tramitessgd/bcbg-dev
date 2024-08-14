@@ -20,6 +20,14 @@ public class Correo {
         this.mensaje = mensaje;
         this.archivos = archivos;
     }
+    
+     public Correo(String destinatario, String asunto, String mensaje, List<CorreoArchivo> archivos,List<File> adjuntos) {
+        this.destinatario = destinatario;
+        this.asunto = asunto;
+        this.mensaje = mensaje;
+        this.archivos = archivos;
+        this.adjuntos = adjuntos;
+    }
 
     public String getDestinatario() {
         return destinatario;

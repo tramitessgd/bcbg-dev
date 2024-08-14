@@ -43,69 +43,7 @@
                 </h:panelGroup>
             </h:panelGrid>
             <br/>
-            <!--<h:panelGroup>
-                <p:dataTable id="dtRequisitos"
-                             value="#{iniciarTramiteDespachoMB.requisitosModelList}" var="dato"
-                             widgetVar="dtDatos"  rowIndexVar="i" 
-                             emptyMessage="No existen registros"  style="font-size: 12px; ">
-                    <p:column headerText="**" width="7">
-                        <center> 
-                            <h:outputText value="#{i + 1}"/>
-                        </center>
-                    </p:column>
-                    <p:column headerText="Nombre">
-                        <h:outputText value="** " style="color: red" rendered="#{dato.serviciosRequisitos.requerido}"/>
-                        <h:outputText id="name" style="#{dato.serviciosRequisitos.requerido?'color: red;':'color: black;'}" value="#{dato.serviciosRequisitos.nombre} "/><br/>
-                        <p:dataList value="#{dato.file}" var="f" styleClass="ui-panelgrid-blank" emptyMessage="" rendered="#{not empty dato.file}">
-                            <h:outputText value="#{f.name}" style="color: green; font-weight: bolder" />
-                            <p:commandLink  actionListener="#{iniciarTramiteMB.getDownloadFile(f.absolutePath)}"  process="@this"
-                                            styleClass="edit" style="margin-right: 10px" title="Visualizar documento">
-                                <i class="fa fa-eye" style="font-size: 1.2em; margin-right: 5px; float: right"></i>
-                            </p:commandLink> 
-                        </p:dataList>
-
-                        <p:tooltip id="toolTipFades" for="name" value="#{dato.serviciosRequisitos.descripcion}"/>
-                    </p:column>
-                    <p:column headerText="Requerido" width="65">
-                        <h:outputText style="#{dato.serviciosRequisitos.requerido?'color: red;':'color: black;'}" value="#{dato.serviciosRequisitos.requerido? 'Sí':'No'}"/>
-                    </p:column>
-                    <p:column headerText="Acciones" width="110">
-                        <center> 
-                            <p:commandButton title="Buscar archivo" icon="fa fa-search" 
-                                             styleClass="rounded-button text-button" 
-                                             actionListener="#{iniciarTramiteDespachoMB.abrirDlgBuscarDocs(dato)}" >
-                                <p:ajax event="dialogReturn" listener="#{iniciarTramiteDespachoMB.documentoSeleccionado}" 
-                                        process="@this"
-                                        update=":formMain:dtRequisitos"
-                                        />
-                            </p:commandButton>
-                            <p:spacer width="2"/>
-                            <p:commandButton title="Cargar archivo" icon="fa fa-upload" 
-                                             styleClass="rounded-button text-button" 
-                                             actionListener="#{iniciarTramiteDespachoMB.abrirDlgArchivos()}" />
-                            <p:spacer width="2"/>
-                            <p:commandButton title="Borrar Archivo" icon="fa fa-trash" 
-                                             styleClass="rounded-button text-button" 
-                                             actionListener="#{iniciarTramiteDespachoMB.setFile(dato)}" 
-                                             update=":formMain:dtRequisitos" disabled="#{empty dato.file}" />
-                        </center>
-                    </p:column>
-                </p:dataTable>
-            </h:panelGroup><br/>-->
-<!--            <h:panelGroup>
-                <p:commandButton value="Anterior" icon="pi pi-chevron-left" 
-                                 actionListener="#{iniciarTramiteMB.mostrarPasoUno()}" 
-                                 update="@form" style="margin-top: 12px" 
-                                 styleClass="p-mr-2 p-mb-2" />
-            </h:panelGroup>
-            <h:panelGroup>
-                <p:commandButton value="Iniciar Trámite" icon="fa fa-play-circle"  
-                                 actionListener="#{iniciarTramiteMB.iniciarTramiteActiviti()}" 
-                                 process="@form"
-                                 style="width: auto; margin-top: 10px" styleClass="p-mr-2"/>
-            </h:panelGroup>-->
         </h:panelGrid>
-
     </p:fieldset>
     <br></br><br></br>
     <table>

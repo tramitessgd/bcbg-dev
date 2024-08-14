@@ -39,6 +39,7 @@ public class ServiciosDepartamentoService {
     }
 
     public ServiciosDepartamento registrarActualizar(ServiciosDepartamento data) {
+        System.out.println("ServiciosDepartamento:registrarActualizar");
         return repository.save(data);
     }
 
