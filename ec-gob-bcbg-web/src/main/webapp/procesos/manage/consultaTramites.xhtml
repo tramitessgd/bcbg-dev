@@ -51,8 +51,7 @@
                 margin-top: 1rem;
             }
         }
-    </style>
-
+    </style>  
     <ui:define name="content">
         <h:form id="formMain" prependId="false">
             <center>
@@ -73,74 +72,7 @@
 
             <p:tabView id="tabView" rendered="#{!consultaServiciosMB.renderedView}">
                 <p:ajax event="tabChange" listener="#{consultaServiciosMB.onTabChange}" update="tabView"/>
-                    <p:tab title="Mis Trámites Iniciados" id="tabTI" titletip="Trámites que has iniciado hacia otras áreas" >
-                    <center>
-                        <p:dataTable id="datosMisServicios" var="miDato"
-                                     value="#{consultaServiciosMB.lazyMiVentanilla}"
-                                     lazy="true" widgetVar="datosMisServicios" rowIndexVar="i" filterEvent="enter"
-                                     rows="10" reflow="true" paginator="true" 
-                                     tableStyle="table-layout:auto"
-                                     rowsPerPageTemplate="10,50,100"  paginatorPosition="bottom"
-                                     emptyMessage="No existen registros"
-                                     rowStyleClass="#{miDato.finalizado? 'finishOrInactive' : null}"
-                                     currentPageReportTemplate="{startRecord}-{endRecord} de {totalRecords} registros">
-                            <p:column field="fecha" headerText="Fecha">
-                                <f:facet name="filter">
-                                    <p:datePicker  selectionMode="range" onchange="PF('datosMisServicios').filter()"  readonlyInput="false" />
-                                </f:facet>
-                                <p:outputLabel value="#{miDato.fechaCreacion}" >
-                                    <f:convertDateTime pattern="dd-MM-yyyy HH:mm:ss" />
-                                </p:outputLabel>
-                            </p:column>
-                            <!--<p:column headerText="Referencia" filterBy="#{miDato.campoReferencia}" style="text-align: center;">
-                                <h:outputText value="#{miDato.campoReferencia}" />
-                            </p:column>-->
-                            <p:column headerText="Trámite" filterBy="#{miDato.tramite.codigo}" style="text-align: center">
-                                <h:outputText value="#{miDato.tramite.codigo}" />
-                            </p:column>
-                            <!--                            
-                            <p:column headerText="Identificación" style="text-align: center" filterBy="#{miDato.enteSolicitante.identificacion}">
-                                <h:outputText value="#{miDato.enteSolicitante.identificacion}" />
-                            </p:column>-->
-                            <p:column headerText="Objeto de Tramite" style="text-align: center" filterBy="#{miDato.asunto}">
-                                <h:outputText value="#{miDato.asunto}" />
-                            </p:column>
-                            <p:column headerText="Apellidos" style="text-align: center">
-                                <h:outputText value="#{miDato.enteSolicitante.identificacion.length() eq 13 ? miDato.enteSolicitante.razonSocial:miDato.enteSolicitante.apellidos}"/>
-                            </p:column>
-                            <p:column headerText="Nombres" style="text-align: center">
-                                <h:outputText value="#{miDato.enteSolicitante.identificacion.length() eq 13 ? miDato.enteSolicitante.nombreComercial:miDato.enteSolicitante.nombres}"/>
-                            </p:column>
-                            <!--<p:column headerText="Servicio" style="text-align: center" filterBy="#{miDato.tipoServicio.nombre}" filterMatchMode="contains">
-                                <h:outputText value="#{miDato.tipoServicio.nombre}" /> 
-                            </p:column>-->
-                            <!--                            <p:column headerText="Coordinación Actual" style="text-align: center">
-                                                            <h:outputText value="#{consultaServiciosMB.obtenerDepartamentoActual(miDato.id)}"/>
-                                                        </p:column>-->
-                            <p:column headerText="Finalizado" style="text-align: center" filterBy="#{miDato.finalizado}">
-                                <f:facet name="filter">
-                                    <p:selectOneMenu onchange="PF('datosMisServicios').filter()">
-                                        <f:selectItem itemLabel="Seleccione..." itemValue="#{null}"/>
-                                        <f:selectItem itemLabel="Sí" itemValue="#{true}"/>
-                                        <f:selectItem itemLabel="No" itemValue="#{false}"/>
-                                    </p:selectOneMenu> 
-                                </f:facet>
-                                <h:outputText value="#{miDato.finalizado?'Sí':'No'}" />
-                            </p:column>
-                            <p:column headerText="Acciones" style="text-align: center" width="100">
-                                <!--<p:commandLink title="Ticket" actionListener="#{consultaServiciosMB.showReporteTicket(miDato)}"
-                                               update="formMain">
-                                    <i class="fa fa-fw fa-file-pdf-o" style="font-size: 1.5em; margin-right: 8px; color: #00796B;"></i>
-                                </p:commandLink>-->
-                                <p:commandLink title="Detalle" actionListener="#{consultaServiciosMB.detalleSolicitudServicio(miDato)}"
-                                               update="formMain">
-                                    <i class="fa fa-fw fa-folder-open-o" style="font-size: 1.5em; margin-right: 8px; color: #00796B;"></i>
-                                </p:commandLink>
-                            </p:column>
-                        </p:dataTable>
-                    </center>
-                </p:tab>
-                <p:tab title="Ventanilla Única" id="tabVU">
+                <p:tab title="Ventanilla Única" id="tabVU"  rendered="false">
                     <center>
                         <p:dataTable id="datosServicios" var="dato"
                                      value="#{consultaServiciosMB.lazyVentanilla}"
@@ -227,6 +159,73 @@
                                     <i class="fa fa-fw fa-file-pdf-o" style="font-size: 1.5em; margin-right: 8px; color: #00796B;"></i>
                                 </p:commandLink>-->
                                 <p:commandLink title="Detalle" actionListener="#{consultaServiciosMB.detalleSolicitudServicio(dato)}"
+                                               update="formMain">
+                                    <i class="fa fa-fw fa-folder-open-o" style="font-size: 1.5em; margin-right: 8px; color: #00796B;"></i>
+                                </p:commandLink>
+                            </p:column>
+                        </p:dataTable>
+                    </center>
+                </p:tab>
+                <p:tab title="Mis Trámites Iniciados" id="tabTI" titletip="Trámites que has iniciado hacia otras áreas">
+                    <center>
+                        <p:dataTable id="datosMisServicios" var="miDato"
+                                     value="#{consultaServiciosMB.lazyMiVentanilla}"
+                                     lazy="true" widgetVar="datosMisServicios" rowIndexVar="i" filterEvent="enter"
+                                     rows="10" reflow="true" paginator="true" 
+                                     tableStyle="table-layout:auto" 
+                                     rowsPerPageTemplate="10,50,100"  paginatorPosition="bottom"
+                                     emptyMessage="No existen registros" rendered="true"
+                                     rowStyleClass="#{miDato.finalizado? 'finishOrInactive' : null}"
+                                     currentPageReportTemplate="{startRecord}-{endRecord} de {totalRecords} registros">
+                            <p:column field="fecha" headerText="Fecha">
+                                <f:facet name="filter">
+                                    <p:datePicker  selectionMode="range" onchange="PF('datosMisServicios').filter()"  readonlyInput="false" />
+                                </f:facet>
+                                <p:outputLabel value="#{miDato.fechaCreacion}" >
+                                    <f:convertDateTime pattern="dd-MM-yyyy HH:mm:ss" />
+                                </p:outputLabel>
+                            </p:column>
+                            <!--<p:column headerText="Referencia" filterBy="#{miDato.campoReferencia}" style="text-align: center;">
+                                <h:outputText value="#{miDato.campoReferencia}" />
+                            </p:column>-->
+                            <p:column headerText="Trámite" filterBy="#{miDato.tramite.codigo}" style="text-align: center">
+                                <h:outputText value="#{miDato.tramite.codigo}" />
+                            </p:column>
+                            <!--                            
+                            <p:column headerText="Identificación" style="text-align: center" filterBy="#{miDato.enteSolicitante.identificacion}">
+                                <h:outputText value="#{miDato.enteSolicitante.identificacion}" />
+                            </p:column>-->
+                            <p:column headerText="Objeto de Tramite" style="text-align: center" filterBy="#{miDato.asunto}">
+                                <h:outputText value="#{miDato.asunto}" />
+                            </p:column>
+                            <p:column headerText="Apellidos" style="text-align: center">
+                                <h:outputText value="#{miDato.enteSolicitante.identificacion.length() eq 13 ? miDato.enteSolicitante.razonSocial:miDato.enteSolicitante.apellidos}"/>
+                            </p:column>
+                            <p:column headerText="Nombres" style="text-align: center">
+                                <h:outputText value="#{miDato.enteSolicitante.identificacion.length() eq 13 ? miDato.enteSolicitante.nombreComercial:miDato.enteSolicitante.nombres}"/>
+                            </p:column>
+                            <!--<p:column headerText="Servicio" style="text-align: center" filterBy="#{miDato.tipoServicio.nombre}" filterMatchMode="contains">
+                                <h:outputText value="#{miDato.tipoServicio.nombre}" /> 
+                            </p:column>-->
+                            <!--                            <p:column headerText="Coordinación Actual" style="text-align: center">
+                                                            <h:outputText value="#{consultaServiciosMB.obtenerDepartamentoActual(miDato.id)}"/>
+                                                        </p:column>-->
+                            <p:column headerText="Finalizado" style="text-align: center" filterBy="#{miDato.finalizado}">
+                                <f:facet name="filter">
+                                    <p:selectOneMenu onchange="PF('datosMisServicios').filter()">
+                                        <f:selectItem itemLabel="Seleccione..." itemValue="#{null}"/>
+                                        <f:selectItem itemLabel="Sí" itemValue="#{true}"/>
+                                        <f:selectItem itemLabel="No" itemValue="#{false}"/>
+                                    </p:selectOneMenu> 
+                                </f:facet>
+                                <h:outputText value="#{miDato.finalizado?'Sí':'No'}" />
+                            </p:column>
+                            <p:column headerText="Acciones" style="text-align: center" width="100">
+                                <!--<p:commandLink title="Ticket" actionListener="#{consultaServiciosMB.showReporteTicket(miDato)}"
+                                               update="formMain">
+                                    <i class="fa fa-fw fa-file-pdf-o" style="font-size: 1.5em; margin-right: 8px; color: #00796B;"></i>
+                                </p:commandLink>-->
+                                <p:commandLink title="Detalle" actionListener="#{consultaServiciosMB.detalleSolicitudServicio(miDato)}"
                                                update="formMain">
                                     <i class="fa fa-fw fa-folder-open-o" style="font-size: 1.5em; margin-right: 8px; color: #00796B;"></i>
                                 </p:commandLink>

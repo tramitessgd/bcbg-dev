@@ -661,7 +661,7 @@ public class ConsultaServiciosMB extends BpmManageBeanBaseRoot implements Serial
 
     public void onTabChange(TabChangeEvent event) {
         SolicitudServicios solicitud;
-        switch (event.getTab().getId()) {
+        switch ("tabTI") {
             case "tabVU"://SERVICIOS X PROCESOS DE VENTANILLA UNICA
 //                initSolicituVU(new SolicitudServicios(new ServiciosDepartamento(new Departamento(departamento.getId()))), Boolean.FALSE);
                 validateLazyVU();
