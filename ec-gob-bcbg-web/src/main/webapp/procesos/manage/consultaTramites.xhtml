@@ -53,6 +53,8 @@
         }
     </style>  
     <ui:define name="content">
+        <script type="text/javascript">
+        </script>
         <h:form id="formMain" prependId="false">
             <center>
                 <h2>Trámites Ingresados</h2>
@@ -515,7 +517,7 @@
 
                                         </p:chronoline>
                                     </p:tab>
-                                    <p:tab title="Flujo">
+                                    <p:tab title="Flujo" rendered="false">
                                         <h3>Diagrama del Proceso</h3>
                                         <p:graphicImage value="#{consultaServiciosMB.imageProcessInstance}" stream="false"
                                                         rendered="#{not empty consultaServiciosMB.imageProcessInstance}"/>

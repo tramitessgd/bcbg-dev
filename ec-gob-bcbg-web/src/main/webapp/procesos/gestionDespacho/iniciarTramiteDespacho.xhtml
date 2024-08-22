@@ -148,7 +148,7 @@
                                    espacios, números, guion bajo o guion medio." class="Fs15" style="font-weight: bold"/><br/>
                     <p:outputLabel value="El nombre del documento no debe contener: * - + { } ' = ¡ ! ` ´ , ; @ $ [ ] % ^ # / | \\ ( ) ." class="Fs15" style="font-weight: bold"/><br/><br/>
                     <p:outputLabel value="#{iniciarTramiteDespachoMB.uploadedFile.fileName}" class="Fs15" style="font-weight: bold"/><br/><br/>
-                        <p:fileUpload listener="#{iniciarTramiteDespachoMB.cargarArchivo}"
+                    <p:fileUpload listener="#{iniciarTramiteDespachoMB.handleFileUpload}"
                                         style="width: 100%" multiple="false"  fileLimit="1"
                                         skinSimple="true"  allowTypes="/(\.|\/)(doc|docx|xls|xlsx|pdf|gif|jpe?g|png|txt)$/"
                                         mode="advanced" dragDropSupport="true" 

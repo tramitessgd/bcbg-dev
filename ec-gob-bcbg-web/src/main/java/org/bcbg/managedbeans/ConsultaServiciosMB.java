@@ -79,6 +79,7 @@ import org.primefaces.model.file.UploadedFile;
 @ViewScoped
 public class ConsultaServiciosMB extends BpmManageBeanBaseRoot implements Serializable {
 
+
     @Inject
     private UserSession us;
 
@@ -115,6 +116,7 @@ public class ConsultaServiciosMB extends BpmManageBeanBaseRoot implements Serial
     private SolicitudDocumentos solicitudDocumentoReemplazo;
     private File file;
     private UploadedFile uploadedFile;
+    private int activeIndex;
 
     @PostConstruct
     public void init() {
@@ -126,6 +128,7 @@ public class ConsultaServiciosMB extends BpmManageBeanBaseRoot implements Serial
             this.fechaActual = new Date();
             initServiciosDepartamentos();
             documentos = new ArrayList<>();
+            activeIndex = 1;
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -269,7 +272,7 @@ public class ConsultaServiciosMB extends BpmManageBeanBaseRoot implements Serial
             }
             SolicitudDepartamento solicitudDepartamento = new SolicitudDepartamento(new SolicitudServicios(servicio.getId()));
             solicitudDepartamentos = appServices.buscarSolicitudDepartamentos(solicitudDepartamento);
-            loadFlujo();
+            //loadFlujo();
             renderedView = Boolean.TRUE;
 
             events = new ArrayList<>();
@@ -661,7 +664,7 @@ public class ConsultaServiciosMB extends BpmManageBeanBaseRoot implements Serial
 
     public void onTabChange(TabChangeEvent event) {
         SolicitudServicios solicitud;
-        switch ("tabTI") {
+        switch (event.getTab().getId()) {
             case "tabVU"://SERVICIOS X PROCESOS DE VENTANILLA UNICA
 //                initSolicituVU(new SolicitudServicios(new ServiciosDepartamento(new Departamento(departamento.getId()))), Boolean.FALSE);
                 validateLazyVU();
@@ -932,6 +935,19 @@ public class ConsultaServiciosMB extends BpmManageBeanBaseRoot implements Serial
 
     public void setLazyVentanillaUsuario(LazyModelWS<SolicitudDepartamento> lazyVentanillaUsuario) {
         this.lazyVentanillaUsuario = lazyVentanillaUsuario;
+    }
+        /**
+     * @return the activeIndex
+     */
+    public int getActiveIndex() {
+        return activeIndex;
+    }
+
+    /**
+     * @param activeIndex the activeIndex to set
+     */
+    public void setActiveIndex(int activeIndex) {
+        this.activeIndex = activeIndex;
     }
 //</editor-fold>
 }
