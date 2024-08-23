@@ -137,7 +137,8 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
         solicitudDepartamentoDB = new SolicitudDepartamento();
         departamento = null;
         setProcesoList(null);
-        indices = documentalService.getIndices();
+        indices = documentalService.getIndices().stream().filter(e -> e.getDescripcion().equals("Documentos"))                                                
+                                                .collect(Collectors.toList());
         selecionarCorreoSecundario = Boolean.FALSE;
         seleccionarCorreo = Boolean.FALSE;
         dominio = "@outlook.com";
@@ -1148,21 +1149,21 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
 
     public void actualizarDatosSolicitante() {
         if (validarSolicitante()) {
-            if (habilitarCorreoSecundario()) {
+            /*if (habilitarCorreoSecundario()) {
                 solicitante.setCorreoSecundario(correoSecundario.concat(dominioSecundario));
                 if (solicitante.getCorreoSecundario() != null && !solicitante.getCorreoSecundario().isEmpty()
                         && !Utils.validacionCorreos(solicitante.getCorreoSecundario())) {
                     JsfUti.messageError(null, "Ingrese un email secundario correcto", "");
                     return;
                 }
-            }
+            }*/
 
-            solicitante.setCorreo(correo.concat(dominio));
-            if (solicitante.getCorreo() != null && !solicitante.getCorreo().isEmpty()
+            solicitante.setCorreo(correo);
+            /*if (solicitante.getCorreo() != null && !solicitante.getCorreo().isEmpty()
                     && !Utils.validacionCorreos(solicitante.getCorreo())) {
                 JsfUti.messageError(null, "Ingrese un email correcto", "");
                 return;
-            }
+            }*/
 
             solicitante.setFechaMod(new Date());
             solicitante.setUserMod(session.getName_user());
@@ -1172,11 +1173,11 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
                 correo = solicitante.getCorreo();//dom[0];
                 dominio = "@" + dom[1];
                 size = solicitante.getCorreo().length();//23;
-                if (habilitarCorreoSecundario()) {
+                /*if (habilitarCorreoSecundario()) {
                     dom = solicitante.getCorreoSecundario().split("@");
                     correoSecundario = dom[0];
                     dominioSecundario = "@" + dom[1];
-                }
+                }*/
                 JsfUti.messageInfo(null, "Datos actualizados", "");
             } else {
                 JsfUti.messageError(null, "Intente nuevamente", "");

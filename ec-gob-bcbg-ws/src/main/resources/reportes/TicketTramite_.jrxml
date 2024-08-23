@@ -1,0 +1,102 @@
+<!-- Created with Jaspersoft Studio version 7.0.0.final using JasperReports Library version 7.0.0-b478feaa9aab4375eba71de77b4ca138ad2f62aa  -->
+<jasperReport name="TicketTramite" language="groovy" pageWidth="421" pageHeight="595" whenNoDataType="BlankPage" columnWidth="381" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="94631395-da4c-4a4f-ba76-3b9a05212943">
+	<property name="ireport.zoom" value="1.8150000000000013"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="336"/>
+	<style name="bold" scaleImage="FillFrame" bold="true" italic="false" underline="false" strikeThrough="false" pdfFontName="Helvetica-Bold" pdfEmbedded="false"/>
+	<style name="negrita" pdfFontName="Helvetica-Bold"/>
+	<parameter name="HEADER_URL" class="java.lang.String"/>
+	<parameter name="WATERMARK_URL" class="java.lang.String"/>
+	<parameter name="FOOTER_URL" class="java.lang.String"/>
+	<parameter name="qrCode" class="java.lang.String">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<field name="departamento" class="java.lang.String"/>
+	<field name="solicitante" class="java.lang.String"/>
+	<field name="numTramite" class="java.lang.String"/>
+	<field name="fecha" class="java.util.Date"/>
+	<field name="servicio" class="java.lang.String"/>
+	<field name="tipoServicio" class="java.lang.String"/>
+	<field name="usuario" class="java.lang.String"/>
+	<field name="asunto" class="java.lang.String"/>
+	<field name="campoReferencia" class="java.lang.String"/>
+	<background height="421" splitType="Stretch">
+		<element kind="image" uuid="5810529e-8ef4-4ae6-80fa-90cfdc47fcf9" x="80" y="78" width="221" height="267" scaleImage="FillFrame" hImageAlign="Center" vImageAlign="Middle">
+			<expression><![CDATA[$P{WATERMARK_URL}]]></expression>
+		</element>
+	</background>
+	<title height="65" splitType="Stretch">
+		<element kind="image" uuid="f2bdff36-1f06-4306-ab8c-b0fd05aeb67a" x="0" y="0" width="76" height="65" scaleImage="FillFrame" hImageAlign="Center" vImageAlign="Middle">
+			<expression><![CDATA[$P{HEADER_URL}]]></expression>
+		</element>
+		<element kind="staticText" uuid="fba98185-6405-4265-b7d1-15ec8cb52f14" x="76" y="0" width="305" height="23" forecolor="#FF0033" fontSize="10.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[BENEMÉRITO CUERPO DE BOMBEROS DE GUAYAQUIL]]></text>
+		</element>
+		<element kind="staticText" uuid="bedf2446-640f-4690-9ee1-6549a68f2b4e" x="76" y="23" width="305" height="12" forecolor="#FF0033" fontSize="8.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[FUNDADO EN 1835]]></text>
+		</element>
+		<element kind="staticText" uuid="ae050e2a-6047-4227-aef8-f32b54a05998" x="76" y="35" width="305" height="12" forecolor="#FF0033" fontSize="8.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[DECLARADO BENEMÉRITO POR EL H. CONGRESO DE 1930]]></text>
+		</element>
+	</title>
+	<detail>
+		<band height="344">
+			<element kind="textField" uuid="9a5a5885-7ec7-4a04-aa84-d3ce0be858df" x="8" y="14" width="360" height="22" fontSize="13.0" textAdjust="StretchHeight" blankWhenNull="true" bold="true" italic="false" vTextAlign="Middle" style="bold">
+				<expression><![CDATA[$F{numTramite}]]></expression>
+			</element>
+			<element kind="staticText" uuid="53986430-669d-4044-9587-96e205b72246" x="8" y="0" width="210" height="14" fontSize="8.0" bold="true" italic="false" vTextAlign="Middle">
+				<text><![CDATA[Trámite No:]]></text>
+			</element>
+			<element kind="textField" uuid="c5ad4488-3868-4aff-8bac-2a0daacaabd9" x="8" y="50" width="360" height="20" markup="none" fontSize="8.0" textAdjust="StretchHeight" blankWhenNull="true" printWhenDetailOverflows="true" bold="false" vTextAlign="Middle" style="bold">
+				<expression><![CDATA[$F{departamento}]]></expression>
+				<box leftPadding="10" style="bold"/>
+			</element>
+			<element kind="textField" uuid="aeb727e7-8fc0-41bf-b2c8-c9605fbd6440" x="8" y="84" width="360" height="20" markup="none" fontSize="8.0" textAdjust="StretchHeight" blankWhenNull="true" printWhenDetailOverflows="true" bold="false" strikeThrough="false" vTextAlign="Middle" style="bold">
+				<expression><![CDATA[$F{solicitante}]]></expression>
+				<box leftPadding="10" style="bold"/>
+			</element>
+			<element kind="textField" uuid="6b129a82-5107-4605-89b1-4e39ca7f5d55" x="8" y="152" width="210" height="20" markup="none" fontSize="8.0" textAdjust="StretchHeight" pattern="dd/MM/yyyy HH:mm:ss" blankWhenNull="true" printWhenDetailOverflows="true" bold="false" vTextAlign="Middle" style="bold">
+				<expression><![CDATA[$F{fecha}]]></expression>
+				<box leftPadding="10" style="bold"/>
+			</element>
+			<element kind="staticText" uuid="f4945424-e34d-471b-9486-f9f23e2598af" x="8" y="138" width="72" height="12" fontSize="8.0" bold="true" italic="false" vTextAlign="Middle">
+				<text><![CDATA[Fecha de Inicio:]]></text>
+			</element>
+			<element kind="staticText" uuid="78c4b167-45de-4abf-8b41-a765bd218144" x="8" y="104" width="72" height="12" fontSize="8.0" bold="true" italic="false" vTextAlign="Middle">
+				<text><![CDATA[Ingresado por:]]></text>
+			</element>
+			<element kind="staticText" uuid="f8f27fcb-3c88-4f9d-9e24-876d78ed447c" x="8" y="72" width="210" height="12" fontSize="8.0" bold="true" italic="false" vTextAlign="Middle">
+				<text><![CDATA[Solicitante:]]></text>
+			</element>
+			<element kind="staticText" uuid="c069da8e-c77d-4b4e-806b-b60742fda472" x="8" y="40" width="210" height="12" fontSize="8.0" bold="true" italic="false" vTextAlign="Middle">
+				<text><![CDATA[Departamento destino:]]></text>
+			</element>
+			<element kind="textField" uuid="57ff3844-26e4-4e61-b628-e5774e2b0c09" x="8" y="116" width="360" height="20" markup="none" fontSize="8.0" textAdjust="StretchHeight" pattern="dd/MM/yyyy h.mm a" blankWhenNull="true" printWhenDetailOverflows="true" bold="false" vTextAlign="Middle" style="bold">
+				<expression><![CDATA[$F{usuario}]]></expression>
+				<box leftPadding="10" style="bold"/>
+			</element>
+			<element kind="staticText" uuid="ce280a81-d219-4ad3-a943-d54ad5288f6d" x="8" y="172" width="72" height="12" fontSize="8.0" bold="true" italic="false" vTextAlign="Middle">
+				<text><![CDATA[Asunto:]]></text>
+			</element>
+			<element kind="textField" uuid="38a5d6ac-7792-49ca-ac81-bc39b3a18576" stretchType="ContainerHeight" x="8" y="184" width="360" height="79" markup="none" fontSize="8.0" textAdjust="StretchHeight" pattern="dd/MM/yyyy HH:mm:ss" blankWhenNull="true" printWhenDetailOverflows="true" bold="false" vTextAlign="Middle" style="bold">
+				<expression><![CDATA[$F{asunto}]]></expression>
+				<box topPadding="1" leftPadding="10" style="bold"/>
+			</element>
+		</band>
+	</detail>
+	<pageFooter height="37">
+		<element kind="staticText" uuid="d209556d-3fd2-486f-b9fd-2e467e299154" x="0" y="1" width="381" height="8">
+			<text><![CDATA[]]></text>
+			<box>
+				<topPen lineWidth="0.5" lineColor="#FF0000"/>
+				<bottomPen lineWidth="0.5" lineColor="#FF0000"/>
+			</box>
+		</element>
+		<element kind="staticText" uuid="98b90a6b-7d8b-40b5-93b5-4c27845a1704" x="39" y="11" width="305" height="12" forecolor="#FF0033" fontSize="8.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Av. 9 de Ocubre 607 y Escobedo - Telfs.: 3714840 - Casilla 09-01-621]]></text>
+		</element>
+		<element kind="staticText" uuid="6c20f87f-b9ac-4d34-989e-dd5c2bfc1e4e" x="39" y="24" width="305" height="12" forecolor="#FF0033" fontSize="8.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Guayaquil - Ecuador]]></text>
+		</element>
+	</pageFooter>
+</jasperReport>
