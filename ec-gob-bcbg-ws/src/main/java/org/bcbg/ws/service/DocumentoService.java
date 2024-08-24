@@ -57,7 +57,7 @@ public class DocumentoService {
         if (!properties.getActiveProfile().contains("prod")) {
             return "classpath:reportes/" + nombre + ".jasper";
         } else {
-            return "C:\\origamigt\\services\\origami-ws\\reportes\\" + nombre + ".jasper";
+            return "C:\\origamibcbg\\services\\origami-ws-bcbg\\reportes\\" + nombre + ".jasper";
         }
 
     }
@@ -71,9 +71,9 @@ public class DocumentoService {
             map.put("WATERMARK_URL", "classpath:imagenes/marca_agua.png");
             map.put("FOOTER_URL", "classpath:imagenes/pie_pagina.png");
         } else {
-            map.put("HEADER_URL", "C:\\origamigt\\services\\origami-ws\\imagenes\\cabecera.png");
-            map.put("WATERMARK_URL", "C:\\origamigt\\services\\origami-ws\\imagenes\\marca_agua.png");
-            map.put("FOOTER_URL", "C:\\origamigt\\services\\origami-ws\\imagenes\\pie_pagina.png");
+            map.put("HEADER_URL", "C:\\origamibcbg\\services\\origami-ws-bcbg\\imagenes\\cabecera.png");
+            map.put("WATERMARK_URL", "C:\\origamibcbg\\services\\origami-ws-bcbg\\imagenes\\marca_agua.png");
+            map.put("FOOTER_URL", "C:\\origamibcbg\\services\\origami-ws-bcbg\\imagenes\\pie_pagina.png");
         }
         return map;
     }
