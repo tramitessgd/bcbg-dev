@@ -56,14 +56,14 @@ public class ReporteWS extends HttpServlet {
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException, SQLException {
         try {
-            System.out.println("ss.getUrlWebService(): " + ss.getUrlWebService());
+            System.out.println("ss.getUrlWebService():->> " + ss.getUrlWebService());
             response.setContentType("application/pdf");
             response.setCharacterEncoding("UTF-8");
             response.setHeader("Content-Disposition", "inline; filename=" + ss.getNombreDocumento());
             RestTemplate restTemplate = new RestTemplate();
             HttpEntity<String> entity = IrisUtil.headers(us.getToken());
             InputStream is = new ByteArrayInputStream(restTemplate.exchange(new URI(ss.getUrlWebService()), HttpMethod.GET, entity, byte[].class).getBody());
-            System.out.println("entity: " + entity);
+            Logger.getLogger(ReporteWS.class.getName()).log(Level.INFO, entity.toString());            
             try (OutputStream os = response.getOutputStream()) {
                 IOUtils.copy(is, os);
                 os.flush();
