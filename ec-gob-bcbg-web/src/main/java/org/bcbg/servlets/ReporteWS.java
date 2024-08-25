@@ -63,6 +63,7 @@ public class ReporteWS extends HttpServlet {
             RestTemplate restTemplate = new RestTemplate();
             HttpEntity<String> entity = IrisUtil.headers(us.getToken());
             InputStream is = new ByteArrayInputStream(restTemplate.exchange(new URI(ss.getUrlWebService()), HttpMethod.GET, entity, byte[].class).getBody());
+            System.out.println("entity: " + entity);
             try (OutputStream os = response.getOutputStream()) {
                 IOUtils.copy(is, os);
                 os.flush();

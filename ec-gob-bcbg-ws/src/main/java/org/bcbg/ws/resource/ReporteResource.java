@@ -1,12 +1,15 @@
 package org.bcbg.ws.resource;
 
 import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 import org.bcbg.ws.dto.SolicitudServiciosDTO;
 import org.bcbg.ws.entities.origami.Tramites;
 import org.bcbg.ws.models.Data;
 import org.bcbg.ws.models.DatosReporte;
 import org.bcbg.ws.service.ReporteService;
+import org.bcbg.ws.util.BcbgUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -27,6 +30,7 @@ public class ReporteResource {
             headers.add("Content-Disposition", "inline; filename=TicketTramite.pdf");
             return new ResponseEntity<>(service.getReporteTicketTramite(solicitud), headers, HttpStatus.OK);
         } catch (Exception e) {
+            System.out.println("reporteTicketTramite: "+e);
             e.printStackTrace();
             return new ResponseEntity<>(null, HttpStatus.BAD_REQUEST);
         }
@@ -39,6 +43,7 @@ public class ReporteResource {
             headers.add("Content-Disposition", "inline; filename=TicketTramite.pdf");
             return new ResponseEntity<>(service.getReporteReimprimirTicketTramite(solicitud), headers, HttpStatus.OK);
         } catch (Exception e) {
+            System.out.println("reporteReimprimirTicketTramite: "+e);
             e.printStackTrace();
             return new ResponseEntity<>(null, HttpStatus.BAD_REQUEST);
         }
