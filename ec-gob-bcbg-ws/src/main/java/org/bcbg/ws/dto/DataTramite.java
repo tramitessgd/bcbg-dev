@@ -18,16 +18,27 @@ public class DataTramite {
     public DataTramite() {
     }
 
-    public DataTramite(String departamento, String numTramite, String solicitante, Date fecha, String servicio,
-                       String tipoServicio, String usuario,String campoReferencia) {
+    public DataTramite(String departamento, String numTramite, String solicitante, Date fecha,
+                       String tipoServicio, String usuario) {
         this.departamento = departamento;
         this.numTramite = numTramite;
         this.solicitante = solicitante;
         this.fecha = fecha;
-        this.servicio = servicio;
+        //this.servicio = servicio;
         this.tipoServicio = tipoServicio;
         this.usuario = usuario;
-        this.campoReferencia = campoReferencia;
+        //this.campoReferencia = campoReferencia;
+    }
+        public DataTramite(String departamento, String solicitante, Date fecha,
+                       String tipoServicio, String usuario) {
+        this.departamento = departamento;
+        //this.numTramite = numTramite;
+        this.solicitante = solicitante;
+        this.fecha = fecha;
+        //this.servicio = servicio;
+        this.tipoServicio = tipoServicio;
+        this.usuario = usuario;
+        //this.campoReferencia = campoReferencia;
     }
 
     public String getAsunto() {
@@ -104,13 +115,14 @@ public class DataTramite {
 
     @Override
     public String toString() {
-        return "DataTramite{" +
-                "departamento='" + departamento + '\'' +
-                ", numTramite=" + numTramite +
-                ", solicitante='" + solicitante + '\'' +
-                ", fecha=" + fecha +
-                ", servicio='" + servicio + '\'' +
-                '}';
+        return "DataTramite{" + "usuario=" + usuario + 
+                ", departamento=" + departamento + 
+                ", numTramite=" + numTramite + 
+                ", solicitante=" + solicitante + 
+                ", fecha=" + fecha + 
+                ", tipoServicio=" + tipoServicio + 
+                ", observacion=" + observacion + 
+                ", asunto=" + asunto + '}';
     }
 
     public String getUsuario() {

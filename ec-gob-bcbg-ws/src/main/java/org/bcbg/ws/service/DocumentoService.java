@@ -28,13 +28,22 @@ public class DocumentoService {
 
     public byte[] generatedReportTramite(SolicitudDepartamento solicitudDepartamento) {
         try {
+            System.out.println("generatedReportTramite: " + solicitudDepartamento.getId());
             SolicitudServicios solicitudServicios = solicitudDepartamento.getSolicitud();
             Usuario usuario = usuarioService.findOne(new Usuario(solicitudServicios.getUsuarioCreacion(), null, null, null));
             DataTramite tramite = new DataTramite(solicitudDepartamento.getDepartamento().getNombre(),
                     //solicitudServicios.getTramite().getNumTramite(),
-                    solicitudServicios.getTramite().getCodigo(), solicitudServicios.getRepresentante(), solicitudServicios.getFechaCreacion(), solicitudServicios.getTipoServicio() != null ? solicitudServicios.getTipoServicio().getNombre() : solicitudServicios.getTipoTramite().getDescripcion(), solicitudServicios.getTipoServicio() != null ? solicitudServicios.getTipoServicio().getNombre() : "", usuario.getRecursoHumano().getPersona().getDetalleNombre(),solicitudServicios.getCampoReferencia());
+                    solicitudServicios.getTramite().getCodigo(), 
+                    solicitudServicios.getRepresentante(), 
+                    solicitudServicios.getFechaCreacion(),
+                    //solicitudServicios.getTipoServicio() != null ? solicitudServicios.getTipoServicio().getNombre() : solicitudServicios.getTipoTramite().getDescripcion(),
+                    solicitudServicios.getTipoServicio() != null ? solicitudServicios.getTipoServicio().getNombre() : "",
+                    usuario.getRecursoHumano().getPersona().getDetalleNombre()
+                    /*solicitudServicios.getCampoReferencia()*/);
             tramite.setObservacion(solicitudServicios.getDescripcionInconveniente() != null ? solicitudServicios.getDescripcionInconveniente() : "");
             tramite.setAsunto(solicitudServicios.getAsunto() != null ? solicitudServicios.getAsunto() : "");
+            System.out.println("generatedReportTramite: " + tramite.toString());
+            System.out.println("generatedReportTramite: " + properties.getUrlZull() + "reportes/inicioTramite/ticket/" + solicitudServicios.getId());
             Map par = new HashMap();
             par.putAll(getUrlsImagenes());
             par.put("qrCode", properties.getUrlZull() + "reportes/inicioTramite/ticket/" + solicitudServicios.getId());

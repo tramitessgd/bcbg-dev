@@ -78,7 +78,7 @@
          
         <p:dialog id="DlgoDocumento" width="1000"   widgetVar="DlgoDocumento" modal="true" showEffect="fade" header="Documentos"
                   hideEffect="fade" resizable="false"  height="500" closeOnEscape="true">
-            <h:form id="formDocumento"  prependId="false">
+            <h:form id="formDocumento"  prependId="false" enctype="multipart/form-data">
                 <p:panelGrid id="pnlDocumento" columns="2" columnClasses="fifty-percent, fifty-percent" styleClass="ui-panelgrid-blank" style="width: 100% !important" >
                     <h:panelGroup id="pnlIndices">
                         <p:panelGrid id="pnlIndex" columns="1" styleClass="ui-panelgrid-blank" style="width: 100% !important" >
@@ -142,7 +142,7 @@
 
                     </h:panelGroup>
                     <h:panelGroup id="fileUpload">
-                    <p:outputLabel value="Los tipo de archivos permitidos: Word, Excel, PDFs, achivos de texto, imagenes" class="Fs15" /><br/>
+                    <p:outputLabel value="Los tipo de archivos permitidos: Word, Excel, PDFs, achivos de texto, imagenes" class="Fs15" style="font-weight: bold" /><br/>
                     <p:outputLabel value="El nombre del documento puede contener: 
                                    espacios, números, guion bajo o guion medio." class="Fs15" style="font-weight: bold"/><br/>
                     <p:outputLabel value="El nombre del documento no debe contener: * - + { } ' = ¡ ! ` ´ , ; @ $ [ ] % ^ # / | \\ ( ) ." class="Fs15" style="font-weight: bold"/><br/><br/>

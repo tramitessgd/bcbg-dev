@@ -145,9 +145,10 @@ public class ReporteService {
                     ss.getTramite().getCodigo(),
                     ss.getRepresentante(),
                     ss.getFechaCreacion(),
-                    ss.getTipoServicio() != null ? ss.getTipoServicio().getNombre() : ss.getTipoTramite().getDescripcion(),
-                    ss.getTipoServicio() != null ? ss.getTipoServicio().getNombre() : "", u.getNombreUsuario(),
-                    ss.getCampoReferencia() != null ? ss.getCampoReferencia(): "");
+                    //ss.getTipoServicio() != null ? ss.getTipoServicio().getNombre() : ss.getTipoTramite().getDescripcion(),
+                    ss.getTipoServicio() != null ? ss.getTipoServicio().getNombre() : "",
+                    u.getNombreUsuario()
+                    /*ss.getCampoReferencia() != null ? ss.getCampoReferencia(): ""*/);
             tramite.setObservacion(ss.getDescripcionInconveniente() != null ? ss.getDescripcionInconveniente() : "");
             tramite.setAsunto(ss.getAsunto() != null ? ss.getAsunto() : "");
             Map par = new HashMap();
@@ -168,9 +169,9 @@ public class ReporteService {
                     ss.getTramite().getCodigo(),
                     ss.getRepresentante(),
                     new Date(),
-                    ss.getTipoServicio() != null ? ss.getTipoServicio().getNombre() : ss.getTipoTramite().getDescripcion(),
-                    ss.getTipoServicio() != null ? ss.getTipoServicio().getNombre() : "", u.getNombreUsuario(),
-                    ss.getCampoReferencia() != null ? ss.getCampoReferencia(): ""
+                    //ss.getTipoServicio() != null ? ss.getTipoServicio().getNombre() : ss.getTipoTramite().getDescripcion(),
+                    ss.getTipoServicio() != null ? ss.getTipoServicio().getNombre() : "", u.getNombreUsuario()
+                    //ss.getCampoReferencia() != null ? ss.getCampoReferencia(): ""
             );
             Map par = new HashMap();
             par.putAll(BcbgUtil.getUrlsImagenes(applicationProperties.getRutaImagenes()));

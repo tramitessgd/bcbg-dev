@@ -155,12 +155,7 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
         System.out.println("usuario sesion:"+session.getUserId());
         if (session.getUserId() != null) {
             String userName = session.getName_user();
-           /*solicitante = appServices.buscarPersonaXusuario(session.getName_user());
-            if (solicitante != null) {
-                obtenerCorreoConDominio();
-            } else {*/
-                solicitante = new Persona();
-            /*}*/
+             solicitante = new Persona();
         }
         tipoTramite = new TipoTramite();
         requisitosModelList = new ArrayList<>();
@@ -599,7 +594,6 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
     }
     
     public String getArchivoPermitido() {
-//        System.out.println("doucmento requisito:"+documento.getRequisito());
         if (documento.getRequisito() != null && !documento.getRequisito().getNombre().isEmpty()) {
             return documento.getRequisito().getFormato_archivo().contains("pdf") ? "PDF"
                     : documento.getRequisito().getFormato_archivo().contains("zip") ? "ZIP"
@@ -660,11 +654,6 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
         public void grabarArchivo() {
         try {
                 if (uploadedFile != null) {
-                    //ArchivoDocs docs = documentalService.guardarArchivo(uploadedFile, crearAchivoDto(uploadedFile.getContentType()));
-
-                    //file = new File(docs.getRuta());
-                    //listFile.add(file);
-
                     if (docs != null) {
                         if (Utils.isNotEmpty(docs.getImagenes())) {
                             ss.borrarDatos();
@@ -718,7 +707,8 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
                 setUploadedFile(event.getFile());
                 file = FilesUtil.copyFileServer(event.getFile(), SisVars.rutaRepositorioArchivo);
                 JsfUti.messageInfo(null, "Información", "El archivo se subió correctamente.");
-
+                JsfUti.update("formMain");
+                JsfUti.update("formDocumento");
                 ArchivoIndexDto archivoIndex = new ArchivoIndexDto();
                 //archivoIndex.setTramite(historicoTramites.getCodigo());//solicitudServicios.getTipoServicio().getNombre()
                 //archivoIndex.setNumTramite(historicoTramites.getCodigo());
@@ -758,6 +748,7 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
         } catch (Exception e) {
             JsfUti.messageError(null, "Ocurrió un error al subir el archivo", "");
         }
+        
     }
 
     public void aceptarDocumento() {
@@ -861,9 +852,6 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
     
       public void GuardarDoscSinReasignar() throws IOException {
         if (Utils.isNotEmpty(documentosNuevos)) {
-           /* documentosNuevos.forEach(docs -> {
-                docs.setSolicitud(new SolicitudServicios(solicitudServicios.getId()));
-            });*/
            try{
             appServices.actualizarSolicitudDocumentos(documentosNuevos);
             JsfUti.messageInfo(null, "Información", "El archivo se guardo correctamente.");
@@ -1149,22 +1137,7 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
 
     public void actualizarDatosSolicitante() {
         if (validarSolicitante()) {
-            /*if (habilitarCorreoSecundario()) {
-                solicitante.setCorreoSecundario(correoSecundario.concat(dominioSecundario));
-                if (solicitante.getCorreoSecundario() != null && !solicitante.getCorreoSecundario().isEmpty()
-                        && !Utils.validacionCorreos(solicitante.getCorreoSecundario())) {
-                    JsfUti.messageError(null, "Ingrese un email secundario correcto", "");
-                    return;
-                }
-            }*/
-
             solicitante.setCorreo(correo);
-            /*if (solicitante.getCorreo() != null && !solicitante.getCorreo().isEmpty()
-                    && !Utils.validacionCorreos(solicitante.getCorreo())) {
-                JsfUti.messageError(null, "Ingrese un email correcto", "");
-                return;
-            }*/
-
             solicitante.setFechaMod(new Date());
             solicitante.setUserMod(session.getName_user());
             Persona enteREST = appServices.registrarActualizarCatEnte(solicitante);
@@ -1173,11 +1146,6 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
                 correo = solicitante.getCorreo();//dom[0];
                 dominio = "@" + dom[1];
                 size = solicitante.getCorreo().length();//23;
-                /*if (habilitarCorreoSecundario()) {
-                    dom = solicitante.getCorreoSecundario().split("@");
-                    correoSecundario = dom[0];
-                    dominioSecundario = "@" + dom[1];
-                }*/
                 JsfUti.messageInfo(null, "Datos actualizados", "");
             } else {
                 JsfUti.messageError(null, "Intente nuevamente", "");

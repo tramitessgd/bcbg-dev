@@ -15,11 +15,9 @@
 	<field name="solicitante" class="java.lang.String"/>
 	<field name="numTramite" class="java.lang.String"/>
 	<field name="fecha" class="java.util.Date"/>
-	<field name="servicio" class="java.lang.String"/>
 	<field name="tipoServicio" class="java.lang.String"/>
 	<field name="usuario" class="java.lang.String"/>
 	<field name="asunto" class="java.lang.String"/>
-	<field name="campoReferencia" class="java.lang.String"/>
 	<background height="421" splitType="Stretch">
 		<element kind="image" uuid="5810529e-8ef4-4ae6-80fa-90cfdc47fcf9" x="80" y="78" width="221" height="267" scaleImage="FillFrame" hImageAlign="Center" vImageAlign="Middle">
 			<expression><![CDATA[$P{WATERMARK_URL}]]></expression>
