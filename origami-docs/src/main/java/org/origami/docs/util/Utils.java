@@ -134,6 +134,10 @@ public class Utils {
             return "IMG";
         if (mimeType.startsWith("application/vnd.openxmlformats-officedocument.wordprocessingml"))
             return "WORD";
+        if (mimeType.startsWith("application/msword"))
+            return "WORD";
+        if (mimeType.startsWith("application/vnd.openxmlformats-officedocument.wordprocessingml.document"))
+            return "WORD";        
         if (mimeType.startsWith("application/vnd.openxmlformats-officedocument.spreadsheetml"))
             return "EXCEL";
         if (mimeType.startsWith("text/plain"))

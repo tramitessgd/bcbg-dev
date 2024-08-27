@@ -115,7 +115,7 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
     private VentanillaUnicaMB ventanilla;
     private String usuariosSeleccionadosText;
     private File file;
-    private UploadedFile uploadedFile;
+    private UploadedFile uploadedFile,loadFile;
     private List<File> listFile;
     private List<SolicitudDocumentos> documentos, documentosNuevos;
     private ArchivoDocs docs;
@@ -702,13 +702,11 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
                             JsfUti.messageError(null, Messages.camposObligatorios, "");
                             return;
                         }
-                    }
-                }
+                    }   
+                }         
                 setUploadedFile(event.getFile());
                 file = FilesUtil.copyFileServer(event.getFile(), SisVars.rutaRepositorioArchivo);
                 JsfUti.messageInfo(null, "Información", "El archivo se subió correctamente.");
-                JsfUti.update("formMain");
-                JsfUti.update("formDocumento");
                 ArchivoIndexDto archivoIndex = new ArchivoIndexDto();
                 //archivoIndex.setTramite(historicoTramites.getCodigo());//solicitudServicios.getTipoServicio().getNombre()
                 //archivoIndex.setNumTramite(historicoTramites.getCodigo());
@@ -855,6 +853,7 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
            try{
             appServices.actualizarSolicitudDocumentos(documentosNuevos);
             JsfUti.messageInfo(null, "Información", "El archivo se guardo correctamente.");
+            JsfUti.update("panelDocs");
             }catch(Exception e){
             System.out.print("GuardarDoscSinReasignar-"+e.getMessage());
             }
@@ -1759,6 +1758,20 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
      */
     public void setListFile(List<File> listFile) {
         this.listFile = listFile;
+    }
+
+    /**
+     * @return the loadFile
+     */
+    public UploadedFile getLoadFile() {
+        return loadFile;
+    }
+
+    /**
+     * @param loadFile the loadFile to set
+     */
+    public void setLoadFile(UploadedFile loadFile) {
+        this.loadFile = loadFile;
     }
 
 }

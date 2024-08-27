@@ -5,9 +5,11 @@
  */
 package org.bcbg.ws;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonSyntaxException;
+import com.google.gson.reflect.TypeToken;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -17,7 +19,9 @@ import java.net.URISyntaxException;
 import java.nio.charset.Charset;
 import java.util.Arrays;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -42,6 +46,7 @@ import org.bcbg.documental.managedbeans.ArchivosMB;
 import org.bcbg.entities.Token;
 import org.bcbg.session.UserSession;
 import org.bcbg.util.JsonDateDeserializer;
+import org.json.JSONObject;
 import org.springframework.http.ContentDisposition;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
@@ -502,6 +507,13 @@ public class BcbgEjb implements BcbgService {
         body.add("usuario", gson.toJson(data));
         body.add("formato", formato);
         body.add("indexacion", gson.toJson(indice));
+      
+         try {
+            String jsonString = convertMultiValueMapToJson(body);
+            System.out.println(jsonString);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
 
         HttpEntity<MultiValueMap<String, Object>> requestEntity
                 = new HttpEntity<>(body, headers);
@@ -521,6 +533,16 @@ public class BcbgEjb implements BcbgService {
             }
         }
         return null;
+    }
+       private static String convertMultiValueMapToJson(MultiValueMap<String, Object> multiValueMap) throws IOException {
+        // Convert MultiValueMap to a standard Map
+        Map<String, Object> standardMap = new HashMap<>();
+        for (Map.Entry<String, List<Object>> entry : multiValueMap.entrySet()) {
+            standardMap.put(entry.getKey(), entry.getValue());
+        }
+        // Convert Map to JSON String using Jackson
+        ObjectMapper objectMapper = new ObjectMapper();
+        return objectMapper.writeValueAsString(standardMap);
     }
 
 }
