@@ -1311,7 +1311,7 @@ public class VentanillaUnicaMB extends BpmManageBeanBaseRoot implements Serializ
                             correo.setDestino(new UsuarioDocs(ur.getId(), ur.getNombreUsuario(), ur.getUsuarioNombre()));
                             if (tipo == 2) {
                                 mensaje = Utils.mailHtmlNotificacion(obtenerUltimosRequisitos() + " Trámite: " /*+ solicitudServicios.getTipoServicio().getNombre()*/,
-                                        "¡Hola! " + ur.getRecursoHumano().getPersona().getDetalleNombre()
+                                        "¡Hola! " + ur.getRecursoHumano().getPersona().getNombres()+" "+ ur.getRecursoHumano().getPersona().getApellidos()//+ ur.getRecursoHumano().getPersona().getDetalleNombre()
                                         + " se le notifica la reasignación del trámite N° " + historicoTramites.getCodigo()
                                         /*+ "<br> Código de Proceso: " + solicitudServicios.getCodigoProceso()*/
                                         + "<br> Objeto de Tramite: " + solicitudServicios.getAsunto()

@@ -245,7 +245,7 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
                         correoEnviar.setMensaje(Utils.mailHtmlNotificacion(
                                 "TRAMITE N° " + historicoTramites.getCodigo() + "-" + proceso.getDescripcion().toUpperCase(),
                                 "<strong>¡Hola! </strong><br><strong>"
-                                        + ur.getUsuario().getRecursoHumano().getPersona().getDetalleNombre()
+                                        + ur.getUsuario().getRecursoHumano().getPersona().getNombres()+" "+ ur.getUsuario().getRecursoHumano().getPersona().getApellidos()
                                         + "</strong>"
                                         + " se le notifica el inicio del Tramite con número: <strong>"
                                         + historicoTramites.getCodigo()
@@ -412,6 +412,10 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
                 JsfUti.messageError(null, "", "Ingrese un asunto");
                 return Boolean.FALSE;
             }
+            if (observacion == null || observacion.isEmpty()) {
+                JsfUti.messageError(null, "", "Ingrese una observación");
+                return Boolean.FALSE;
+            }
             if (solicitudInterna == null) {
                 JsfUti.messageError(null, "", "Especifique si es un trámite externo o interno");
                 return Boolean.FALSE;
@@ -426,8 +430,8 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
     public SolicitudServicios crearSolicitudServicio(String usuariosAsignados) {
         SolicitudServicios solicitudServicio = new SolicitudServicios();
         solicitudServicio.setSolicitudInterna(solicitudInterna);
-        //solicitudServicios.setDescripcionInconveniente(observacion.toUpperCase());
-        solicitudServicio.setAsunto(asunto.toUpperCase());
+        solicitudServicio.setDescripcionInconveniente(observacion.toUpperCase());
+        solicitudServicio.setAsunto(asunto.toUpperCase());        
         solicitudServicio.setCampoReferencia(campoReferencia != null ? campoReferencia.toUpperCase() : null);
         solicitudServicio.setCodigoProceso(codigoProceso != null ? codigoProceso.toUpperCase() : null);
         solicitudServicio.setAsignados(usuariosAsignados);
@@ -854,6 +858,7 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
             appServices.actualizarSolicitudDocumentos(documentosNuevos);
             JsfUti.messageInfo(null, "Información", "El archivo se guardo correctamente.");
             JsfUti.update("panelDocs");
+            JsfUti.update("setDocs");
             }catch(Exception e){
             System.out.print("GuardarDoscSinReasignar-"+e.getMessage());
             }

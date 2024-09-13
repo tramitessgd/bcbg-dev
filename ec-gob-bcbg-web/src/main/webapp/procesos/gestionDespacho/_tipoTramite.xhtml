@@ -140,7 +140,8 @@
                     <div class="ui-inputgroup">
                         <p:inputText id="intputcorreoEdit" value="#{iniciarTramiteDespachoMB.correo}" disabled="false"
                                      size="#{iniciarTramiteDespachoMB.size}" style="width:98%">
-                            <p:keyFilter for="intputcorreoEdit" testFunction="return c != '@';"/>
+                            <p:keyFilter for="intputcorreoEdit" testFunction="return c != '¡?=)(/%$#';"/>
+                            <!-- <f:validateRegex  pattern="^[_A-Za-z0-9-\+]+(\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\.[A-Za-z0-9]+)*(\.[A-Za-z]{2,})$" />-->
                         </p:inputText>
                      </div>
                 </h:panelGroup>

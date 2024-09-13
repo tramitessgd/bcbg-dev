@@ -62,6 +62,7 @@ public class ReporteWS extends HttpServlet {
             response.setHeader("Content-Disposition", "inline; filename=" + ss.getNombreDocumento());
             RestTemplate restTemplate = new RestTemplate();
             HttpEntity<String> entity = IrisUtil.headers(us.getToken());
+            System.out.println("processRequest entity: " + entity);
             InputStream is = new ByteArrayInputStream(restTemplate.exchange(new URI(ss.getUrlWebService()), HttpMethod.GET, entity, byte[].class).getBody());
             Logger.getLogger(ReporteWS.class.getName()).log(Level.INFO, entity.toString());            
             try (OutputStream os = response.getOutputStream()) {

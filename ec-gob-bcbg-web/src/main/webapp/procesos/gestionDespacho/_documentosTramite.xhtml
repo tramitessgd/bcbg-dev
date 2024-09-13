@@ -62,7 +62,7 @@
         </h:panelGroup>
         <h:panelGroup id="panelDocs">
             <c:forEach items="#{ventanillaUnicaMB.documentosXFase}" var="docXFase" varStatus="loopF" >
-                <p:fieldset class="contentXFase" style="margin-bottom: 15px;">
+                <p:fieldset class="contentXFase" style="margin-bottom: 15px;" id="setDocs">
                     <strong>
                         <h:outputText escape="true" value="#{docXFase.fase}" />
                     </strong>

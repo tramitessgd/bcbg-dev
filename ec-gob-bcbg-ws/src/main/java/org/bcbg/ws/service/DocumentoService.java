@@ -40,7 +40,7 @@ public class DocumentoService {
                     solicitudServicios.getTipoServicio() != null ? solicitudServicios.getTipoServicio().getNombre() : "",
                     usuario.getRecursoHumano().getPersona().getDetalleNombre()
                     /*solicitudServicios.getCampoReferencia()*/);
-            tramite.setObservacion(solicitudServicios.getDescripcionInconveniente() != null ? solicitudServicios.getDescripcionInconveniente() : "");
+            //tramite.setObservacion(solicitudServicios.getDescripcionInconveniente() != null ? solicitudServicios.getDescripcionInconveniente() : "");
             tramite.setAsunto(solicitudServicios.getAsunto() != null ? solicitudServicios.getAsunto() : "");
             System.out.println("generatedReportTramite: " + tramite.toString());
             System.out.println("generatedReportTramite: " + properties.getUrlZull() + "reportes/inicioTramite/ticket/" + solicitudServicios.getId());
@@ -55,18 +55,25 @@ public class DocumentoService {
     }
 
     public byte[] generarPDF(String resourceLocation, Object dataSource, Map parameters) throws FileNotFoundException, JRException {
+        System.out.println("generarPDF: " + resourceLocation);
         File file = ResourceUtils.getFile(resourceLocation);
         JRBeanCollectionDataSource jrBeanCollectionDataSource = new JRBeanCollectionDataSource(Arrays.asList(dataSource));
+        System.out.println("generarPDF: " + parameters.toString());
+        System.out.println("generarPDF: " + Arrays.asList(dataSource).toString());
         JasperPrint jasperPrint = JasperFillManager.fillReport(file.getAbsolutePath(), parameters, jrBeanCollectionDataSource);
+        System.out.println("generarPDF: " + jasperPrint.toString());
         return JasperExportManager.exportReportToPdf(jasperPrint);
     }
 
     public String armarRutaJasper(String nombre) {
         String os = System.getProperty("os.name");
         if (!properties.getActiveProfile().contains("prod")) {
+            System.out.println("classpath:reportes/" + nombre + ".jasper");
             return "classpath:reportes/" + nombre + ".jasper";
         } else {
+            System.out.println("C:\\origamibcbg\\services\\origami-ws-bcbg\\reportes\\" + nombre + ".jasper");
             return "C:\\origamibcbg\\services\\origami-ws-bcbg\\reportes\\" + nombre + ".jasper";
+            
         }
 
     }

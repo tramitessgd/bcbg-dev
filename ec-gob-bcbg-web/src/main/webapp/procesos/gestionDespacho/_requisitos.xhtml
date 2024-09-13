@@ -21,17 +21,15 @@
             <h:panelGrid  columns="2" style="width: 100%;"  columnClasses="fifty-percent, fifty-percent" >
 
                 <h:panelGroup>
-                    <!--<p:outputLabel value="Código de Proceso:" style="font-weight: bold" /> <br></br>
-                    <p:inputText value="#{iniciarTramiteDespachoMB.codigoProceso}" style="text-transform: uppercase;width: 98%" /><br/>-->
                     <p:outputLabel value="Asunto:"  style="font-weight: bold"/> <br></br>
                     <p:inputTextarea cols="35" rows="6" placeholder="Ingrese el asunto del tramite" 
                                      value="#{iniciarTramiteDespachoMB.asunto}" style="text-transform: uppercase;width: 100%"/>
                 </h:panelGroup>
                 <br></br>
                 <h:panelGroup>
-                    <!--<p:outputLabel value="Observación:"  style="font-weight: bold" /> <br></br>
+                    <p:outputLabel value="Observación:"  style="font-weight: bold" /> <br></br>
                     <p:inputTextarea cols="35" rows="7" placeholder="Ingrese una observación" 
-                                     value="#{iniciarTramiteDespachoMB.observacion}" style="text-transform: uppercase;width: 100%"/>-->
+                                     value="#{iniciarTramiteDespachoMB.observacion}" style="text-transform: uppercase;width: 100%"/>
                 
                     <br></br><br></br><p:outputLabel value="Notificar "  style="font-weight: bold" /> 
                     <p:selectBooleanCheckbox value="#{iniciarTramiteDespachoMB.notificar}"/>
