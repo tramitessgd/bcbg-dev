@@ -904,10 +904,10 @@ public abstract class BpmManageBeanBaseRoot implements Serializable {
             JsfUti.messageInfo(null, "Información.", "El archivo es de tipo " + tipo[1] + " no se puede visualizar, Debe descargarlo");
             return;
         }
-        JsfUti.redirectNewTab(Utils.getUrlDownloadFile(doc.getRutaArchivo()));
-        //ss.borrarDatos();
-        //ss.setUrlWebService(Utils.getUrlViewFile(doc.getRutaArchivo()));
-        //JsfUti.redirectNewTab("/origamiBCBG/ReporteWS");
+        //JsfUti.redirectNewTab(Utils.getUrlDownloadFile(doc.getRutaArchivo()));
+        ss.borrarDatos();
+        ss.setUrlWebService(Utils.getUrlViewFile(doc.getRutaArchivo()));
+        JsfUti.redirectNewTab("/origamiBCBG/ReporteWS");
     }
 
     public void getPDF(String ruta) {
