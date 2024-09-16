@@ -3,8 +3,8 @@ spring:
     name: ws-zuul
   profiles:
     #active: test
-    active: dev
-    #active: prod
+    #active: dev
+    active: prod
   cloud:
     config:
       uri: http://127.0.0.1:8889
