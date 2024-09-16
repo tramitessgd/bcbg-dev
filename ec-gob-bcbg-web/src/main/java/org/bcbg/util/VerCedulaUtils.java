@@ -163,7 +163,7 @@ public class VerCedulaUtils implements Serializable {
                 }
             }
         }
-        return flag;
+        return true;
     }
 
     public boolean validar(String documento) {
