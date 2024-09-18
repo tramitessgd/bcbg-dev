@@ -116,7 +116,7 @@ public class ArchivosResource {
         String filename = utils.replaceRutaArchivo(archivo);
         System.out.println("filename: " + filename);
         if (!archivo.contains("MANUAL_DE_USUARIO_VENTANILLA_INTELIGENTE")) {
-            //decryptEncrypt.decrypt(filename);
+            decryptEncrypt.decrypt(filename);
         }
         File file = new File(filename);
 
@@ -126,14 +126,13 @@ public class ArchivosResource {
             StringBuilder archivoDescarga = new StringBuilder();
             for (int i = 2; i < nombreArchivo.length; i++) {
                 archivoDescarga.append(" ").append(nombreArchivo[i]);
-                System.out.println("nombreArchivo: " + nombreArchivo[i]);
             }
             System.out.println("path: " + file.getPath());
             pdfContents = Files.readAllBytes(file.toPath());
             HttpHeaders headers = new HttpHeaders();
             headers.add("Content-Disposition", (descarga.equals("DOWNLOAD") ? "attachment" : "inline") + "; filename=" + archivoDescarga);
             if (!archivo.contains("MANUAL_DE_USUARIO_VENTANILLA_INTELIGENTE")) {
-                //decryptEncrypt.encrypt(filename);
+                decryptEncrypt.encrypt(filename);
             }
             return new ResponseEntity<>(pdfContents, headers, HttpStatus.OK);
         } catch (IOException e) {
@@ -192,7 +191,7 @@ public class ArchivosResource {
     @RequestMapping(value = "resource/pdf/{archivo}", method = RequestMethod.GET, produces = "application/pdf")
     public ResponseEntity<byte[]> downloadPDFFile(@PathVariable String archivo) {
         String filename = utils.replaceRutaArchivo(archivo);
-        //decryptEncrypt.decrypt(filename);
+        decryptEncrypt.decrypt(filename);
         File file = new File(filename);
         byte[] pdfContents = null;
         try {
@@ -205,7 +204,7 @@ public class ArchivosResource {
             pdfContents = Files.readAllBytes(file.toPath());
             HttpHeaders headers = new HttpHeaders();
             headers.add("Content-Disposition", "inline" + "; filename=" + archivoDescarga);
-           //decryptEncrypt.encrypt(filename);
+           decryptEncrypt.encrypt(filename);
             return new ResponseEntity<>(pdfContents, headers, HttpStatus.OK);
         } catch (IOException e) {
             e.printStackTrace();
