@@ -912,7 +912,7 @@ public abstract class BpmManageBeanBaseRoot implements Serializable {
         //JsfUti.redirectNewTab(Utils.getUrlDownloadFile(doc.getRutaArchivo()));
         ss.borrarDatos();
         ss.setUrlWebService(Utils.getUrlViewFile(doc.getRutaArchivo()));
-        getDownloadFile(doc.getRutaArchivo());
+        //getDownloadFile(doc.getRutaArchivo());
         JsfUti.redirectNewTab("/origamiBCBG/ReporteWS");
     }
 
