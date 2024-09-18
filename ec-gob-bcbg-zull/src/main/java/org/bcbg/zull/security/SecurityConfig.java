@@ -66,7 +66,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
                 .antMatchers("/servicios/bcbg/api/valor/code/**").permitAll()
                 .antMatchers("/servicios-logs/**").permitAll()
                 .anyRequest().authenticated().and()
-                .httpBasic().realmName("OrigamiGT").and().requestCache().requestCache(new NullRequestCache());
+                .httpBasic().realmName("OrigamiBCBG").and().requestCache().requestCache(new NullRequestCache());
         http.addFilterBefore(jwtRequestFilter, UsernamePasswordAuthenticationFilter.class);
 
     }

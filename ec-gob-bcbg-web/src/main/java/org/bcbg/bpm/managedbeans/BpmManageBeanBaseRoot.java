@@ -6,6 +6,8 @@
 package org.bcbg.bpm.managedbeans;
 
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -24,6 +26,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.ejb.EJB;
 import javax.faces.application.FacesMessage;
+import javax.faces.context.ExternalContext;
+import javax.faces.context.FacesContext;
 import javax.inject.Inject;
 import org.activiti.engine.ProcessEngine;
 import org.activiti.engine.history.HistoricIdentityLink;
@@ -68,6 +72,7 @@ import org.primefaces.event.FileUploadEvent;
 import org.primefaces.model.DefaultStreamedContent;
 import org.primefaces.model.StreamedContent;
 import org.primefaces.model.file.UploadedFile;
+
 
 /**
  *
@@ -889,8 +894,8 @@ public abstract class BpmManageBeanBaseRoot implements Serializable {
             LOG.log(Level.SEVERE, e.getMessage());
             return null;
         }
-    }
-
+    }   
+        
     public void getPDF(SolicitudDocumentos doc) {
         if (doc.getRutaArchivo() == null) {
             JsfUti.messageInfo(null, "Error.", "No existe el documento");
@@ -907,6 +912,7 @@ public abstract class BpmManageBeanBaseRoot implements Serializable {
         //JsfUti.redirectNewTab(Utils.getUrlDownloadFile(doc.getRutaArchivo()));
         ss.borrarDatos();
         ss.setUrlWebService(Utils.getUrlViewFile(doc.getRutaArchivo()));
+        getDownloadFile(doc.getRutaArchivo());
         JsfUti.redirectNewTab("/origamiBCBG/ReporteWS");
     }
 
@@ -1012,5 +1018,4 @@ public abstract class BpmManageBeanBaseRoot implements Serializable {
             JsfUti.messageError(null, Messages.intenteNuevamente, "");
         }
     }
-
 }

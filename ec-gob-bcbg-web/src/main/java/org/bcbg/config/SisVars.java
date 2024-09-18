@@ -10,7 +10,7 @@ package org.bcbg.config;
  */
 public class SisVars {
 
-    public static String app = "ORIGAMIGT-WEB";
+    public static String app = "ORIGAMIBCBG-WEB";
     public static String ubicacion = "Guayaquil, Ecuador"; //Campo valido para la firma
     public static String apiContext = "bcbg/api/"; //La concatenacion debe terminar en / para que coja bien porfa
     public static String eventMenu = "Acceso al menu";

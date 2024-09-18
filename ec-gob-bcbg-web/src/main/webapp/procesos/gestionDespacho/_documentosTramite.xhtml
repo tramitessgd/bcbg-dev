@@ -130,7 +130,7 @@
                                                                       actionListener="#{ventanillaUnicaMB.editarArchivos(doc.codigoVerificacion)}">
                                                     </p:commandButton>-->
                                                     <p:commandButton  icon="pi pi-bookmark" styleClass="info-button text-button rounded-button p-mr-2 p-mb-2"
-                                                                  actionListener="#{ventanillaUnicaMB.getPDF(doc)}"
+                                                                  actionListener="#{ventanillaUnicaMB.getPDF(doc)}" 
                                                                   disabled="#{empty doc.nombreArchivo or doc.nombreArchivo eq 'Archivo no cargado'}">
                                                     </p:commandButton>
                                                     <p:commandButton  icon="pi pi-download" styleClass="info-button text-button rounded-button p-mr-2 p-mb-2" title="Descargar documento"
@@ -201,5 +201,13 @@
           $(this).closest('.child').find('.parent-toggle').hide();
       });
     </script>
+    <script type="text/javascript">
+    function showStatus() {
+        PF('statusDialog').show();
+    }
+    function hideStatus() {
+        PF('statusDialog').hide();
+    }
+</script>
 </html>
 

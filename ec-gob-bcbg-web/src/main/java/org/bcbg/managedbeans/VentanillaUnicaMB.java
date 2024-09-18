@@ -85,6 +85,8 @@ import org.primefaces.event.FileUploadEvent;
 import org.primefaces.event.RowEditEvent;
 import org.primefaces.event.SelectEvent;
 import org.primefaces.event.UnselectEvent;
+import org.primefaces.model.DefaultStreamedContent;
+import org.primefaces.model.StreamedContent;
 import org.primefaces.model.TreeNode;
 import org.primefaces.model.file.UploadedFile;
 
@@ -2416,6 +2418,22 @@ public class VentanillaUnicaMB extends BpmManageBeanBaseRoot implements Serializ
     public void setProcesoList(List<TipoProceso> procesoList) {
         this.procesoList = procesoList;
     }
+    
 
+    /*public StreamedContent fileDownload;
+
+    public StreamedContent setFileDownload(SolicitudDocumentos doc) {
+        fileDownload = DefaultStreamedContent.builder()
+                    .contentType("application/pdf")
+                    .name("downloaded_file.pdf")
+                    .stream(() -> this.getClass().getResourceAsStream(doc.getNombreArchivo()))
+                    .build();
+        return fileDownload;
+    }
+
+    public StreamedContent getFileDownload() {
+        return this.fileDownload;
+    }*/
+  
 
 }
