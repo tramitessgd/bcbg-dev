@@ -133,7 +133,7 @@ public class ArchivosResource {
             HttpHeaders headers = new HttpHeaders();
             headers.add("Content-Disposition", (descarga.equals("DOWNLOAD") ? "attachment" : "inline") + "; filename=" + archivoDescarga);
             if (!archivo.contains("MANUAL_DE_USUARIO_VENTANILLA_INTELIGENTE")) {
-                decryptEncrypt.encrypt(filename);
+                //decryptEncrypt.encrypt(filename);
                 System.out.println("archivo descarga->encrypt: " + filename);
             }
             return new ResponseEntity<>(pdfContents, headers, HttpStatus.OK);
