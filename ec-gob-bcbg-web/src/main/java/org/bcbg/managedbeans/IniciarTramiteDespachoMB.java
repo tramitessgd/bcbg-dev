@@ -255,11 +255,13 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
                                 ,
                                 "<strong>Gracias por la Atención Brindada</strong><br>",
                                 "Este correo fue enviado de forma automática y no requiere respuesta."));
+                        decryptFiles(listFile);
                         correoEnviar.setAdjuntos(listFile);                        
                         correoEnviar.setRemitente(session.getUsuarioDocs());
                         correoEnviar.setDestino(new UsuarioDocs(ur.getUsuario().getId(),
                                 ur.getUsuario().getNombreUsuario(), ur.getUsuario().getUsuarioNombre()));
                         appServices.enviarCorreo(correoEnviar);
+                        encryptFiles(listFile);
                         try{
                             listFile.clear();
                             uploadedFile.delete();
@@ -298,6 +300,25 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
             }
 
             appServices.enviarCorreo(correoEnviar);
+        }
+    }
+    public void decryptFiles(List<File> files){
+       try{
+           for(File f: files){
+                 FilesUtil.decrypt(SisVars.keyFiles, f.getAbsolutePath());
+            }
+          }catch (Throwable e) {
+            e.printStackTrace();
+        }
+    }
+    
+    public void encryptFiles(List<File> files){
+       try{
+           for(File f: files){
+                 FilesUtil.encrypt(SisVars.keyFiles, f.getAbsolutePath());
+            }
+          }catch (Throwable e) {
+            e.printStackTrace();
         }
     }
     
@@ -857,7 +878,7 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
            try{
             appServices.actualizarSolicitudDocumentos(documentosNuevos);
             JsfUti.messageInfo(null, "Información", "El archivo se guardo correctamente.");
-            JsfUti.update("panelDocs");
+            JsfUti.update("pnlDocs");
             JsfUti.update("setDocs");
             }catch(Exception e){
             System.out.print("GuardarDoscSinReasignar-"+e.getMessage());
