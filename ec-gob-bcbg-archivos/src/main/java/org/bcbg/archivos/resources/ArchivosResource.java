@@ -117,6 +117,7 @@ public class ArchivosResource {
         System.out.println("filename: " + filename);
         if (!archivo.contains("MANUAL_DE_USUARIO_VENTANILLA_INTELIGENTE")) {
             decryptEncrypt.decrypt(filename);
+            System.out.println("archivo descarga->decrypt: " + filename);
         }
         File file = new File(filename);
 
@@ -133,6 +134,7 @@ public class ArchivosResource {
             headers.add("Content-Disposition", (descarga.equals("DOWNLOAD") ? "attachment" : "inline") + "; filename=" + archivoDescarga);
             if (!archivo.contains("MANUAL_DE_USUARIO_VENTANILLA_INTELIGENTE")) {
                 decryptEncrypt.encrypt(filename);
+                System.out.println("archivo descarga->encrypt: " + filename);
             }
             return new ResponseEntity<>(pdfContents, headers, HttpStatus.OK);
         } catch (IOException e) {
@@ -192,6 +194,7 @@ public class ArchivosResource {
     public ResponseEntity<byte[]> downloadPDFFile(@PathVariable String archivo) {
         String filename = utils.replaceRutaArchivo(archivo);
         decryptEncrypt.decrypt(filename);
+        System.out.println("downloadPDFFile -> decrypt" + filename);
         File file = new File(filename);
         byte[] pdfContents = null;
         try {
@@ -205,6 +208,7 @@ public class ArchivosResource {
             HttpHeaders headers = new HttpHeaders();
             headers.add("Content-Disposition", "inline" + "; filename=" + archivoDescarga);
            decryptEncrypt.encrypt(filename);
+           System.out.println("downloadPDFFile -> encrypt" + filename);
             return new ResponseEntity<>(pdfContents, headers, HttpStatus.OK);
         } catch (IOException e) {
             e.printStackTrace();
