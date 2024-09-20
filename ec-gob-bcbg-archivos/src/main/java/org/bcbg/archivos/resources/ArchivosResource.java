@@ -23,7 +23,9 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
@@ -128,10 +130,13 @@ public class ArchivosResource {
             for (int i = 2; i < nombreArchivo.length; i++) {
                 archivoDescarga.append(" ").append(nombreArchivo[i]);
             }
+            Date dt = new Date();
+            System.out.println(new SimpleDateFormat("dd/MM/yyyy HH:mm:ss").format(dt)+" archivoDescarga:"+archivoDescarga);
             System.out.println("path: " + file.getPath());
             pdfContents = Files.readAllBytes(file.toPath());
             HttpHeaders headers = new HttpHeaders();
             headers.add("Content-Disposition", (descarga.equals("DOWNLOAD") ? "attachment" : "inline") + "; filename=" + archivoDescarga);
+            System.out.println("Headers: " + headers.toString());
             if (!archivo.contains("MANUAL_DE_USUARIO_VENTANILLA_INTELIGENTE")) {
                 decryptEncrypt.encrypt(filename);
                 System.out.println("archivo descarga->encrypt: " + filename);
