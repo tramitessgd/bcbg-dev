@@ -73,7 +73,7 @@ public class DocumentoService {
             Path path = Paths.get(archivo);
             Files.write(path, documentoFirmado.getArchivoDesk());
             documentoFirmado.setArchivoFirmado(archivo);
-            decryptEncrypt.encrypt(archivo);
+            //decryptEncrypt.encrypt(archivo);
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -185,7 +185,7 @@ public class DocumentoService {
         } catch (Exception e) {
             e.printStackTrace();
         } finally {
-            decryptEncrypt.encrypt(origen.getAbsolutePath());
+            //decryptEncrypt.encrypt(origen.getAbsolutePath());
         }
         return dto;
     }
@@ -245,7 +245,7 @@ public class DocumentoService {
             dstDoc.save(mergedFileName);
             srcDoc.close();
             dstDoc.close();*/
-            decryptEncrypt.encrypt(mergedFileName);
+            //decryptEncrypt.encrypt(mergedFileName);
         } catch (IOException e) {
             e.printStackTrace();
 

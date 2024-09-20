@@ -49,12 +49,12 @@ public class ArchivosResource {
     byte[] getImage(@PathVariable String ruta) throws IOException {
         String archivo = utils.replaceRutaArchivo(ruta);
         System.out.println("archivo: " + archivo);
-        decryptEncrypt.decrypt(archivo);
+        //decryptEncrypt.decrypt(archivo);
         File initialFile = new File(archivo);
         InputStream targetStream = new FileInputStream(initialFile);
         byte[] bytes = IOUtils.toByteArray(targetStream);
         targetStream.close();
-        decryptEncrypt.encrypt(archivo);
+        //decryptEncrypt.encrypt(archivo);
         return bytes;
     }
 
@@ -72,7 +72,7 @@ public class ArchivosResource {
         String pathFile = utils.replaceRutaArchivo(archivo);
         List<Imagenes> files = new ArrayList<>();
         if (pathFile != null) {
-            decryptEncrypt.decrypt(pathFile);
+            //decryptEncrypt.decrypt(pathFile);
             String fileName, tempName;
             BufferedImage bim;
 
@@ -93,13 +93,13 @@ public class ArchivosResource {
                 tempName = fileName + page + ".png";
                 files.add(new Imagenes("Pagina # " + page, url + page + ".png", tempName));
                 ImageIOUtil.writeImage(bim, tempName, 50);
-                decryptEncrypt.encrypt(tempName);
+                //decryptEncrypt.encrypt(tempName);
                 //}
             } catch (IOException e) {
                 files.add(new Imagenes("Pagina # 1", appProp.getUrlResource() + "resource/image/sin_resultados.png"));
                 e.printStackTrace();
             }
-            decryptEncrypt.encrypt(pathFile);
+            //decryptEncrypt.encrypt(pathFile);
         } else {
             files.add(new Imagenes("Pagina # 1", appProp.getUrlResource() + "resource/image/sin_resultados.png"));
         }
@@ -118,7 +118,7 @@ public class ArchivosResource {
         String filename = utils.replaceRutaArchivo(archivo);
         System.out.println("filename: " + filename);
         if (!archivo.contains("MANUAL_DE_USUARIO_VENTANILLA_INTELIGENTE")) {
-            decryptEncrypt.decrypt(filename);
+            //decryptEncrypt.decrypt(filename);
             System.out.println("archivo descarga->decrypt: " + filename);
         }
         File file = new File(filename);
@@ -138,7 +138,7 @@ public class ArchivosResource {
             headers.add("Content-Disposition", (descarga.equals("DOWNLOAD") ? "attachment" : "inline") + "; filename=" + archivoDescarga);
             System.out.println("Headers: " + headers.toString());
             if (!archivo.contains("MANUAL_DE_USUARIO_VENTANILLA_INTELIGENTE")) {
-                decryptEncrypt.encrypt(filename);
+                //decryptEncrypt.encrypt(filename);
                 System.out.println("archivo descarga->encrypt: " + filename);
             }
             return new ResponseEntity<>(pdfContents, headers, HttpStatus.OK);
@@ -152,7 +152,7 @@ public class ArchivosResource {
     @RequestMapping(value = "resource/docs/{archivo}/descarga/{descarga}", method = RequestMethod.GET, produces = "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
     public ResponseEntity<byte[]> downloadOfficeFile(@PathVariable String archivo, @PathVariable String descarga) {
         String filename = utils.replaceRutaArchivo(archivo);
-        decryptEncrypt.decrypt(filename);
+        //decryptEncrypt.decrypt(filename);
         File file = new File(filename);
         byte[] pdfContents = null;
         try {
@@ -165,7 +165,7 @@ public class ArchivosResource {
             pdfContents = Files.readAllBytes(file.toPath());
             HttpHeaders headers = new HttpHeaders();
             headers.add("Content-Disposition", (descarga.equals("DOWNLOAD") ? "attachment" : "inline") + "; filename=" + archivoDescarga);
-            decryptEncrypt.encrypt(filename);
+            //decryptEncrypt.encrypt(filename);
             return new ResponseEntity<>(pdfContents, headers, HttpStatus.OK);
         } catch (IOException e) {
             e.printStackTrace();
@@ -177,7 +177,7 @@ public class ArchivosResource {
     @RequestMapping(value = "resource/xlxs/{archivo}", method = RequestMethod.GET)
     public ResponseEntity<byte[]> downloadXlxFile(@PathVariable String archivo) {
         String filename = utils.replaceRutaArchivo(archivo);
-        decryptEncrypt.decrypt(filename);
+        //decryptEncrypt.decrypt(filename);
         File file = new File(filename);
         byte[] pdfContents = null;
         try {
@@ -186,7 +186,7 @@ public class ArchivosResource {
             HttpHeaders headers = new HttpHeaders();
             System.out.println(file.getName());
             headers.add("Content-Disposition", "attachment" + "; filename=" + file.getName());
-            decryptEncrypt.encrypt(filename);
+            //decryptEncrypt.encrypt(filename);
             return new ResponseEntity<>(pdfContents, headers, HttpStatus.OK);
         } catch (IOException e) {
             e.printStackTrace();
@@ -198,7 +198,7 @@ public class ArchivosResource {
     @RequestMapping(value = "resource/pdf/{archivo}", method = RequestMethod.GET, produces = "application/pdf")
     public ResponseEntity<byte[]> downloadPDFFile(@PathVariable String archivo) {
         String filename = utils.replaceRutaArchivo(archivo);
-        decryptEncrypt.decrypt(filename);
+        //decryptEncrypt.decrypt(filename);
         System.out.println("downloadPDFFile -> decrypt" + filename);
         File file = new File(filename);
         byte[] pdfContents = null;
@@ -212,7 +212,7 @@ public class ArchivosResource {
             pdfContents = Files.readAllBytes(file.toPath());
             HttpHeaders headers = new HttpHeaders();
             headers.add("Content-Disposition", "inline" + "; filename=" + archivoDescarga);
-           decryptEncrypt.encrypt(filename);
+           //decryptEncrypt.encrypt(filename);
            System.out.println("downloadPDFFile -> encrypt" + filename);
             return new ResponseEntity<>(pdfContents, headers, HttpStatus.OK);
         } catch (IOException e) {
@@ -224,12 +224,12 @@ public class ArchivosResource {
     @RequestMapping(value = "/resource/descargarImage/{ruta}", method = RequestMethod.GET, produces = MediaType.IMAGE_JPEG_VALUE)
     public ResponseEntity<byte[]> descargarImage(@PathVariable String ruta) throws IOException {
         String archivo = utils.replaceRutaArchivo(ruta);
-        decryptEncrypt.decrypt(archivo);
+        //decryptEncrypt.decrypt(archivo);
         File initialFile = new File(archivo);
         InputStream targetStream = new FileInputStream(initialFile);
         byte[] bytes = IOUtils.toByteArray(targetStream);
         targetStream.close();
-        decryptEncrypt.encrypt(archivo);
+        //decryptEncrypt.encrypt(archivo);
         HttpHeaders headers = new HttpHeaders();
         headers.add("Content-Disposition", "attachment" + "; filename=" + initialFile.getName());
 
@@ -239,7 +239,7 @@ public class ArchivosResource {
     @GetMapping(value = "/resource/zip/{ruta}", produces = "application/zip")
     public ResponseEntity<byte[]> zipDownload(@PathVariable String ruta, HttpServletResponse response) throws IOException {
         String archivo = utils.replaceRutaArchivo(ruta);
-        decryptEncrypt.decrypt(archivo);
+        //decryptEncrypt.decrypt(archivo);
         File file = new File(archivo);
         byte[] pdfContents = null;
         try {
@@ -248,7 +248,7 @@ public class ArchivosResource {
             HttpHeaders headers = new HttpHeaders();
             System.out.println(file.getName());
             headers.add("Content-Disposition", "attachment" + "; filename=" + file.getName());
-            decryptEncrypt.encrypt(archivo);
+            //decryptEncrypt.encrypt(archivo);
             return new ResponseEntity<>(pdfContents, headers, HttpStatus.OK);
         } catch (IOException e) {
             e.printStackTrace();

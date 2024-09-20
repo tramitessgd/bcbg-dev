@@ -255,13 +255,13 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
                                 ,
                                 "<strong>Gracias por la Atención Brindada</strong><br>",
                                 "Este correo fue enviado de forma automática y no requiere respuesta."));
-                        decryptFiles(listFile);
+                        //decryptFiles(listFile);
                         correoEnviar.setAdjuntos(listFile);                        
                         correoEnviar.setRemitente(session.getUsuarioDocs());
                         correoEnviar.setDestino(new UsuarioDocs(ur.getUsuario().getId(),
                                 ur.getUsuario().getNombreUsuario(), ur.getUsuario().getUsuarioNombre()));
                         appServices.enviarCorreo(correoEnviar);
-                        encryptFiles(listFile);
+                        //encryptFiles(listFile);
                         try{
                             listFile.clear();
                             uploadedFile.delete();

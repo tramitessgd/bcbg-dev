@@ -207,7 +207,7 @@ public class ArchivoService {
             arc.setNumeroPaginas(numeroPaginas(archivo, tipoFormato));
             arc.setImagenes(imagens);
             arc = archivoRepository.save(arc);
-            decryptEncrypt.encrypt(archivo);
+            //decryptEncrypt.encrypt(archivo);
             return archivoDto(arc);
         } catch (IOException e) {
             e.printStackTrace();
@@ -767,11 +767,11 @@ public class ArchivoService {
             File f = new File(archivoTemp);
             if (f.exists()) f.delete();
             dto.setRutaConvertido(archivoRes);
-            decryptEncrypt.encrypt(archivoRes);
+            //decryptEncrypt.encrypt(archivoRes);
         } catch (Exception e) {
             e.printStackTrace();
         } finally {
-            decryptEncrypt.encrypt(dto.getRuta());
+            //decryptEncrypt.encrypt(dto.getRuta());
         }
         return dto;
     }
