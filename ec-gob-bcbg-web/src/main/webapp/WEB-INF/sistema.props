@@ -3,7 +3,7 @@ ejbRuta = java:global/origamiBCBG/
 
 
 rutaFirmasElectronicas = C:/archivos/firmasElectronicas/
-rutaRepositorioArchivo = C:/archivos/tramites/
+rutaRepositorioArchivo = C:/archivos/documentos/
 rutaRepositorioDocumental = C:/archivos/documentos/
 rutaRepositorioFirmado = C:/archivos/firmados/
 rutaRepositorioNotas = C:/archivos/notas/
