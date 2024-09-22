@@ -65,6 +65,7 @@ import org.primefaces.event.SelectEvent;
 import org.primefaces.event.UnselectEvent;
 import org.primefaces.model.file.UploadedFile;
 import java.util.stream.Collectors;
+import org.primefaces.PrimeFaces;
 
 
 /**
@@ -879,7 +880,8 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
             appServices.actualizarSolicitudDocumentos(documentosNuevos);
             JsfUti.messageInfo(null, "Información", "El archivo se guardo correctamente.");
             JsfUti.update("pnlDocs");
-            JsfUti.update("setDocs");
+            JsfUti.update("setDocs");            
+            PrimeFaces.current().ajax().update("panelDocs");
             }catch(Exception e){
             System.out.print("GuardarDoscSinReasignar-"+e.getMessage());
             }

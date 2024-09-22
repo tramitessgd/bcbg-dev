@@ -55,7 +55,8 @@
                                      icon="pi pi-save" title="Guardar sin reasignar" 
                                      actionListener="#{iniciarTramiteDespachoMB.GuardarDoscSinReasignar()}"
                                      styleClass="success-button rounded-button"
-                                     update="pnlDocs">
+                                     update="pnlDocs panelDocs">
+                         <p:ajax process="panelDocs" update="panelDocs"/>
                     </p:commandButton>
                 </center>                
             </p:fieldset>

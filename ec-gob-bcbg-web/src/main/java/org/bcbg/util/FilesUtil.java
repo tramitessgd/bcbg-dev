@@ -91,7 +91,7 @@ public class FilesUtil implements Serializable {
                 }
             }
             is.close(); 
-            encrypt(SisVars.keyFiles, rutaNombreArchivo); 
+            //encrypt(SisVars.keyFiles, rutaNombreArchivo); 
             return new File(rutaNombreArchivo);
         } catch (IOException e) {
             LOG.log(Level.SEVERE, "Copiar Archivo al servidor", e);
