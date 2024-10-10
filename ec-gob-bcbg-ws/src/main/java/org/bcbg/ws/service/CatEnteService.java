@@ -82,8 +82,7 @@ public class CatEnteService {
 
     public Persona registrar(Persona ente) {
         try {
-            if (BcbgUtil.isNotEmptyString(ente.getIdentificacion())
-                    && BcbgUtil.isNotEmptyString(ente.getNombres())) {
+            if (BcbgUtil.isNotEmptyString(ente.getIdentificacion())) {
                 ente.setFechaCre(new Date());
                 return enteRepository.save(ente);
             }

@@ -56,7 +56,7 @@
                                      actionListener="#{iniciarTramiteDespachoMB.GuardarDoscSinReasignar()}"
                                      styleClass="success-button rounded-button"
                                      update="pnlDocs panelDocs">
-                         <p:ajax process="panelDocs" update="panelDocs"/>
+                         <f:ajax event="action"  render=":panelDocs" />
                     </p:commandButton>
                 </center>                
             </p:fieldset>

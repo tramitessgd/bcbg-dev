@@ -40,7 +40,7 @@ public class DocumentoService {
                     solicitudServicios.getTipoServicio() != null ? solicitudServicios.getTipoServicio().getNombre() : "",
                     usuario.getRecursoHumano().getPersona().getDetalleNombre()
                     /*solicitudServicios.getCampoReferencia()*/);
-            //tramite.setObservacion(solicitudServicios.getDescripcionInconveniente() != null ? solicitudServicios.getDescripcionInconveniente() : "");
+            tramite.setObservacion(solicitudServicios.getDescripcionInconveniente() != null ? solicitudServicios.getDescripcionInconveniente() : "");
             tramite.setAsunto(solicitudServicios.getAsunto() != null ? solicitudServicios.getAsunto() : "");
             System.out.println("generatedReportTramite: " + tramite.toString());
             System.out.println("generatedReportTramite: " + properties.getUrlZull() + "reportes/inicioTramite/ticket/" + solicitudServicios.getId());

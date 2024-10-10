@@ -75,29 +75,29 @@
                         </h:panelGroup>
                         <h:panelGroup rendered="#{dlgCrearPersona.ente.esPersona}">
                             Nombres*<br></br>
-                            <p:inputText value="#{dlgCrearPersona.ente.nombres}" style="text-transform: uppercase;  width: 80%" >
-                                <p:keyFilter regEx="/[0-9-a-zA-ZÀ-ú\\s\\ ]+/"/>
+                            <p:inputText value="#{dlgCrearPersona.ente.nombres}" style="text-transform: uppercase;  width: 80%" maxlength="255" >
+                                <!--<p:keyFilter regEx="/[0-9-a-zA-ZÀ-ú\\s\\ ]+/"/>-->
                             </p:inputText>
                         </h:panelGroup>
                         <h:panelGroup rendered="#{dlgCrearPersona.ente.esPersona}">
                             Apellidos*<br></br>
-                            <p:inputText value="#{dlgCrearPersona.ente.apellidos}" style="text-transform: uppercase;  width: 80%">
-                                <p:keyFilter regEx="/[0-9-a-zA-ZÀ-ú\\s\\ ]+/"/>
+                            <p:inputText value="#{dlgCrearPersona.ente.apellidos}" style="text-transform: uppercase;  width: 80%" maxlength="255">
+                                <!--<p:keyFilter regEx="/[0-9-a-zA-ZÀ-ú\\s\\ ]+/"/>-->
                             </p:inputText>    
                         </h:panelGroup>
                         <h:panelGroup rendered="#{!dlgCrearPersona.ente.esPersona}">
                             Razon Social*<br></br>
-                            <p:inputText value="#{dlgCrearPersona.ente.razonSocial}" style="text-transform: uppercase;  width: 80%">
-                                <p:keyFilter regEx="/[0-9-a-zA-ZÀ-ú\\s\\ ]+/"/>
+                            <p:inputText value="#{dlgCrearPersona.ente.razonSocial}" style="text-transform: uppercase;  width: 80%" maxlength="255">
+                                <!--<p:keyFilter regEx="/[0-9-a-zA-ZÀ-ú\\s\\ ]+/"/>-->
                             </p:inputText>    
                         </h:panelGroup >
                         <h:panelGroup rendered="#{!dlgCrearPersona.ente.esPersona}">
                             Nom.Comercial*<br></br>
-                            <p:inputText value="#{dlgCrearPersona.ente.nombreComercial}" style="text-transform: uppercase;  width: 80%"/>
+                            <p:inputText value="#{dlgCrearPersona.ente.nombreComercial}" style="text-transform: uppercase;  width: 80%" maxlength="255"/>
                         </h:panelGroup>
                         <h:panelGroup>
                             Direccion:<br></br>
-                            <p:inputText value="#{dlgCrearPersona.ente.direccion}" style="text-transform: uppercase;  width: 80%" />
+                            <p:inputText value="#{dlgCrearPersona.ente.direccion}" style="text-transform: uppercase;  width: 80%" maxlength="255"/>
                         </h:panelGroup>
                         <h:panelGroup>
                             Correo<br></br>
@@ -118,7 +118,7 @@
                         </h:panelGroup>
                         <h:panelGroup>
                             Tlfn.:<br></br>
-                            <p:inputMask value="#{dlgCrearPersona.ente.telefono}" mask="(99) 99999999" style="width: 80%" />
+                            <p:inputMask value="#{dlgCrearPersona.ente.telefono}" mask="(99)99999999" style="width: 80%" />
                         </h:panelGroup>
                     </h:panelGrid>
                     <br/>

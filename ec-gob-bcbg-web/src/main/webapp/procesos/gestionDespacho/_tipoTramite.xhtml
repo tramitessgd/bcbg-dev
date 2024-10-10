@@ -79,12 +79,12 @@
                     <p:outputLabel value="Identificación*" /> <br></br>
                     <div class="ui-inputgroup"> 
                         <p:inputText value="#{iniciarTramiteDespachoMB.solicitante.identificacion}" 
-                                     placeholder="Ingrese la Identificación" style="width: 100%" 
-                                     readonly="#{iniciarTramiteDespachoMB.solicitante.id ne null}"
+                                     placeholder="Ingrese la Identificación" style="width: 100%"                                      
                                      onkeypress="if (event.keyCode == 13) {
                                                  return false;
                                              }">
                             <!--<p:keyFilter regEx="/[0-9-a-zA-ZÀ-ú\\s\\ ]+/"/>-->
+                            <!--readonly="#{iniciarTramiteDespachoMB.solicitante.id ne null}"-->
                         </p:inputText>
                         <p:spacer width="5" />
                         <p:commandButton  icon="fa fa-search" update="formMain:pnlSolicitante" 

@@ -2,7 +2,7 @@
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="TicketTramite" language="groovy" pageWidth="421" pageHeight="595" whenNoDataType="BlankPage" columnWidth="381" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="94631395-da4c-4a4f-ba76-3b9a05212943">
 	<property name="ireport.zoom" value="1.8150000000000013"/>
 	<property name="ireport.x" value="0"/>
-	<property name="ireport.y" value="48"/>
+	<property name="ireport.y" value="240"/>
 	<style name="bold" scaleImage="FillFrame" isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica-Bold" isPdfEmbedded="false"/>
 	<style name="negrita" pdfFontName="Helvetica-Bold"/>
 	<parameter name="HEADER_URL" class="java.lang.String"/>
@@ -20,6 +20,7 @@
 	<field name="usuario" class="java.lang.String"/>
 	<field name="asunto" class="java.lang.String"/>
 	<field name="campoReferencia" class="java.lang.String"/>
+	<field name="observacion" class="java.lang.String"/>
 	<background>
 		<band height="421" splitType="Stretch">
 			<image scaleImage="FillFrame" hAlign="Center" vAlign="Middle">
@@ -141,12 +142,27 @@
 				<text><![CDATA[Asunto:]]></text>
 			</staticText>
 			<textField isStretchWithOverflow="true" pattern="dd/MM/yyyy HH:mm:ss" isBlankWhenNull="true">
-				<reportElement style="bold" stretchType="RelativeToBandHeight" x="8" y="175" width="360" height="79" isPrintWhenDetailOverflows="true" uuid="38a5d6ac-7792-49ca-ac81-bc39b3a18576"/>
+				<reportElement style="bold" stretchType="RelativeToBandHeight" x="8" y="175" width="360" height="59" isPrintWhenDetailOverflows="true" uuid="38a5d6ac-7792-49ca-ac81-bc39b3a18576"/>
 				<box topPadding="1" leftPadding="10"/>
-				<textElement verticalAlignment="Middle" markup="none">
+				<textElement verticalAlignment="Top" markup="none">
 					<font size="8" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{asunto}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="8" y="234" width="72" height="12" uuid="9d021088-8183-4324-8e6f-03dbb91461a0"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Observación:]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true" pattern="dd/MM/yyyy HH:mm:ss" isBlankWhenNull="true">
+				<reportElement style="bold" stretchType="RelativeToBandHeight" x="8" y="246" width="360" height="59" isPrintWhenDetailOverflows="true" uuid="fd2ca154-397a-45ca-83a5-fd1c96d592e3"/>
+				<box topPadding="1" leftPadding="10"/>
+				<textElement verticalAlignment="Top" markup="none">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{observacion}]]></textFieldExpression>
 			</textField>
 		</band>
 	</detail>

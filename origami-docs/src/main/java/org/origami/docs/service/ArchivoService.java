@@ -207,7 +207,7 @@ public class ArchivoService {
             arc.setNumeroPaginas(numeroPaginas(archivo, tipoFormato));
             arc.setImagenes(imagens);
             arc = archivoRepository.save(arc);
-            //decryptEncrypt.encrypt(archivo);
+            //decryptEncrypt.(archivo);
             return archivoDto(arc);
         } catch (IOException e) {
             e.printStackTrace();
