@@ -30,11 +30,12 @@ public class DocumentoService {
         try {
             System.out.println("generatedReportTramite: " + solicitudDepartamento.getId());
             SolicitudServicios solicitudServicios = solicitudDepartamento.getSolicitud();
+            String cargo = solicitudServicios.getEnteSolicitante().getCargoInstitucional()!=null?"-"+solicitudServicios.getEnteSolicitante().getCargoInstitucional():"";
             Usuario usuario = usuarioService.findOne(new Usuario(solicitudServicios.getUsuarioCreacion(), null, null, null));
             DataTramite tramite = new DataTramite(solicitudDepartamento.getDepartamento().getNombre(),
                     //solicitudServicios.getTramite().getNumTramite(),
                     solicitudServicios.getTramite().getCodigo(), 
-                    solicitudServicios.getRepresentante(), 
+                    solicitudServicios.getRepresentante() + cargo, 
                     solicitudServicios.getFechaCreacion(),
                     //solicitudServicios.getTipoServicio() != null ? solicitudServicios.getTipoServicio().getNombre() : solicitudServicios.getTipoTramite().getDescripcion(),
                     solicitudServicios.getTipoServicio() != null ? solicitudServicios.getTipoServicio().getNombre() : "",

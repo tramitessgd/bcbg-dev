@@ -120,6 +120,10 @@
                             Tlfn.:<br></br>
                             <p:inputMask value="#{dlgCrearPersona.ente.telefono}" mask="(99)99999999" style="width: 80%" />
                         </h:panelGroup>
+                        <h:panelGroup id="cargo" layout="block" rendered="#{dlgCrearPersona.panelVisible}">
+                            Cargo Institucional:<br></br>
+                            <p:inputText value="#{dlgCrearPersona.ente.cargoInstitucional}" style="text-transform: uppercase;  width: 80%" maxlength="100"/>
+                        </h:panelGroup>
                     </h:panelGrid>
                     <br/>
                     <center>

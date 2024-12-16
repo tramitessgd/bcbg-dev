@@ -80,7 +80,7 @@ public class HistoricoTramites implements Serializable {
                              Boolean internoTipoTramite, String urlImagenTipoTramite, Long idDepTipoTramite,
                              String nombreDepTipoTramite,
                              Boolean estadoDepTipoTramite, String urlImagenDepTipoTramite, String codigoDep,
-                             Long idSol, String ciRucSol, String nombresSol, String apellidosSol, Boolean esPersonaSol, String direccionSol, Date fechaNacimientoSol,
+                             Long idSol, String ciRucSol, String nombresSol, String apellidosSol, Boolean esPersonaSol, String direccionSol, Date fechaNacimientoSol,String cargoInstitucionalSol,
                              String estadoSol, String userCreSol, Date fechaCreSol, String userModSol, Date fechaModSol, String nombreComercialSol, String razonSocialSol,
                              String telefonoSol, String celularSol, String correoSol, String tipoIdentificacionSol,
                              String tituloProfSol, Long representanteLegalSol, Boolean sexoSol, String definicionTramite, String colorTramite) {
@@ -92,7 +92,7 @@ public class HistoricoTramites implements Serializable {
         this.fecha = fecha;
         this.carpetaRep = carpetaRep;
         this.entregado = entregado;
-        this.solicitante = new Persona(idSol, ciRucSol, nombresSol, apellidosSol, esPersonaSol, direccionSol, fechaNacimientoSol,
+        this.solicitante = new Persona(idSol, ciRucSol, nombresSol, apellidosSol, esPersonaSol, direccionSol, fechaNacimientoSol,cargoInstitucionalSol,
                 estadoSol, userCreSol, fechaCreSol, userModSol, fechaModSol, nombreComercialSol, razonSocialSol,
                 telefonoSol, celularSol, correoSol, tipoIdentificacionSol, tituloProfSol, representanteLegalSol, sexoSol);
         this.fechaIngreso = fechaIngreso;

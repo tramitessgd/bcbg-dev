@@ -38,7 +38,7 @@ public class CatEnteService {
     public Persona find(Persona data) {
         Optional<Persona> dataDB = enteRepository.findOne(Example.of(data));
         if (dataDB.isEmpty()) {
-            return dinardap(data);
+            //return dinardap(data);
         }
         return dataDB.orElse(null);
     }
@@ -69,8 +69,10 @@ public class CatEnteService {
             customExampleMatcher = ExampleMatcher.matchingAny().withStringMatcher(ExampleMatcher.StringMatcher.STARTING)
                     .withIgnoreCase();
             data.setApellidos(data.getApellidonombrecomercial());
-            data.setNombreComercial(data.getApellidonombrecomercial());
+            data.setNombreComercial(data.getApellidonombrecomercial());            
         }
+        data.setCargoInstitucional(data.getCargoInstitucional());
+        
         result = enteRepository.findAll(Example.of(data, customExampleMatcher), pageable);
         List<String> pages = new ArrayList<>();
         pages.add(String.valueOf(result.getTotalPages()));
@@ -122,6 +124,7 @@ public class CatEnteService {
                                 ente.setNombres(persona.getNombres());
                                 ente.setApellidos(persona.getApellidos());
                                 ente.setTipoIdentificacion("C");
+                                ente.setCargoInstitucional("xxxx");
                                 break;
                             default:
                                 break;
@@ -132,6 +135,7 @@ public class CatEnteService {
                         ente.setTelefono(persona.getTelefono());
                         ente.setFechaNacimiento(persona.getFechaNacimiento());
                         ente.setFechaExpedicion(persona.getFechaExpedicion());
+
                     }
                 } catch (Exception e) {
                     e.printStackTrace();
@@ -160,7 +164,7 @@ public class CatEnteService {
                         return persona;
                     } else {
                         PersonaRH personaRH = personaRHRepository.findTopByCedulaOrderByIdDesc(u.getRecursoHumano().getPersona().getCedula());
-                        Persona personaSave = new Persona(null, personaRH.getCedula(), personaRH.getNombres(), personaRH.getApellidos(), Boolean.TRUE, personaRH.getDireccion(), null,
+                        Persona personaSave = new Persona(null, personaRH.getCedula(), personaRH.getNombres(), personaRH.getApellidos(), Boolean.TRUE, personaRH.getDireccion(),null, null,
                                 "A", "origami", new Date(), null, null, null, null, personaRH.getTelefono(), personaRH.getCelular(), personaRH.getCorreo(), "C", null, null, null);
                         personaSave = personaService.save(personaSave);
                         return personaSave;

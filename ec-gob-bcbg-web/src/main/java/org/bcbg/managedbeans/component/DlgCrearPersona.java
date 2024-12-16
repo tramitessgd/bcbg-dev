@@ -55,6 +55,7 @@ public class DlgCrearPersona implements Serializable {
     private List<Dominio> dominios;
     private String dominio;
     private int size;
+    private boolean panelVisible = true;
 
     @PostConstruct
     protected void initView() {
@@ -85,6 +86,7 @@ public class DlgCrearPersona implements Serializable {
             }
             if (!ente.getEsPersona()) {
                 tipoDocumento = "R";
+                panelVisible = false;
             } else {
                 tipoDocumento = "C";
             }
@@ -110,6 +112,16 @@ public class DlgCrearPersona implements Serializable {
         } else {
             tipoDocumento = "C";
         }
+        
+       if ("R".equals(tipoDocumento)) {
+            panelVisible = false;  // Hide the panel
+        } else {
+            panelVisible = true;  // Show the panel
+        }
+    }
+    
+    public boolean isPanelVisible() {
+        return panelVisible;
     }
 
     public String regEx() {
@@ -188,11 +200,14 @@ public class DlgCrearPersona implements Serializable {
                 if (ente.getCorreo() != null) {
                     ente.setCorreo(ente.getCorreo().toLowerCase());
                 }
+                if(ente.getCargoInstitucional() != null){
+                    ente.setCargoInstitucional(ente.getCargoInstitucional());
+                }
                 if (ente.getIdentificacion().isEmpty()) {
                     ente.setExcepcional(true);
                     //itl.saveCatEnteSinCedRuc(ente);
                     this.confirmacion();
-                } else if (this.existeEnte(ente.getIdentificacion())) {
+                }else if (this.existeEnte(ente.getIdentificacion())) {
                     JsfUti.messageWarning(null, Messages.ciRucExiste, "");
                 } else {
                     vcu = new VerCedulaUtils();

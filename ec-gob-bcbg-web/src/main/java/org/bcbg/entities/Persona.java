@@ -32,6 +32,8 @@ public class Persona implements Serializable {
     private String direccion;
     @Description("Fecha de nacimiento de la persona")
     private Date fechaNacimiento;
+    @Description("Cargo laboral")
+    private String cargoInstitucional;
     @Description(Variables.omitirCampo)
     private String estado;
     @Description(Variables.omitirCampo)
@@ -349,6 +351,15 @@ public class Persona implements Serializable {
 
     public void setUsuario(Data usuario) {
         this.usuario = usuario;
+    }
+    
+    
+    public void setCargoInstitucional(String cargoInstitucional) {
+        this.cargoInstitucional = cargoInstitucional;
+    }
+
+    public String getCargoInstitucional() {
+        return cargoInstitucional;
     }
 
     @Override

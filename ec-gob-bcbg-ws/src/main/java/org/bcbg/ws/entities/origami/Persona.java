@@ -21,6 +21,7 @@ public class Persona implements Serializable {
     private Boolean esPersona;
     private String direccion;
     private Date fechaNacimiento;
+    private String cargoInstitucional;
     private Date fechaExpedicion;
     private String estado;
     private String userCre;
@@ -58,7 +59,7 @@ public class Persona implements Serializable {
         this.estado = "A";
     }
 
-    public Persona(Long id, String identificacion, String nombres, String apellidos, Boolean esPersona, String direccion, Date fechaNacimiento,
+    public Persona(Long id, String identificacion, String nombres, String apellidos, Boolean esPersona, String direccion, Date fechaNacimiento,String cargoInstitucional,
                    String estado, String userCre, Date fechaCre, String userMod, Date fechaMod, String nombreComercial, String razonSocial,
                    String telefono, String celular, String correo, String tipoIdentificacion, String tituloProf, Long representanteLegal, Boolean sexo) {
         this.id = id;
@@ -68,6 +69,7 @@ public class Persona implements Serializable {
         this.esPersona = esPersona;
         this.direccion = direccion;
         this.fechaNacimiento = fechaNacimiento;
+        this.cargoInstitucional = cargoInstitucional;
         this.estado = estado;
         this.userCre = userCre;
         this.fechaCre = fechaCre;
@@ -331,6 +333,19 @@ public class Persona implements Serializable {
     public void setUsuario(Data usuario) {
         this.usuario = usuario;
     }
+        /**
+     * @return the cargoInstitucional
+     */
+    public String getCargoInstitucional() {
+        return cargoInstitucional;
+    }
+
+    /**
+     * @param cargoInstitucional the cargoInstitucional to set
+     */
+    public void setCargoInstitucional(String cargoInstitucional) {
+        this.cargoInstitucional = cargoInstitucional;
+    }
 
     @Override
     public String toString() {
@@ -343,6 +358,7 @@ public class Persona implements Serializable {
                 ", direccion='" + direccion + '\'' +
                 ", fechaNacimiento=" + fechaNacimiento +
                 ", fechaExpedicion=" + fechaExpedicion +
+                ", cargoInstitucional=" + cargoInstitucional +
                 ", estado='" + estado + '\'' +
                 ", userCre='" + userCre + '\'' +
                 ", fechaCre=" + fechaCre +
@@ -365,4 +381,6 @@ public class Persona implements Serializable {
                 ", correoSecundarioCodificado='" + correoSecundarioCodificado + '\'' +
                 '}';
     }
+
+
 }

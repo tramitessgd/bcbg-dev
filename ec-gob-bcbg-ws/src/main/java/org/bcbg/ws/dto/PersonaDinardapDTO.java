@@ -24,6 +24,7 @@ public class PersonaDinardapDTO {
     private Long fechaExpedicionLong;
     private Integer edad;
     private Long fechaNacimientoLong;
+    private String cargoInstitucional;
 
     public PersonaDinardapDTO() {
     }
@@ -192,5 +193,19 @@ public class PersonaDinardapDTO {
                 ", edad=" + edad +
                 ", fechaNacimientoLong=" + fechaNacimientoLong +
                 '}';
+    }
+
+    /**
+     * @return the cargoInstitucional
+     */
+    public String getCargoInstitucional() {
+        return cargoInstitucional;
+    }
+
+    /**
+     * @param cargoInstitucional the cargoInstitucional to set
+     */
+    public void setCargoInstitucional(String cargoInstitucional) {
+        this.cargoInstitucional = cargoInstitucional;
     }
 }

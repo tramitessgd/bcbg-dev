@@ -21,6 +21,7 @@ public class PersonaVentanillaDTO {
     @JsonFormat(shape = JsonFormat.Shape.NUMBER)
     private Date fechaNacimiento;
     private String primerNombreApellido;
+    private String cargoInstitucional;
 
     public Long getId() {
         return id;
@@ -124,5 +125,19 @@ public class PersonaVentanillaDTO {
 
     public void setPrimerNombreApellido(String primerNombreApellido) {
         this.primerNombreApellido = primerNombreApellido;
+    }
+
+    /**
+     * @return the cargoInstitucional
+     */
+    public String getCargoInstitucional() {
+        return cargoInstitucional;
+    }
+
+    /**
+     * @param cargoInstitucional the cargoInstitucional to set
+     */
+    public void setCargoInstitucional(String cargoInstitucional) {
+        this.cargoInstitucional = cargoInstitucional;
     }
 }

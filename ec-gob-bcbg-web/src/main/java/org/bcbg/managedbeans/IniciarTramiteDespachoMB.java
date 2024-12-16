@@ -128,6 +128,7 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
 
     private void loadModel() {
         loadData();
+        //loadIndices();
         initDepartamentos();
         initListTramite();
         this.loadDominios();
@@ -138,8 +139,6 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
         solicitudDepartamentoDB = new SolicitudDepartamento();
         departamento = null;
         setProcesoList(null);
-        indices = documentalService.getIndices().stream().filter(e -> e.getDescripcion().equals("Documentos"))                                                
-                                                .collect(Collectors.toList());
         selecionarCorreoSecundario = Boolean.FALSE;
         seleccionarCorreo = Boolean.FALSE;
         dominio = "@outlook.com";
@@ -184,6 +183,7 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
 
     public void mostrarPasoDos() {
         try {
+            loadIndices();
             System.out.println("usuariosSelect:"+usuariosSelect.size());
             if (validarPasoUno()) {
                 activarPaso = "1";
@@ -536,6 +536,12 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
         procesoList = new ArrayList<>();
         procesoList = appServices.getProcesosXDepartamento(departamentos.get(0).getId());
     }
+    
+    private void loadIndices(){
+        indices = new ArrayList<>();
+        indices = documentalService.getIndices().stream().filter(e -> e.getDescripcion().equals("Documentos"))                                                
+                                    .collect(Collectors.toList());
+    }
 
     public void initDepartamentoDesdeTipoTramite() {
         tramiteInterno = tipoTramite.getInterno();
@@ -795,7 +801,7 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
                 documento.setUsuario(session.getName_user());
                 documento.setSolicitud(new SolicitudServicios(solicitudServicios.getId()));
                 documento.setEsfinal(true);
-                documento.setRequisito(requisitosModelList.get(0).getServiciosRequisitos());
+                documento.setRequisito(requisitosModelList.get(0).getServiciosRequisitos());                
                 documentosNuevos.add(documento);
 
                 JsfUti.executeJS("PF('DlgoDocumento').hide()");

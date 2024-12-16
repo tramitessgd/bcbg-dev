@@ -51,7 +51,9 @@ public class ServicioDINARDAP {
                         p.setNombres(persona.getNombres());
                         p.setIdentificacion(identificacion);
                         p.setFechaCre(new Date());
+                        p.setCargoInstitucional(persona.getCargoInstitucional());
                         personaRepository.save(p);
+                        System.out.println("persona.save()");
                     }
                     System.out.println(persona.getCondicionCiudadano());
                     calculoEdad(persona);

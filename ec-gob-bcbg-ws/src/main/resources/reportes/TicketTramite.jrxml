@@ -2,7 +2,7 @@
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="TicketTramite" language="groovy" pageWidth="421" pageHeight="595" whenNoDataType="BlankPage" columnWidth="381" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="94631395-da4c-4a4f-ba76-3b9a05212943">
 	<property name="ireport.zoom" value="1.8150000000000013"/>
 	<property name="ireport.x" value="0"/>
-	<property name="ireport.y" value="240"/>
+	<property name="ireport.y" value="576"/>
 	<style name="bold" scaleImage="FillFrame" isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica-Bold" isPdfEmbedded="false"/>
 	<style name="negrita" pdfFontName="Helvetica-Bold"/>
 	<parameter name="HEADER_URL" class="java.lang.String"/>
@@ -32,25 +32,25 @@
 	<title>
 		<band height="65" splitType="Stretch">
 			<image scaleImage="FillFrame" hAlign="Center" vAlign="Middle">
-				<reportElement x="0" y="0" width="76" height="65" uuid="f2bdff36-1f06-4306-ab8c-b0fd05aeb67a"/>
+				<reportElement x="0" y="0" width="65" height="65" uuid="f2bdff36-1f06-4306-ab8c-b0fd05aeb67a"/>
 				<imageExpression><![CDATA[$P{HEADER_URL}]]></imageExpression>
 			</image>
 			<staticText>
-				<reportElement x="76" y="0" width="305" height="23" forecolor="#FF0033" uuid="fba98185-6405-4265-b7d1-15ec8cb52f14"/>
+				<reportElement x="65" y="0" width="316" height="23" forecolor="#FF0033" uuid="fba98185-6405-4265-b7d1-15ec8cb52f14"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[BENEMÉRITO CUERPO DE BOMBEROS DE GUAYAQUIL]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="76" y="23" width="305" height="12" forecolor="#FF0033" uuid="bedf2446-640f-4690-9ee1-6549a68f2b4e"/>
+				<reportElement x="65" y="23" width="316" height="12" forecolor="#FF0033" uuid="bedf2446-640f-4690-9ee1-6549a68f2b4e"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="8" isBold="true"/>
 				</textElement>
 				<text><![CDATA[FUNDADO EN 1835]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="76" y="35" width="305" height="12" forecolor="#FF0033" uuid="ae050e2a-6047-4227-aef8-f32b54a05998"/>
+				<reportElement x="65" y="35" width="316" height="12" forecolor="#FF0033" uuid="ae050e2a-6047-4227-aef8-f32b54a05998"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="8" isBold="true"/>
 				</textElement>
@@ -62,7 +62,7 @@
 		<band height="344">
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement style="bold" x="8" y="14" width="360" height="22" uuid="9a5a5885-7ec7-4a04-aa84-d3ce0be858df"/>
-				<textElement verticalAlignment="Middle">
+				<textElement textAlignment="Center" verticalAlignment="Top">
 					<font size="13" isBold="true" isItalic="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{numTramite}]]></textFieldExpression>
@@ -77,7 +77,7 @@
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement style="bold" x="8" y="48" width="360" height="20" isPrintWhenDetailOverflows="true" uuid="c5ad4488-3868-4aff-8bac-2a0daacaabd9"/>
 				<box leftPadding="10"/>
-				<textElement verticalAlignment="Middle" markup="none">
+				<textElement verticalAlignment="Top" markup="none">
 					<font size="8" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{departamento}]]></textFieldExpression>
@@ -85,7 +85,7 @@
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement style="bold" x="8" y="79" width="360" height="20" isPrintWhenDetailOverflows="true" uuid="aeb727e7-8fc0-41bf-b2c8-c9605fbd6440"/>
 				<box leftPadding="10"/>
-				<textElement verticalAlignment="Middle" markup="none">
+				<textElement verticalAlignment="Top" markup="none">
 					<font size="8" isBold="false" isStrikeThrough="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{solicitante}]]></textFieldExpression>
@@ -93,7 +93,7 @@
 			<textField isStretchWithOverflow="true" pattern="dd/MM/yyyy HH:mm:ss" isBlankWhenNull="true">
 				<reportElement style="bold" x="8" y="143" width="210" height="20" isPrintWhenDetailOverflows="true" uuid="6b129a82-5107-4605-89b1-4e39ca7f5d55"/>
 				<box leftPadding="10"/>
-				<textElement verticalAlignment="Middle" markup="none">
+				<textElement verticalAlignment="Top" markup="none">
 					<font size="8" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{fecha}]]></textFieldExpression>
@@ -124,12 +124,12 @@
 				<textElement verticalAlignment="Middle">
 					<font size="8" isBold="true" isItalic="false"/>
 				</textElement>
-				<text><![CDATA[Departamento destino:]]></text>
+				<text><![CDATA[Departamento - Origen de Ingreso:]]></text>
 			</staticText>
 			<textField isStretchWithOverflow="true" pattern="dd/MM/yyyy h.mm a" isBlankWhenNull="true">
 				<reportElement style="bold" x="8" y="111" width="360" height="20" isPrintWhenDetailOverflows="true" uuid="57ff3844-26e4-4e61-b628-e5774e2b0c09"/>
 				<box leftPadding="10"/>
-				<textElement verticalAlignment="Middle" markup="none">
+				<textElement verticalAlignment="Top" markup="none">
 					<font size="8" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{usuario}]]></textFieldExpression>
@@ -142,7 +142,7 @@
 				<text><![CDATA[Asunto:]]></text>
 			</staticText>
 			<textField isStretchWithOverflow="true" pattern="dd/MM/yyyy HH:mm:ss" isBlankWhenNull="true">
-				<reportElement style="bold" stretchType="RelativeToBandHeight" x="8" y="175" width="360" height="59" isPrintWhenDetailOverflows="true" uuid="38a5d6ac-7792-49ca-ac81-bc39b3a18576"/>
+				<reportElement style="bold" stretchType="RelativeToBandHeight" x="8" y="175" width="360" height="50" isPrintWhenDetailOverflows="true" uuid="38a5d6ac-7792-49ca-ac81-bc39b3a18576"/>
 				<box topPadding="1" leftPadding="10"/>
 				<textElement verticalAlignment="Top" markup="none">
 					<font size="8" isBold="false"/>
@@ -150,20 +150,30 @@
 				<textFieldExpression><![CDATA[$F{asunto}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="8" y="234" width="72" height="12" uuid="9d021088-8183-4324-8e6f-03dbb91461a0"/>
+				<reportElement x="8" y="224" width="72" height="12" uuid="9d021088-8183-4324-8e6f-03dbb91461a0"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8" isBold="true" isItalic="false"/>
 				</textElement>
 				<text><![CDATA[Observación:]]></text>
 			</staticText>
 			<textField isStretchWithOverflow="true" pattern="dd/MM/yyyy HH:mm:ss" isBlankWhenNull="true">
-				<reportElement style="bold" stretchType="RelativeToBandHeight" x="8" y="246" width="360" height="59" isPrintWhenDetailOverflows="true" uuid="fd2ca154-397a-45ca-83a5-fd1c96d592e3"/>
+				<reportElement style="bold" stretchType="RelativeToBandHeight" x="8" y="235" width="360" height="50" isPrintWhenDetailOverflows="true" uuid="fd2ca154-397a-45ca-83a5-fd1c96d592e3"/>
 				<box topPadding="1" leftPadding="10"/>
 				<textElement verticalAlignment="Top" markup="none">
 					<font size="8" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{observacion}]]></textFieldExpression>
 			</textField>
+			<rectangle>
+				<reportElement x="8" y="296" width="360" height="48" uuid="c32f051b-6103-4b8e-a3d0-e5b1063c80c0"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="8" y="284" width="72" height="12" uuid="3e83f7db-6226-4168-8867-9bca9270eafc"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Sumillado A:]]></text>
+			</staticText>
 		</band>
 	</detail>
 	<pageFooter>

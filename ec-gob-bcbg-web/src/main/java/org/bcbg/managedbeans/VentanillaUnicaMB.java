@@ -291,7 +291,7 @@ public class VentanillaUnicaMB extends BpmManageBeanBaseRoot implements Serializ
                 }
 
                 documentosNuevos = new ArrayList<>();
-                solicitudServicios.setDocumentos(documentos);
+                solicitudServicios.setDocumentos(documentos);                
                 historicoTramites = solicitudServicios.getTramite();
                 observaciones = appServices.getObservaciones(new Observaciones(new HistoricoTramites(historicoTramites.getId())));
                 if (Utils.isNotEmpty(observaciones)) {
@@ -402,16 +402,18 @@ public class VentanillaUnicaMB extends BpmManageBeanBaseRoot implements Serializ
     public void ObtenerDocumentosXFase() {
         if (Utils.isNotEmpty(documentos)) {
             Map<String, List<SolicitudDocumentos>> documentosXFaseMap = documentos.stream().collect(Collectors.groupingBy(it -> it.getRequisito() != null ? it.getRequisito().getFase() : ""));
-
+            
+            
             ArrayList<String> keyList = new ArrayList<>(documentosXFaseMap.keySet());
             ArrayList<List<SolicitudDocumentos>> valueList = new ArrayList<>(documentosXFaseMap.values());
             documentosXFase = new ArrayList<>();
             for (int i = 0; i < keyList.size(); i++) {
-                List<DocumentosXSubFase> docsXSubFase = new ArrayList<>();
+                List<DocumentosXSubFase> docsXSubFase = new ArrayList<>();                
                 //int numVisibles = valueList.get(i).frequency(getDocumento().getEsfinal(), true);
                 int numVisibles = (int) valueList.get(i).stream().filter(doc -> doc.getEsfinal() == true).count();
                 int numNoVisibles = (int) valueList.get(i).stream().filter(doc -> doc.getEsfinal() == false).count();
-                documentosXFase.add(new DocumentosXFase(i + 1, keyList.get(i), valueList.get(i), docsXSubFase, false, false, numVisibles, numNoVisibles));
+                documentosXFase.add(new DocumentosXFase(i + 1, "Documentos", valueList.get(i), docsXSubFase, false, false, numVisibles, numNoVisibles));
+                
             }
             sortDocumentsXFase(documentosXFase);
 
@@ -422,22 +424,22 @@ public class VentanillaUnicaMB extends BpmManageBeanBaseRoot implements Serializ
                 ArrayList<List<SolicitudDocumentos>> valueListSF = new ArrayList<>(documentosXSubFaseMap.values());
 
                 for (int j = 0; j < keyListSF.size(); j++) {
-                    String subF = "";
+                    String subF = "Tramite";
                     Boolean mostrar = false;
                     Boolean btndetalle = true;
                     Boolean btnVisible = false;
                     if (keyListSF.get(j).equals(" ")) {
                         mostrar = true;
-                        subF = "Documentos";
+                        subF = "Tramite";
                     } else {
                         btndetalle = false;
                         btnVisible = true;
-                        subF = keyListSF.get(j);
+                        subF = "Tramite";//keyListSF.get(j);
                     }
 
                     int numVisibles = (int) valueListSF.get(j).stream().filter(doc -> doc.getEsfinal() == true).count();
                     int numNoVisibles = (int) valueListSF.get(j).stream().filter(doc -> doc.getEsfinal() == false).count();
-                    documentosXFase.get(i).getDocumentosXSubFase().add(new DocumentosXSubFase(j + 1, subF, valueListSF.get(j), mostrar, btnVisible, numVisibles, numNoVisibles, btndetalle, false));
+                    documentosXFase.get(i).getDocumentosXSubFase().add(new DocumentosXSubFase(j + 1, "Tramite", valueListSF.get(j), mostrar, btnVisible, numVisibles, numNoVisibles, btndetalle, false));
                     for (int k = 0; k < documentosXFase.get(i).getDocumentosXSubFase().get(j).getDocumentos().size(); k++) {
                         if (documentosXFase.get(i).getDocumentosXSubFase().get(j).getDocumentos().get(k).getEsfinal()) {
                             documentosXFase.get(i).getDocumentosXSubFase().get(j).getDocumentos().get(k).setEsvisible(true);
@@ -1124,6 +1126,10 @@ public class VentanillaUnicaMB extends BpmManageBeanBaseRoot implements Serializ
                 case 1://ATENDER
                     if (solicitudServicios.getInforme() == null || solicitudServicios.getInforme().isEmpty()) {
                         JsfUti.messageError(null, "Ingrese una Respuesta/Informe", "");
+                        return;
+                    }
+                    if(solicitudServicios.getInforme().length() < 50){
+                        JsfUti.messageError(null, "La Respuesta/Informe debe tener un minimo de 50 caracteres", "");
                         return;
                     }
                     //¿Require validación del trámite?

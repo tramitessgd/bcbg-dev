@@ -11,6 +11,7 @@ public class CatEnteDTO {
     private Boolean esPersona;
     private String direccion;
     private Date fechaNacimiento;
+    private String cargoInstitucional;
     private String estado;
     private String userCre;
     private Date fechaCre;
@@ -231,5 +232,19 @@ public class CatEnteDTO {
 
     public void setFechaNacimientoString(String fechaNacimientoString) {
         this.fechaNacimientoString = fechaNacimientoString;
+    }
+
+    /**
+     * @return the cargoInstitucional
+     */
+    public String getCargoInstitucional() {
+        return cargoInstitucional;
+    }
+
+    /**
+     * @param cargoInstitucional the cargoInstitucional to set
+     */
+    public void setCargoInstitucional(String cargoInstitucional) {
+        this.cargoInstitucional = cargoInstitucional;
     }
 }
