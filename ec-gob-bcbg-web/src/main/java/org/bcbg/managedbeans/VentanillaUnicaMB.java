@@ -1935,6 +1935,8 @@ public class VentanillaUnicaMB extends BpmManageBeanBaseRoot implements Serializ
         FileOutputStream fos = null;
         ZipOutputStream zipOut = null;
         FileInputStream fis = null;
+        fase = "Documentos";
+        subfase = "Tramite";
         try {
             String url_out = "C:/archivos/tramites/" + fase + "-" + subfase + ".zip";
             fos = new FileOutputStream(url_out);
