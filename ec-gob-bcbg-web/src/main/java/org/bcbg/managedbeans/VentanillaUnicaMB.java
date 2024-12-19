@@ -1124,11 +1124,11 @@ public class VentanillaUnicaMB extends BpmManageBeanBaseRoot implements Serializ
             Boolean enviarCorreo = Boolean.TRUE;
             switch (tipo) {
                 case 1://ATENDER
-                    if (solicitudServicios.getInforme() == null || solicitudServicios.getInforme().isEmpty()) {
+                    if ((solicitudServicios.getInforme() == null || solicitudServicios.getInforme().isEmpty()) && documentos.isEmpty()) {
                         JsfUti.messageError(null, "Ingrese una Respuesta/Informe", "");
                         return;
                     }
-                    if(solicitudServicios.getInforme().length() < 50){
+                    if(solicitudServicios.getInforme().length() < 50 && documentos.isEmpty() ){
                         JsfUti.messageError(null, "La Respuesta/Informe debe tener un minimo de 50 caracteres", "");
                         return;
                     }
