@@ -262,7 +262,7 @@ public class VentanillaUnicaMB extends BpmManageBeanBaseRoot implements Serializ
                 }
                 System.out.println("departamentos resolviendo el tramite:" + departamentosResolviendoTramite.size());
                 /*Si solo queda un dpto resolviendo la devolución del trámite*/
-                if (departamentosResolviendoTramite.size() <= 1) {
+                if (departamentosResolviendoTramite.size() == 1) {
                     for (SolicitudDepartamento solicitud : solicitudesDepartamentos) {
                         if (session.getName_user().trim().equalsIgnoreCase(solicitud.getResponsables().trim())) {
                             /*Si ya todos resolvieron la devolución del tramite se obtiene la solicitud del departamento que devolvio el
@@ -332,7 +332,9 @@ public class VentanillaUnicaMB extends BpmManageBeanBaseRoot implements Serializ
                         }
                     }
                     System.out.println("user list rechazo:" + userListRechazo.size());
-                    solicitudDepartamento = solicitudServicios.getSolicitudDepartamentos().get(0);
+                  if(!solicitudServicios.getSolicitudDepartamentos().isEmpty())                          
+                     solicitudDepartamento = solicitudServicios.getSolicitudDepartamentos().get(0);
+                          
                     for (Departamento depto : departamentos) {
                         for (User usuario : userListRechazo) {
                             if (depto.getId().equals(usuario.getDepartamentoId())) {
