@@ -128,7 +128,7 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
 
     private void loadModel() {
         loadData();
-        //loadIndices();
+        loadIndices();
         initDepartamentos();
         initListTramite();
         this.loadDominios();
