@@ -1,9 +1,11 @@
-server.port: 8889
-server.ssl.enable: true
-server.ssl.key-store: src/main/resource/bomberosguayaquil_gob_ec2024_p12
-server.ssl.key-store-password: B6y.2023**
-server.ssl.key-store-type: PKCS12
-server.ssl.key-alias: despachoconfigsecurity
+server:
+    port: 8889
+    ssl:
+        enable: true
+        key-store: src/main/resource/bomberosguayaquil_gob_ec2024_p12
+        key-store-password: B6y.2023**
+        key-store-type: PKCS12
+        key-alias: despachoconfigsecurity
 
 spring:
   application:
