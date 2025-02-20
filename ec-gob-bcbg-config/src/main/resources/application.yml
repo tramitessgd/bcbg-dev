@@ -1,5 +1,10 @@
 server:
   port: 8889
+  ssl.enable: true
+  ssl.key-store: src/main/resource/bomberosguayaquil_gob_ec2024_p12
+  ssl.key-store-password: B6y.2023**
+  ssl.key-store-type: PKCS12
+  ssl.key-alias: despachoconfigsecurity
 spring:
   application:
     name: config-server
@@ -7,7 +12,7 @@ spring:
     config:
       server:
         git:
-          uri: https://github.com/tramitessgd/bcbg-gye-config.git
+          uri: https://github.com/tramitessgd/bcbg-gye-config.git  
           skipSslValidation: true
           default-label: main
           username: tramitessgd

@@ -1,5 +1,10 @@
 server:
   port: 8721
+  ssl.enable: true
+  ssl.key-store: src/main/resource/bomberosguayaquil_gob_ec2024_p12
+  ssl.key-store-password: B6y.2023**
+  ssl.key-store-type: PKCS12
+  ssl.key-alias: despachotransactionsecurity
 spring:
   application:
     name: ws-transaction #-> SERVICE ID

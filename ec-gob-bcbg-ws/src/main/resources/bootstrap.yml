@@ -2,9 +2,9 @@ spring:
   application:
     name: ws-transaction
   profiles:
-    active: dev
+    #active: dev
     #active: test
-    #active: prod
+    active: prod
   cloud:
     config:
       uri: http://127.0.0.1:8889

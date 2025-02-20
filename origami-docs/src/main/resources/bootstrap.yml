@@ -2,8 +2,8 @@ spring:
   application:
     name: ws-docs
   profiles:
-    active: dev
-    #active: prod
+    #active: dev
+    active: prod
     #active: test
   cloud:
     config:

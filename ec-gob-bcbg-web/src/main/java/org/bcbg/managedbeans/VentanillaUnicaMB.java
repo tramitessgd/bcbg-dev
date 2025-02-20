@@ -332,7 +332,7 @@ public class VentanillaUnicaMB extends BpmManageBeanBaseRoot implements Serializ
                         }
                     }
                     System.out.println("user list rechazo:" + userListRechazo.size());
-                  if(!solicitudServicios.getSolicitudDepartamentos().isEmpty())                          
+                    if(!solicitudServicios.getSolicitudDepartamentos().isEmpty())                          
                      solicitudDepartamento = solicitudServicios.getSolicitudDepartamentos().get(0);
                           
                     for (Departamento depto : departamentos) {
