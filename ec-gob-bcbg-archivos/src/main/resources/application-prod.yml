@@ -6,7 +6,7 @@ app:
   archivoFirmados: C:/archivos/firmados/
   manuales: C:/archivos/manuales/
   notas: C:/archivos/notas/
-  urlResource: http://192.168.4.34:8720/servicios-archivos/bcbg/api/ #URL del zull con el contexto del ws de archivos
+  urlResource: https://gestiondespacho.bomberosguayaquil.gob.ec/origamiBCBG:8720/servicios-archivos/bcbg/api/ #URL del zull con el contexto del ws de archivos
 
 spring:
   datasource:

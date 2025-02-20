@@ -9,7 +9,7 @@ rutaRepositorioFirmado = C:/archivos/firmados/
 rutaRepositorioNotas = C:/archivos/notas/
 keyFiles = 12345
 
-ws = http://127.0.0.1:8720
+ws = https://gestiondespacho.bomberosguayaquil.gob.ec/origamiBCBG:8720
 wsUser = 9G4u8q0GnXBkNY7LCBuF
 wsPass = ULdI1c8qukgxcjANqIwh
 
