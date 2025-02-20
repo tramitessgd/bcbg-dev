@@ -1,9 +1,6 @@
-server.port: 8721
-server.ssl.enable: true
-server.ssl.key-store: src/main/resource/bomberosguayaquil_gob_ec2024_p12
-server.ssl.key-store-password: B6y.2023**
-server.ssl.key-store-type: PKCS12
-server.ssl.key-alias: despachotransactionsecurity
+server:
+    port: 8721
+
   
 spring:
   application:
