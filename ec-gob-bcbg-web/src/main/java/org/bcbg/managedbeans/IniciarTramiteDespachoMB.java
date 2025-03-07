@@ -648,7 +648,8 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
                     : documento.getRequisito().getFormato_archivo().contains("excel")
                     ? "/(\\.|\\/)(xls|xlsx)$/"
                     : "/(\\.|\\/)(jpe?g)$/";
-        }
+        }  
+        JsfUti.executeJS("PF('myButtonWidget').disable()");
         return "/(\\.|\\/)(gif|jpe?g|png|pdf)$/i";
     }
  
@@ -666,6 +667,7 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
             JsfUti.update("messages");
             JsfUti.messageInfo(null, "Información", "El archivo se subió correctamente.");
             JsfUti.executeJS("PF('DlgoDocumento').hide()");
+            JsfUti.executeJS(" PF('myButtonWidget').enable()");
             JsfUti.update("formDocumento");
         } catch (IOException e) {
             JsfUti.messageError(null, "Ocurrió un error al subir el archivo", "");
@@ -743,7 +745,7 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
                 //archivoIndex.setTramite(historicoTramites.getCodigo());//solicitudServicios.getTipoServicio().getNombre()
                 //archivoIndex.setNumTramite(historicoTramites.getCodigo());
                 archivoIndex.setEstado(Boolean.TRUE);
-
+                JsfUti.executeJS("PF('myButtonWidget').enable()");
                 if (documento.getRequisito() != null) {
                     if (Utils.isNotEmptyString(documento.getDescripcion())) {
                         archivoIndex.setDetalleDocumento(documento.getDescripcion() + " " + documento.getRequisito().getNombre());
@@ -885,9 +887,8 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
            try{
             appServices.actualizarSolicitudDocumentos(documentosNuevos);
             JsfUti.messageInfo(null, "Información", "El archivo se guardo correctamente.");
-            JsfUti.update("pnlDocs");
-            JsfUti.update("setDocs");            
-            PrimeFaces.current().ajax().update("panelDocs");
+            JsfUti.update("tbSolicitud:pnlDocs_content");       
+            JsfUti.redirectFaces("/procesos/gestionDespacho/atenderSolicitudTramite.xhtml");
             }catch(Exception e){
             System.out.print("GuardarDoscSinReasignar-"+e.getMessage());
             }
@@ -1807,5 +1808,4 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
     public void setLoadFile(UploadedFile loadFile) {
         this.loadFile = loadFile;
     }
-
 }

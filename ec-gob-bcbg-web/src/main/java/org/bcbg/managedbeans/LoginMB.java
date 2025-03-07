@@ -171,7 +171,7 @@ public class LoginMB implements Serializable {
                     }
 
                     sess.setPerfil("/resources/image/avatar.jpg");
-                    sess.setUrlSolicitada(SisVars.urlbase + "procesos/bienvenida");
+                    sess.setUrlSolicitada(SisVars.urlbase + "procesos/gestionDespacho/dashBoardTramites");
                     sess.redirectUrlSolicitada();
                     JsfUti.setSessionBean("userSession", sess);
                 } else {

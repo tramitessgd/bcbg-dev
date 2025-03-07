@@ -26,7 +26,7 @@
                        
             <!--<property name="jdbcUrl" value="jdbc:sqlserver://192.10.10.47:1433;databaseName=activiti"/>
             <property name="user" value="sa" /> 
-            <property name="password" value="bcbg@2007"/>-->    
+            <property name="password" value="bcbg@2007"/>-->   
           
             <property name="minPoolSize" value="1" />
             <property name="maxPoolSize" value="5" />

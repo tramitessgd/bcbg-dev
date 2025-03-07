@@ -1,6 +1,6 @@
 server:
   port: 8722
-
+  
 spring:
   application:
     name: MEDIA-SERVICES  #-> SERVICE ID

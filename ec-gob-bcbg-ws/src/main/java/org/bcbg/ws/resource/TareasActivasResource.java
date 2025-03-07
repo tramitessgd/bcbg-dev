@@ -19,6 +19,8 @@ import javax.validation.Valid;
 import java.util.List;
 import java.util.Map;
 import org.springframework.context.annotation.ComponentScan;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.web.bind.annotation.PathVariable;
 
 @RestController
@@ -55,6 +57,7 @@ public class TareasActivasResource {
 
     @RequestMapping(value = "tareasActivas/searchUrl", method = RequestMethod.GET)
     public ResponseEntity<?> search(@SearchSpec Specification<TareasActivas> data, Pageable pageable) {
+        pageable = PageRequest.of(0, 10, Sort.by(Sort.Direction.DESC, "fechaIngreso"));
         Map<String, List> map = service.findPagingAndSorting(data, pageable);
         List<String> pages = map.get("pages");
         HttpHeaders responseHeaders = new HttpHeaders();

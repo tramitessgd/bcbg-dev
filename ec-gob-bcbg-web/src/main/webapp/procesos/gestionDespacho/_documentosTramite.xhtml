@@ -50,12 +50,12 @@
                     </p:column>
                 </p:dataTable>
                 <br></br>
-                <center>
+               <center>
                     <p:commandButton value="Guardar Sin Reasignar" 
                                      icon="pi pi-save" title="Guardar sin reasignar" 
                                      actionListener="#{iniciarTramiteDespachoMB.GuardarDoscSinReasignar()}"
                                      styleClass="success-button rounded-button"
-                                     update="pnlDocs panelDocs">
+                                     update="pnlDocs">
                     </p:commandButton>
                 </center>                
             </p:fieldset>
@@ -201,6 +201,7 @@
           $(this).closest('.child').find('.parent-toggle').hide();
       });
     </script>
+
 
 </html>
 

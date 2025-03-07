@@ -53,8 +53,6 @@
         }
     </style>  
     <ui:define name="content">
-        <script type="text/javascript">
-        </script>
         <h:form id="formMain" prependId="false">
             <center>
                 <h2>Trámites Ingresados</h2>
@@ -72,7 +70,7 @@
             </h:panelGroup>-->
             <!--<br/><br/>-->
 
-            <p:tabView id="tabView" rendered="#{!consultaServiciosMB.renderedView}">
+            <p:tabView id="tabView" rendered="#{!consultaServiciosMB.renderedView}" widgetVar="tabViewWidget">
                 <p:ajax event="tabChange" listener="#{consultaServiciosMB.onTabChange}" update="tabView"/>
                 <p:tab title="Ventanilla Única" id="tabVU"  rendered="false">
                     <center>
@@ -588,6 +586,11 @@
                     <p:commandButton value="Cerrar"  update="formMain" oncomplete="PF('DlgoDocumento').hide()" icon="fa fa-close" style="width: auto;"/>
                 </center>
             </h:form>
-        </p:dialog>         
+        </p:dialog>  
+    <script type="text/javascript">
+         $(document).ready(function() {       
+             PF('tabViewWidget').select(0);
+            });
+    </script>
     </ui:define>
 </ui:composition>

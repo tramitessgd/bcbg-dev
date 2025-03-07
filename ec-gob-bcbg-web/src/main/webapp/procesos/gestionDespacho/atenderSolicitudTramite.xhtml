@@ -31,7 +31,7 @@
                 function dialogScroll(dialogId, elementId) {
                     $('#' + dialogId).find('.ui-dialog-content').first().animate({scrollTop: $('#' + elementId).offset().top},'slow');
                 }
-                
+                              
                 
             </script>
 
@@ -131,7 +131,7 @@
                                 <p:outputLabel value="#{ventanillaUnicaMB.ultimaObservacion.observacion.toUpperCase()}"/><br/>
                                 <p:outputLabel value="USUARIO REMITENTE: #{ventanillaUnicaMB.ultimaObservacion.userCre.toUpperCase()}"/>                
                             </p:fieldset>
-                            <h:panelGroup>
+                            <h:panelGroup id="docTramite">
                                 <h4>Enviar Documentación al solicitante </h4>
                                 <br></br><br></br><p:outputLabel value="Notificar "  style="font-weight: bold" /> 
                                 <p:selectBooleanCheckbox value="#{ventanillaUnicaMB.notificar}"/>
@@ -547,7 +547,7 @@
                         <center>
                             <p:spacer width="5" />
                             <p:commandButton value="Grabar" update="tbSolicitud:docNuevos" process="formDocumentoSave"
-                                             actionListener="#{iniciarTramiteDespachoMB.agregarDocumento(false, '')}" icon="fa fa-check" style="width: auto;" />
+                                             actionListener="#{iniciarTramiteDespachoMB.agregarDocumento(false, '')}" icon="fa fa-check" style="width: auto;" widgetVar="myButtonWidget" />
                             <p:spacer width="5" />
                             <p:commandButton value="Cancelar" icon="fa fa-close" onclick="PF('DlgoDocumento').hide()" style="width: auto;" />
                         </center>
@@ -613,6 +613,14 @@
                 </center>
             </h:form>
         </p:dialog>
-
     </ui:define>
+        <script type="text/javascript">
+          $(document).ready(function() {
+            PF('myButtonWidget').disable();
+         });
+         
+        function handleComplete() {
+            PrimeFaces.current().ajax().update("tbSolicitud:pnlDocs");
+        }
+        </script>
 </ui:composition>

@@ -1,6 +1,5 @@
 server:
     port: 8721
-
   
 spring:
   application:

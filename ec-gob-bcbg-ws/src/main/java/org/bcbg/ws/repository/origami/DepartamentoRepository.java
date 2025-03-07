@@ -27,7 +27,7 @@ public interface DepartamentoRepository
     @Query("SELECT d FROM Departamento d WHERE d.estado=true ORDER BY d.nombre asc")
     List<Departamento> getDeartamentoHijosByEstado();
 
-    @Query(value = "SELECT new org.bcbg.ws.entities.origami.Departamento(d.id, d.nombre,   d.estado, d.codigo , d.idBcbg) FROM Departamento d ORDER BY d.nombre ASC")
+    @Query(value = "SELECT new org.bcbg.ws.entities.origami.Departamento(d.id, d.nombre,   d.estado, d.codigo , d.idBcbg) FROM Departamento d WHERE d.nombre LIKE 'DIRECCION%' ORDER BY d.nombre ASC")
     List<Departamento> findAllDepartamentos();
 
     @Query(value = "SELECT DISTINCT new org.bcbg.ws.entities.origami.Departamento(d.id, d.nombre,  d.estado, d.codigo) FROM RolUsuario ru JOIN ru.rol r JOIN r.departamento d WHERE d.estado= true ORDER BY d.id ASC")
