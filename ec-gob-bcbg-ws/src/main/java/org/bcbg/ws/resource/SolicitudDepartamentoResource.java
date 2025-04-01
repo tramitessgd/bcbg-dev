@@ -23,11 +23,20 @@ public class SolicitudDepartamentoResource {
     @Autowired
     private DepartamentoService departamentoService;
 
-
     @RequestMapping(value = "solicitudDepartamentos/find", method = RequestMethod.GET)
     public ResponseEntity<?> find(@Valid SolicitudDepartamento data) {
         return new ResponseEntity<>(service.find(data), HttpStatus.OK);
     }
+    
+    @RequestMapping(value = "solicitudDepartamentos/findBySolicitud_id/{idSolicitud}", method = RequestMethod.GET)
+    public ResponseEntity<?> findBySolicitud_id(@PathVariable Long idSolicitud) {
+        try {
+            return new ResponseEntity<>(service.findBySolicitud_id(idSolicitud), HttpStatus.OK);
+        } catch (Exception e) {
+            System.out.println(e);
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }   
     
     @RequestMapping(value = "solicitudDepartamentos/findAllPage", method = RequestMethod.GET)
     public ResponseEntity<?> findAll(@Valid SolicitudDepartamento data, Pageable pageable) {

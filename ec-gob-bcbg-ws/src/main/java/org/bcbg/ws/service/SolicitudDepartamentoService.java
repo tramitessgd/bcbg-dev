@@ -84,5 +84,11 @@ public class SolicitudDepartamentoService {
     public SolicitudDepartamento actualizar(SolicitudDepartamento solicitudDepartamentos) {
         return repository.save(solicitudDepartamentos);
     }
+    
+    public SolicitudDepartamento findBySolicitud_id(Long idSolicitud) {
+        return repository.findBySolicitud_id(idSolicitud);
+    }
+    
+    
 
 }

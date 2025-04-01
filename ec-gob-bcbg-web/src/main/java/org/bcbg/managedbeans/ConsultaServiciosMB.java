@@ -661,6 +661,22 @@ public class ConsultaServiciosMB extends BpmManageBeanBaseRoot implements Serial
             System.out.println("exception generarPDF " + e.getMessage());
         }
     }
+    public void generarTicket(){
+        
+        if (solicitudServicio != null && solicitudServicio.getId() != null) {
+            ss.borrarDatos();
+            ss.borrarParametros();
+            SolicitudDepartamento solicitud = new SolicitudDepartamento();
+            solicitud = appServices.buscarSolicitudDepartamento(solicitudServicio.getId());
+            ss.setUrlWebService(SisVars.ws + "documento/solicitud/" + solicitud.getId());
+            JsfUti.executeJS("PF('dlgTicked').show()");
+            JsfUti.update("frmTicked");
+        } else {
+            JsfUti.messageError(null, "Error al imprimir, por favor intente nuevamente", "");
+        }
+            /*ss.setUrlWebService(SisVars.ws + "documento/solicitud/" + solicitudServicio.getId());
+            JsfUti.redirectFacesNewTab("/DocumentoWs");*/
+    }
 
     public void onTabChange(TabChangeEvent event) {
         SolicitudServicios solicitud;

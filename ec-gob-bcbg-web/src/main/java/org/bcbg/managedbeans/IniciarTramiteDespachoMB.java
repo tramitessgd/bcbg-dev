@@ -189,7 +189,6 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
                 activarPaso = "1";
                 pasoUno = Boolean.FALSE;
                 pasoDos = Boolean.TRUE;
-                generarNumTramite();
                 JsfUti.update("formMain");
                 JsfUti.update("dtUsuariosSelect");
             }
@@ -244,7 +243,7 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
                         correoEnviar.setNombresDetinatario(ur.getUsuario().getNombreUsuario());
                         correoEnviar.setDestinatario(ur.getUsuario().getRecursoHumano().getPersona().getCorreo());
                         correoEnviar.setMensaje(Utils.mailHtmlNotificacion(
-                                "TRAMITE N° " + historicoTramites.getCodigo() + "-" + proceso.getDescripcion().toUpperCase(),
+                                "TRAMITE N° " + historicoTramites.getCodigo(),
                                 "<strong>¡Hola! </strong><br><strong>"
                                         + ur.getUsuario().getRecursoHumano().getPersona().getNombres()+" "+ ur.getUsuario().getRecursoHumano().getPersona().getApellidos()
                                         + "</strong>"
@@ -280,11 +279,9 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
             correoEnviar.setNumeroTramite(historicoTramites.getCodigo());
             correoEnviar.setNombresDetinatario(solicitante.getNombreCompleto());
             correoEnviar.setAsunto("TRAMITE: " + proceso.getDescripcion());
-
-            correoEnviar.setDestinatario(solicitante.getCorreo());
-            
+            correoEnviar.setDestinatario(solicitante.getCorreo());            
             correoEnviar.setMensaje(Utils.mailHtmlNotificacion(
-                    "TRAMITE N° " + historicoTramites.getCodigo() + "-" + proceso.getDescripcion().toUpperCase(),
+                    "TRAMITE N° " + historicoTramites.getCodigo(),
                     "<strong>¡Hola! </strong><br><strong>" + solicitante.getNombresApellidos() + "</strong>"
                             + " se le notifica el inicio del Tramite con número: <strong>"
                             + historicoTramites.getCodigo() + " </strong>",
@@ -362,6 +359,7 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
     }
 
     public void iniciarTramiteActiviti() {
+        generarNumTramite();
         SolicitudServicios sol_serv = new SolicitudServicios();
         try {
             String usuarioJefe = appServices
@@ -697,6 +695,7 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
                             closeDialogDoc();                            
                         } else if (Utils.isNotEmptyString(docs.getId())) {
                             JsfUti.messageInfo(null, "Archivo cargado correctamente", "");
+                            closeDialogDoc();
                         } else {
                             JsfUti.messageError(null, Messages.intenteNuevamente, "");
                         }
@@ -844,6 +843,15 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
         } catch (Exception e) {
             e.printStackTrace();
         }
+    }
+    
+     public void eliminarDocumento(int index) {
+        SolicitudDocumentos sd = this.documentosNuevos.get(index);
+        File f = new File(sd.getRutaArchivo());
+        if (f.exists()) {
+            f.delete();
+        }
+        documentosNuevos.remove(index);
     }
     
     

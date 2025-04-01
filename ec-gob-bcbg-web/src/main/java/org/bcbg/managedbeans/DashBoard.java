@@ -68,10 +68,10 @@ public class DashBoard extends BpmManageBeanBaseRoot implements Serializable {
                 cantidad = dataCantidad.getId();
                 //int temp = reg.getCantidadTramitesByUser(session.getUserId());
                 data = 2;
-                /*lazy = new LazyModelTareas<>(SisVars.ws
-                        + "tareasActivas/searchUrl?search=(assignee:" + usuario + " OR candidate:*" + usuario + "*)&sort=numTramite,DESC",
+                /*lazy = new LazyModelTareas<>(SisVars.ws + "tareasActivas/searchUrl?search=(assignee:" + usuario + " OR candidate:*" + usuario + "*)&sort=numTramite,DESC",
                         TareasActivas[].class, session.getToken());*/
-                lazy = new LazyModelTareas<>(SisVars.ws + "tareasActivas/searchUrl?search=(assignee:" + usuario + " OR candidate:*" + usuario + "*)&sort=fechaIngreso,DESC", session.getToken());
+                lazy = new LazyModelTareas<>(SisVars.ws + "tareasActivas/searchUrl?search=(assignee:" + usuario + " OR candidate:*" + usuario + "*)&sort=fechaIngreso,DESC", 
+               TareasActivas[].class,session.getToken());
                 lazy.setEntitiArray(TareasActivas[].class);	
                 /*if (temp > 0) {
                     data = 1;
@@ -80,7 +80,7 @@ public class DashBoard extends BpmManageBeanBaseRoot implements Serializable {
                     data = 2;
                     lazy = new TareasWFLazy(usuario, taskDefKey);
                 }*/
-                loadServiciosAlcaldia();
+                //loadServiciosAlcaldia();
             }
         } catch (Exception e) {
             Logger.getLogger(DashBoard.class.getName()).log(Level.SEVERE, null, e);

@@ -326,6 +326,11 @@ public class AppEjb implements AppServices {
     public List<SolicitudDepartamento> buscarSolicitudDepartamentos(SolicitudDepartamento solicitudDepartamento) {
         return service.methodListGET(SisVars.ws + "solicitudDepartamentos/find" + Utils.armarUrlCamposObj(solicitudDepartamento, SolicitudDepartamento.class, null), SolicitudDepartamento[].class);
     }
+    
+    @Override
+    public SolicitudDepartamento buscarSolicitudDepartamento(Long idSolicitud) {
+        return (SolicitudDepartamento)service.methodGET(SisVars.ws + "solicitudDepartamentos/findBySolicitud_id/" +idSolicitud, SolicitudDepartamento.class);
+    }
 
     @Override
     public List<SolicitudDepartamento> actualizarSolicitudDepartamento(List<SolicitudDepartamento> solicitudDepartamentos) {

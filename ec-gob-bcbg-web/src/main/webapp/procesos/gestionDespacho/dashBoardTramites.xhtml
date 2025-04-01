@@ -4,10 +4,8 @@
                 template="/template/bpmTemplate.xhtml"
                 xmlns:p="http://primefaces.org/ui"
                 xmlns:h="http://java.sun.com/jsf/html"
-                xmlns:poue="http://primefaces.org/ui/extensions"
                 xmlns:f="http://java.sun.com/jsf/core"
-                xmlns="http://www.w3.org/1999/xhtml"
-                xmlns:c="http://xmlns.jcp.org/jsp/jstl/core">
+                xmlns="http://www.w3.org/1999/xhtml" >
     <ui:define name="title">Bandeja de tramites.</ui:define>
     <ui:define name="content">
         <center><h1>Bandeja de tramites</h1></center>
@@ -30,14 +28,17 @@
                     <!--<p:outputLabel value="Total Trámites: # {dashBoard.cantidad}" style="font-size: 18px; font-weight: bolder; float: right;"/>-->
                 </h:panelGroup>
             </h:panelGrid>
-            <p:dataTable paginator="true" var="v_task" value="#{dashBoard.lazy}" lazy="true" 
+            <p:dataTable var="v_task" value="#{dashBoard.lazy}" lazy="true" paginator="true" 
                          rowIndexVar="indexInd" widgetVar="dtTareas" id="dtTareas"
-                         filterEvent="enter"
-                         paginatorTemplate="{FirstPageLink} {PreviousPageLink} {PageLinks} {CurrentPageReport} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                         filterEvent="enter" 
                          reflow="true" style="font-size: 12px"
-                         rows="10" rowsPerPageTemplate="10, 20, 30" 
-                         emptyMessage="No tiene tareas pendientes..."                        
-                         paginatorPosition="bottom"  tableStyle="table-layout:auto">
+                         rows="10" rowsPerPageTemplate="10, 20, 100" 
+                         emptyMessage="No tiene tramites pendientes..."
+                         paginatorPosition="bottom"
+                         paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                         currentPageReportTemplate="{startRecord}-{endRecord} de {totalRecords} registros"
+                         sortMode="multiple">
+                <p:ajax event="page" oncomplete="setTimeout(function() {update_pagination('dtTareas');}, 0)" />
                 <!--<p:column headerText="*" width="15">
                     <p:graphicImage value="/resources/image/circleOrange.png" height="15" rendered="# {v_task.priority lt 50 ? true : false}"/>
                     <p:graphicImage value="/resources/image/circleRed.png" height="15" rendered="# {v_task.priority gt 50 ? true : false}" title="Prioridad Alta"/>
@@ -80,5 +81,16 @@
                 </p:column>
             </p:dataTable>
         </h:form>
+    <script type="text/javascript">
+        function update_pagination(table) {
+            table = PF(table);
+            var paginator = table.cfg.paginator;
+            var $pageStart = $(table.jq).find('.paginator_pagestart');
+            var $pageEnd = $(table.jq).find('.paginator_pageend');
+
+            $pageStart.html(paginator.page*paginator.rows+1);
+            $pageEnd.html(Math.min(paginator.rowCount, paginator.page*paginator.rows+paginator.rows));
+        }
+    </script>
     </ui:define>
 </ui:composition>

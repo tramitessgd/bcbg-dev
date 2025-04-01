@@ -57,7 +57,7 @@ public class TareasActivasResource {
 
     @RequestMapping(value = "tareasActivas/searchUrl", method = RequestMethod.GET)
     public ResponseEntity<?> search(@SearchSpec Specification<TareasActivas> data, Pageable pageable) {
-        pageable = PageRequest.of(0, 10, Sort.by(Sort.Direction.DESC, "fechaIngreso"));
+        //pageable = PageRequest.of(0, 100, Sort.by(Sort.Direction.DESC, "fechaIngreso"));
         Map<String, List> map = service.findPagingAndSorting(data, pageable);
         List<String> pages = map.get("pages");
         HttpHeaders responseHeaders = new HttpHeaders();

@@ -168,6 +168,8 @@ public interface AppServices {
     public SolicitudDepartamento actualizarSolicitudDepartamento(SolicitudDepartamento solicitudDepartamentos);
 
     public SolicitudDepartamento guardarSolicitudDepartamento(SolicitudDepartamento solicitudDepartamentos);
+    
+    public SolicitudDepartamento buscarSolicitudDepartamento(Long idSolicitud);
 
     public List<SolicitudDocumentos> buscarSolicitudDocumentos(SolicitudDocumentos solicitudDocumentos);
 

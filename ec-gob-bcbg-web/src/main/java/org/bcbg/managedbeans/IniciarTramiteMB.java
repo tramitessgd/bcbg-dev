@@ -268,7 +268,7 @@ public class IniciarTramiteMB extends BpmManageBeanBaseRoot implements Serializa
                         correoEnviar.setNombresDetinatario(ur.getUsuario().getNombreUsuario());
                         correoEnviar.setDestinatario(ur.getUsuario().getRecursoHumano().getPersona().getCorreo());
                         correoEnviar.setMensaje(Utils.mailHtmlNotificacion(
-                                "TRAMITE N° " + historicoTramites.getCodigo() + "-" + item.getNombre().toUpperCase(),
+                                "TRAMITE N° " + historicoTramites.getCodigo(),
                                 "<strong>¡Hola! </strong><br><strong>"
                                         + ur.getUsuario().getRecursoHumano().getPersona().getDetalleNombre()
                                         + "</strong>"

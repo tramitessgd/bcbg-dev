@@ -1126,12 +1126,12 @@ public class VentanillaUnicaMB extends BpmManageBeanBaseRoot implements Serializ
             Boolean enviarCorreo = Boolean.TRUE;
             switch (tipo) {
                 case 1://ATENDER
-                    if ((solicitudServicios.getInforme() == null || solicitudServicios.getInforme().isEmpty()) && documentos.isEmpty()) {
-                        JsfUti.messageError(null, "Ingrese una Respuesta/Informe", "");
+                    if ((solicitudServicios.getInforme() == null || solicitudServicios.getInforme().isEmpty())) {
+                        JsfUti.messageError(null, "Ingrese una Respuesta", "");
                         return;
                     }
-                    if(solicitudServicios.getInforme().length() < 50 && documentos.isEmpty() ){
-                        JsfUti.messageError(null, "La Respuesta/Informe debe tener un minimo de 50 caracteres", "");
+                    if(solicitudServicios.getInforme().length() < 50){
+                        JsfUti.messageError(null, "La Respuesta debe tener un minimo de 50 caracteres", "");
                         return;
                     }
                     //¿Require validación del trámite?
@@ -1171,6 +1171,11 @@ public class VentanillaUnicaMB extends BpmManageBeanBaseRoot implements Serializ
                 case 2://REASIGNAR
                     if (observacionReasignacion == null || observacionReasignacion.isEmpty()) {
                         JsfUti.messageError(null, "Ingrese una observación", "");
+                        return;
+                    }
+                    
+                    if (proceso == null) {
+                        JsfUti.messageError(null, "Debe seleccionar un tramite", "");
                         return;
                     }
 
@@ -1604,7 +1609,7 @@ public class VentanillaUnicaMB extends BpmManageBeanBaseRoot implements Serializ
                 documento.setUsuario(session.getName_user());
                 documento.setSolicitud(new SolicitudServicios(solicitudServicios.getId()));
                 documento.setEsfinal(true);
-                documentosNuevos.add(documento);
+                this.documentosNuevos.add(documento);
 
                 JsfUti.executeJS("PF('DlgoDocumento').hide()");
                 file = null;
@@ -1769,7 +1774,7 @@ public class VentanillaUnicaMB extends BpmManageBeanBaseRoot implements Serializ
     }
 
     public void eliminarDocumento(int index) {
-        SolicitudDocumentos sd = documentosNuevos.get(index);
+        SolicitudDocumentos sd = this.documentosNuevos.get(index);
         File f = new File(sd.getRutaArchivo());
         if (f.exists()) {
             f.delete();

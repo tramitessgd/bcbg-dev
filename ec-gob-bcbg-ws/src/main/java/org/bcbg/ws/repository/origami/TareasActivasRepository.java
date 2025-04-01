@@ -8,7 +8,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.PagingAndSortingRepository;
-
 import java.util.Date;
 import java.util.List;
 import java.util.Optional;
@@ -23,7 +22,7 @@ public interface TareasActivasRepository extends JpaRepository<TareasActivas, Lo
 
     Long countByCodigo(String codigo);
 
-    @Query(value = "select count(*) from dbo.tarea_activa ta where (ta.candidate = :usuario or ta.assignee = :usuario)", nativeQuery = true)
+    @Query(value = "select count(*) from dbo.tarea_activa ta where (ltrim(rtrim(ta.candidate)) = :usuario or ltrim(rtrim(ta.assignee)) = :usuario)", nativeQuery = true)
     Long countByUser(String usuario);
 
 }
