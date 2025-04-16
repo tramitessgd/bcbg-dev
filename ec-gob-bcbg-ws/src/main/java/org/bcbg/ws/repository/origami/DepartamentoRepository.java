@@ -34,7 +34,7 @@ public interface DepartamentoRepository
     List<Departamento> findAllDepartamentosWithUser();
 
     //@Query(value = "SELECT DISTINCT s.departamento FROM ServiciosDepartamento s ORDER BY s.departamento.nombre")
-    @Query(value = "SELECT new org.bcbg.ws.entities.origami.Departamento(d.id, d.nombre,   d.estado, d.codigo , d.idBcbg) FROM Departamento d ORDER BY d.nombre ASC")
+    @Query(value = "SELECT new org.bcbg.ws.entities.origami.Departamento(d.id, d.nombre,   d.estado, d.codigo , d.idBcbg) FROM Departamento d WHERE d.nombre LIKE 'DIRECCION%' ORDER BY d.nombre ASC")
     List<Departamento> findAllCustomDepartamentoByServicioDepartamento();
     
     @Query(value = "SELECT new org.bcbg.ws.entities.origami.Departamento(d.id, d.nombre,   d.estado, d.codigo , d.idBcbg) FROM Departamento d WHERE d.nombre LIKE 'DIRECCION%' ORDER BY d.nombre ASC")

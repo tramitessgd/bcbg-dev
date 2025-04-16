@@ -41,7 +41,7 @@
                     <f:selectItems value="#{reportesDiarios.funcionarios}" var="usr1" itemValue="#{usr1}" itemLabel="#{usr1.nombreUsuario}"/>
                 </p:selectOneMenu>
                 <p:commandButton value="Generar Reporte" icon="fa fa-file-pdf-o" process="@form"
-                                 actionListener="#{reportesDiarios.generarReporte()}"/>
+                                 actionListener="#{reportesDiarios.generarReporteDespacho()}"/>
             </h:panelGrid>
         </h:form>
     </ui:define>

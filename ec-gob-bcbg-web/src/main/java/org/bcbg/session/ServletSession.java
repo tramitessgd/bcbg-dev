@@ -6,6 +6,7 @@
 package org.bcbg.session;
 
 import org.bcbg.models.DatosReporte;
+import org.bcbg.models.DatosReporteDespacho;
 import org.bcbg.util.EntityBeanCopy;
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -44,6 +45,7 @@ public class ServletSession implements Serializable {
 
     private String urlWebService;
     private DatosReporte datos;
+    private DatosReporteDespacho datosReporte;
 
     public Boolean getImprimeRuta() {
         return imprimeRuta;
@@ -120,6 +122,7 @@ public class ServletSession implements Serializable {
         urlWebService = null;
         datos = null;
         dataSource = null;
+        datosReporte = null;
         data = null;
     }
 
@@ -265,6 +268,14 @@ public class ServletSession implements Serializable {
 
     public void setData(Object data) {
         this.data = data;
+    }
+    
+    public DatosReporteDespacho getDatosReporte() {
+        return datosReporte;
+    }
+
+    public void setDatosReporte(DatosReporteDespacho datos) {
+        this.datosReporte = datos;
     }
 
 }

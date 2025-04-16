@@ -97,6 +97,13 @@
                                     </p:barChart>
                                 </h:panelGroup>
                             </div>
+                            <div class="grid">
+                                <div class="col-12 lg:col-6 xl:col-4">
+                                    <div class="card">
+                                       <p:pieChart model="#{rendimientoUsuarioMB.pieModel}" style="width: 50%; height: 400px"/>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </p:tab>
@@ -361,4 +368,3 @@
         </p:dialog>
     </ui:define>
 </ui:composition>
-

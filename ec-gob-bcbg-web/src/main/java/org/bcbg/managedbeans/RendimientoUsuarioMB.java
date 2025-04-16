@@ -7,8 +7,10 @@ package org.bcbg.managedbeans;
 
 import java.io.InputStream;
 import java.io.Serializable;
+import java.math.BigDecimal;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import java.util.logging.Level;
@@ -28,8 +30,10 @@ import org.bcbg.entities.TipoTramite;
 import org.bcbg.entities.Tramites;
 import org.bcbg.lazymodels.LazyModelWS;
 import org.bcbg.models.TareasHistoricas;
+import org.bcbg.models.TramitesDespacho;
 import org.bcbg.util.JsfUti;
 import org.bcbg.util.Utils;
+import org.primefaces.component.piechart.PieChart;
 import org.primefaces.event.ItemSelectEvent;
 import org.primefaces.model.DefaultStreamedContent;
 import org.primefaces.model.StreamedContent;
@@ -41,6 +45,9 @@ import org.primefaces.model.charts.bar.BarChartDataSet;
 import org.primefaces.model.charts.bar.BarChartModel;
 import org.primefaces.model.charts.bar.BarChartOptions;
 import org.primefaces.model.charts.optionconfig.title.Title;
+import org.primefaces.model.charts.pie.PieChartModel;
+import org.primefaces.model.charts.pie.PieChartDataSet;
+import org.primefaces.model.charts.pie.PieChartOptions;
 
 /**
  *
@@ -54,6 +61,8 @@ public class RendimientoUsuarioMB extends BpmManageBeanBaseRoot implements Seria
     private BarChartModel barModelUsuarioTramite;
     private List<TipoTramite> tipoTramites;
     private TipoTramite tipoTramite;
+    private List<TramitesDespacho> analisisTramiteDespacho;
+    private TramitesDespacho tramiteDespacho;
     private List<Tramites> analisisTramite;
     private List<Tramites> analisisTramiteUsuario;
     private Date fechaDesde, fechaHasta, fechaHastaUT, fechaDesdeUT;
@@ -65,7 +74,7 @@ public class RendimientoUsuarioMB extends BpmManageBeanBaseRoot implements Seria
     private List<RolUsuario> usuariosLista;
     private String posicionGlobalUser, posicionColumnas;
     private List<RolUsuario> usuariosAsignadosList;
-    private List<Departamento> departamentos;
+    private List<Departamento> departamentos = new ArrayList<>();
     private LazyModelWS<TareasHistoricas> lazyTareasHistoricas;
     private TareasHistoricas tareasHistoricas;
     protected List<HistoricTaskInstance> tareas = new ArrayList<>();
@@ -75,10 +84,14 @@ public class RendimientoUsuarioMB extends BpmManageBeanBaseRoot implements Seria
     protected HistoricoTramites ht;
     private List<TareasHistoricas> groupByTareas;
     private Boolean groupTareas;
+    private PieChartModel pieModel;
+
+    
 
     @PostConstruct
     public void init() {
         loadData();
+
     }
 
     public void loadData() {
@@ -88,8 +101,36 @@ public class RendimientoUsuarioMB extends BpmManageBeanBaseRoot implements Seria
         tipoTramites = appServices.getTipoTramites();
         item = new ServiciosDepartamento();
         eleccionUsuarios = Boolean.TRUE;
+        departamentos = new ArrayList<>();
+        tramiteDespacho = new TramitesDespacho(); 
         initDepartamentos();
         loadModel();
+    }
+    
+        public void createPieModel() {
+            pieModel = new PieChartModel();
+            ChartData data = new ChartData();
+
+            PieChartDataSet dataSet = new PieChartDataSet();
+            List<Number> values = Arrays.asList(getTramiteDespacho().getTerminados(), getTramiteDespacho().getPendientes());
+            dataSet.setData(values);
+
+            List<String> bgColors = Arrays.asList("rgb(230,230,250)", "rgb(176,196,222)");
+            dataSet.setBackgroundColor(bgColors);
+
+            data.addChartDataSet(dataSet);
+            data.setLabels(Arrays.asList("Atendidos", "Pendientes"));
+
+            pieModel.setData(data);
+            // Options
+            PieChartOptions options = new PieChartOptions();
+
+            Title title = new Title();
+            title.setDisplay(true);
+            title.setText("Tramites");
+            options.setTitle(title);
+
+            pieModel.setOptions(options);
     }
 
     public void loadModel() {
@@ -98,6 +139,7 @@ public class RendimientoUsuarioMB extends BpmManageBeanBaseRoot implements Seria
         fechaHastaUT = new Date();
         fechaDesdeUT = Utils.getFechaInit();
         loadBarModel();
+        //createPieModel();
     }
 
     public void loadModelUsuarioTramite() {
@@ -113,13 +155,20 @@ public class RendimientoUsuarioMB extends BpmManageBeanBaseRoot implements Seria
     }
 
     public void loadBarModel() {
-        analisisTramite = service.methodListGET(SisVars.ws + "analisis/tramites/"
-                + format.format(fechaDesde) + "/" + format.format(fechaHasta), Tramites[].class);
-        createBarModel();
+        
+        if(departamento != null){
+            tramiteDespacho = (TramitesDespacho)service.methodGET(SisVars.ws + "reportes/departamento/"
+                    + format.format(fechaDesde) + "/" + format.format(fechaHasta)+"/"+departamento.getId(), TramitesDespacho.class);
+            createBarModel();
+        }else{
+            tramiteDespacho = (TramitesDespacho)service.methodGET(SisVars.ws + "analisis/reportes/", TramitesDespacho.class);
+             createBarModel();
+        }
+        
     }
 
     private void initDepartamentos() {
-        departamentos = appServices.getListDepartamentos();
+        departamentos = appServices.findAllCustomDireccionDepartamento();
     }
 
     public void createBarModel() {
@@ -142,18 +191,21 @@ public class RendimientoUsuarioMB extends BpmManageBeanBaseRoot implements Seria
         List<Number> pendientes = new ArrayList<>();
         List<String> labels = new ArrayList<>();
 
-        analisisTramite.forEach(a -> {
-            labels.add(a.getIdTipoTramite().getAbreviatura());
-            atendidos.add(a.getTerminados());
-            pendientes.add(a.getPendientes());
-        });
+        if(tramiteDespacho != null){        
+            //labels.add(a.getIdTipoTramite().getAbreviatura());
+            atendidos.add(tramiteDespacho.getTerminados());
+            pendientes.add(tramiteDespacho.getPendientes());        
+        }else{
+            atendidos.add(0);
+            pendientes.add(0);
+        }
         barDataSetAtendidos.setData(atendidos);
         barDataSetPendientes.setData(pendientes);
 
         data.addChartDataSet(barDataSetAtendidos);
         data.addChartDataSet(barDataSetPendientes);
 
-        data.setLabels(labels);
+        //data.setLabels(labels);
         barModel.setData(data);
 
         //Options
@@ -174,7 +226,7 @@ public class RendimientoUsuarioMB extends BpmManageBeanBaseRoot implements Seria
         barModel.setOptions(options);
     }
 
-    public void generarPDF() {
+    /*public void generarPDF() {
         if (analisisTramite != null && !analisisTramite.isEmpty()) {
             for (Tramites t : analisisTramite) {
                 t.setStartTime(fechaDesde);
@@ -205,7 +257,7 @@ public class RendimientoUsuarioMB extends BpmManageBeanBaseRoot implements Seria
             ss.setUrlWebService(SisVars.ws + "reportes/tramites/AnalisisUsuarioDepartamento");
             JsfUti.redirectFacesNewTab("/DocumentoWs");
         }
-    }
+    }*/
 
     public void itemSelect(ItemSelectEvent event) {
         JsfUti.messageInfo(null, "", "Item Index: " + event.getItemIndex() + ", DataSet Index:" + event.getDataSetIndex());
@@ -519,5 +571,27 @@ public class RendimientoUsuarioMB extends BpmManageBeanBaseRoot implements Seria
     public void setBarModel(BarChartModel barModel) {
         this.barModel = barModel;
     }
+    
+    public PieChartModel getPieModel() {
+        return pieModel;
+    }
+    
+    public void setPieModel(PieChartModel pieModel){
+        this.pieModel = pieModel;
+    }
 //</editor-fold>
+
+    /**
+     * @return the tramiteDespacho
+     */
+    public TramitesDespacho getTramiteDespacho() {
+        return tramiteDespacho;
+    }
+
+    /**
+     * @param tramiteDespacho the tramiteDespacho to set
+     */
+    public void setTramiteDespacho(TramitesDespacho tramiteDespacho) {
+        this.tramiteDespacho = tramiteDespacho;
+    }
 }

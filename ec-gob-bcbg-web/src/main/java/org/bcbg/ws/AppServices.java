@@ -29,6 +29,7 @@ import org.bcbg.models.Data;
 import org.bcbg.models.FirmaElectronicaModel;
 import org.bcbg.models.TareasAsignadas;
 import org.bcbg.models.TramiteUsuario;
+import org.bcbg.models.TramitesDespacho;
 import org.bcbg.models.TramiteUsuarioDetalle;
 import org.bcbg.models.UsuarioTareas;
 import java.io.InputStream;
@@ -320,5 +321,17 @@ public interface AppServices {
     public Reuniones eliminarReunion(Reuniones reunion);
     
     public List<TipoProceso> getProcesosXDepartamento(Long idDepartamento);
+    
+    public List<TramitesDespacho> getTramitesDespachoFinalizados(String desde, String hasta);
+    
+    public List<TramitesDespacho> getTramitesDespachoFinalizadosByDepartamento(String desde, String hasta,int departamento);
+    
+    public List<TramitesDespacho> getTramitesDespachoPendientes(String desde, String hasta);
+    
+    public List<TramitesDespacho> getTramitesDespachoPendientesByDepartamento(String desde, String hasta,int departamento);
+    
+    public List<TramitesDespacho> getAllTramitesDespacho(String desde, String hasta);
+    
+    public List<TramitesDespacho> getAllTramitesDespachoXDepartamento(String desde, String hasta,int departamento);
 
 }

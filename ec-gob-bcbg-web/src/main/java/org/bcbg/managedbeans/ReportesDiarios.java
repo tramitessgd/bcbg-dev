@@ -5,7 +5,13 @@
  */
 package org.bcbg.managedbeans;
 
+import com.itextpdf.text.BadElementException;
+import com.itextpdf.text.Document;
+import com.itextpdf.text.DocumentException;
+import com.itextpdf.text.Image;
+import com.itextpdf.text.PageSize;
 import java.io.Serializable;
+import org.bcbg.bpm.managedbeans.BpmManageBeanBaseRoot;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -25,14 +31,28 @@ import org.bcbg.bpm.models.TareaEntregaDocumento;
 import org.bcbg.bpm.models.TareaWF;
 import org.bcbg.config.SisVars;
 import org.bcbg.entities.Departamento;
+import org.bcbg.entities.Tramites;
 import org.bcbg.entities.User;
 import org.bcbg.models.DatosReporte;
+import org.bcbg.models.DatosReporteDespacho;
+import org.bcbg.models.TramitesDespacho;
 import org.bcbg.session.ServletSession;
 import org.bcbg.session.UserSession;
 import org.bcbg.util.JsfUti;
 import org.bcbg.util.Utils;
 import org.bcbg.ws.AppServices;
 import org.bcbg.ws.BcbgService;
+import org.apache.poi.ss.usermodel.*;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+import javax.faces.context.FacesContext;
+import javax.servlet.http.HttpServletResponse;
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.IOException;
+import javax.faces.context.ExternalContext;
+import org.primefaces.component.export.ExcelOptions;
+import org.primefaces.component.export.PDFOptions;
+
 
 /**
  *
@@ -41,6 +61,20 @@ import org.bcbg.ws.BcbgService;
 @Named
 @ViewScoped
 public class ReportesDiarios implements Serializable {
+
+    /**
+     * @return the tramitesDespacho
+     */
+    public List<TramitesDespacho> getTramitesDespacho() {
+        return tramitesDespacho;
+    }
+
+    /**
+     * @param tramitesDespacho the tramitesDespacho to set
+     */
+    public void setTramitesDespacho(List<TramitesDespacho> tramitesDespacho) {
+        this.tramitesDespacho = tramitesDespacho;
+    }
 
     private static final Logger LOG = Logger.getLogger(ReportesDiarios.class.getName());
 
@@ -52,6 +86,8 @@ public class ReportesDiarios implements Serializable {
     private BcbgService irs;
     @Inject
     private AppServices appService;
+    @Inject
+    private BcbgService service;
 
     protected Boolean reporteGeneral, excel = false, renderDepartamentos = false;
     protected Integer tipo = 0, tipofecha = 0, tipotarea = 0;
@@ -65,6 +101,7 @@ public class ReportesDiarios implements Serializable {
 //    protected User usuario;
 //    protected RolUsuario rolUsuario;
     protected Departamento departamento;
+    private List<TramitesDespacho> tramitesDespacho;
     protected Calendar ca;
     protected int mes, anio;
     protected Map map;
@@ -74,6 +111,9 @@ public class ReportesDiarios implements Serializable {
     protected List<Departamento> departamentos = new ArrayList<>();
     protected List<User> revisores = new ArrayList<>();
     protected List<TareaWF> taskWorkflow;
+    private final SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd");
+    private ExcelOptions excelOpt;
+    private PDFOptions pdfOpt;
  
     @PostConstruct
     protected void iniView() {
@@ -82,25 +122,37 @@ public class ReportesDiarios implements Serializable {
             ca = Calendar.getInstance();
             mes = ca.get(Calendar.MONTH);
             anio = ca.get(Calendar.YEAR);
-            desde1 = ca.getTime();
             hasta1 = ca.getTime();
+            ca.set(Calendar.DAY_OF_MONTH, 1);
+            desde1 = ca.getTime();
 
             departamentos = new ArrayList<>();
+            tramitesDespacho = appService.getAllTramitesDespacho(format.format(desde1) , format.format(hasta1));
+            customizationOptions();
+            nombre="tramites_despacho";
+            JsfUti.update("formTramites");
+            
             if (us.getIsUserAdmin()) {
                 departamentos = appService.findAllDepartamentoByServiciosDepartamento();
             } else {
-                departamento = appService.buscarDepartamento(new Departamento(us.getDepts().get(0)));
-                departamentos.add(departamento); 
-                loadFuncionariosByDepartamento();
+                /*departamento = appService.buscarDepartamento(new Departamento(us.getDepts().get(0)));
+                departamentos.add(departamento); */
+                departamentos = appService.findAllDepartamentoByServiciosDepartamento();
+                //loadFuncionariosByDepartamento();
             }
         } catch (Exception e) {
             LOG.log(Level.SEVERE, null, e);
         }
     }
+    
+     public void customizationOptions() {
+        excelOpt = new ExcelOptions();
+        pdfOpt = new PDFOptions();
+    }
 
     public void loadFuncionariosByDepartamento() {
         if (departamento != null) {
-     funcionarios = appService.getUserXDepts(departamento.getId());
+           funcionarios = appService.getUserXDepts(departamento.getId());
         } else {
            JsfUti.messageWarning(null, "Debe seleccionar el departamento.", "");
         }
@@ -116,7 +168,7 @@ public class ReportesDiarios implements Serializable {
             }
               map = new HashMap();
               map.put("DESDE", Utils.dateFormatPattern("yyyy-MM-dd", desde1));
-                    map.put("HASTA", Utils.dateFormatPattern("yyyy-MM-dd", hasta1));
+              map.put("HASTA", Utils.dateFormatPattern("yyyy-MM-dd", hasta1));
             switch (reporte1) {
                 case 1:
                     ss.borrarDatos();
@@ -168,6 +220,132 @@ public class ReportesDiarios implements Serializable {
         } catch (Exception e) {
            e.printStackTrace();
         }
+    }
+    
+    public void generarReporteDespacho() {
+        try {
+            DatosReporteDespacho data;
+            if (reporte1 < 1) {
+                JsfUti.messageWarning(null, "Advertencia", "Debe seleccionar el tipo de reporte");
+                return;
+            }
+              /*map = new HashMap();
+              map.put("DESDE", Utils.dateFormatPattern("yyyy-MM-dd", desde1));
+              map.put("HASTA", Utils.dateFormatPattern("yyyy-MM-dd", hasta1));*/
+              
+            switch (reporte1) {
+                case 1:                    
+                     
+                    if (departamento != null) {
+                        nombre="tramites_finalizados "+departamento.getNombre();
+                        tramitesDespacho = appService.getTramitesDespachoFinalizadosByDepartamento(format.format(desde1) , format.format(hasta1),departamento.getId().intValue());
+                    }else{
+                        nombre="tramites_despacho_finalizados";    
+                        tramitesDespacho = appService.getTramitesDespachoFinalizados(format.format(desde1) , format.format(hasta1));
+                    }
+                     JsfUti.update("formTramites");
+                      break;                           
+                case 2:
+                    if (departamento != null) {
+                        nombre="tramites_pendientes "+departamento.getNombre();
+                        tramitesDespacho = appService.getTramitesDespachoPendientesByDepartamento(format.format(desde1) , format.format(hasta1),departamento.getId().intValue());
+                    }else{
+                    tramitesDespacho = appService.getTramitesDespachoPendientes(format.format(desde1) , format.format(hasta1));
+                    nombre="tramites_despacho_pendientes";
+                    }
+                    JsfUti.update("formTramites");
+                    break;
+                case 3:
+                    JsfUti.messageWarning(null, "Advertencia", "No se pudo generar el reporte.");
+                    break;
+                default:
+                    JsfUti.messageWarning(null, "Advertencia", "No se pudo generar el reporte.");
+            }
+        } catch (Exception e) {
+           e.printStackTrace();
+        }
+    }
+    
+    public void exportToExcel(List<TramitesDespacho> tramitesDespacho) throws IOException {
+        // Create workbook
+        Workbook workbook = new XSSFWorkbook();
+        Sheet sheet = workbook.createSheet("Tramites Terminados");
+        
+        // Create header row
+        Row headerRow = sheet.createRow(0);
+        headerRow.createCell(0).setCellValue("ID");
+        headerRow.createCell(1).setCellValue("Codigo");
+        headerRow.createCell(2).setCellValue("Descripcion");
+        headerRow.createCell(3).setCellValue("Dias");
+        headerRow.createCell(4).setCellValue("Nombre");
+        headerRow.createCell(5).setCellValue("Fecha Inicio");
+        headerRow.createCell(6).setCellValue("Fecha Finalizacion");
+        headerRow.createCell(7).setCellValue("Duracion");
+        headerRow.createCell(8).setCellValue("Finalizado");
+       // Add more headers as needed
+        
+        // Populate data
+        int rowNum = 1;
+        for (TramitesDespacho item : tramitesDespacho) {
+            Row row = sheet.createRow(rowNum++);
+            row.createCell(0).setCellValue(item.getId());
+            row.createCell(1).setCellValue(item.getCodigo());
+            row.createCell(2).setCellValue(item.getDescripcion());
+            row.createCell(3).setCellValue(item.getDias());
+            row.createCell(4).setCellValue(item.getNombre());
+            row.createCell(5).setCellValue(item.getFechaIngreso());
+            row.createCell(6).setCellValue(item.getFechaEntrega());
+            row.createCell(7).setCellValue(item.getDuracion());
+            row.createCell(8).setCellValue(item.getFinalizado());     
+            // Add more cells as needed
+        }        
+        // Auto-size columns
+        for (int i = 0; i < 9; i++) {
+            sheet.autoSizeColumn(i);
+        }        
+        // Prepare response
+        FacesContext facesContext = FacesContext.getCurrentInstance();
+        HttpServletResponse response = (HttpServletResponse) facesContext.getExternalContext().getResponse();
+        
+        response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+        response.setHeader("Content-Disposition", "attachment; filename=\"reporte_tramites_finalizados.xlsx\"");
+        
+        // Write workbook to response
+        ByteArrayOutputStream bos = new ByteArrayOutputStream();
+        workbook.write(bos);
+        response.getOutputStream().write(bos.toByteArray());
+        facesContext.responseComplete();
+    }
+    
+    public void onRowExportXLS(Object document) {
+        Workbook wb = (Workbook) document;
+        Sheet sheet = wb.getSheetAt(0);
+        int rowIndex = sheet.getLastRowNum();
+        if (rowIndex % 2 == 0) { //striped rows
+            Row header = sheet.getRow(rowIndex);
+
+            CellStyle cellStyle = wb.createCellStyle();
+            cellStyle.setFillPattern(FillPatternType.SOLID_FOREGROUND);
+            
+            for (int i = 0; i < header.getPhysicalNumberOfCells(); i++) {
+                Cell cell = header.getCell(i);
+                cell.setCellStyle(cellStyle);
+            }
+        }
+    }
+
+    public void preProcessPDF(Object document) throws IOException, BadElementException, DocumentException {
+        Document pdf = (Document) document;
+        pdf.open();
+        pdf.setPageSize(PageSize.A4);
+
+        ExternalContext externalContext = FacesContext.getCurrentInstance().getExternalContext();
+
+        String separator = File.separator;
+        /*String logo = externalContext.getRealPath("") + separator
+                + "resources" + separator + "showcase" + separator + "images" + separator + "primefaces-logo.png";*/
+
+        //pdf.add(Image.getInstance(logo));
     }
 
     public Date getDesde1() {
@@ -489,4 +667,19 @@ public class ReportesDiarios implements Serializable {
 //    public void setListRolUsuario(List<RolUsuario> listRolUsuario) {
 //        this.listRolUsuario = listRolUsuario;
 //    }
+    public ExcelOptions getExcelOpt() {
+        return excelOpt;
+    }
+
+    public void setExcelOpt(ExcelOptions excelOpt) {
+        this.excelOpt = excelOpt;
+    }
+
+    public PDFOptions getPdfOpt() {
+        return pdfOpt;
+    }
+
+    public void setPdfOpt(PDFOptions pdfOpt) {
+        this.pdfOpt = pdfOpt;
+    }
 }

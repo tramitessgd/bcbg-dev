@@ -48,7 +48,7 @@ import org.bcbg.models.Data;
 import org.bcbg.models.DatosReporte;
 import org.bcbg.models.FirmaElectronicaModel;
 import org.bcbg.models.TareasAsignadas;
-import org.bcbg.models.TramiteTareas;
+import org.bcbg.models.TramitesDespacho;
 import org.bcbg.models.TramiteUsuario;
 import org.bcbg.models.TramiteUsuarioDetalle;
 import org.bcbg.models.UsuarioTareas;
@@ -738,4 +738,34 @@ public class AppEjb implements AppServices {
     public List<TipoProceso> getProcesosXDepartamento(Long idDepartamento){
         return service.methodListGET(SisVars.ws+ "procesos/departamento/"+idDepartamento, TipoProceso[].class);
     }
+    
+    @Override
+    public List<TramitesDespacho> getTramitesDespachoFinalizados(String desde, String hasta) {
+        return service.methodListGET(SisVars.ws + "reportes/terminados/" + desde+"/"+hasta, TramitesDespacho[].class);
+    }
+    
+        @Override
+    public List<TramitesDespacho> getTramitesDespachoFinalizadosByDepartamento(String desde, String hasta,int departamento) {
+        return service.methodListGET(SisVars.ws + "reportes/terminados/departamento/" + desde+"/"+hasta+"/"+departamento, TramitesDespacho[].class);
+    }
+    
+        @Override
+    public List<TramitesDespacho> getTramitesDespachoPendientes(String desde, String hasta) {
+        return service.methodListGET(SisVars.ws + "reportes/pendientes/" + desde+"/"+hasta, TramitesDespacho[].class);
+    }
+    
+        @Override
+    public List<TramitesDespacho> getTramitesDespachoPendientesByDepartamento(String desde, String hasta,int departamento) {
+        return service.methodListGET(SisVars.ws + "reportes/pendientes/departamento/" + desde+"/"+hasta+"/"+departamento, TramitesDespacho[].class);
+    }    
+    
+    @Override
+    public List<TramitesDespacho> getAllTramitesDespacho(String desde, String hasta) {
+        return service.methodListGET(SisVars.ws + "reportes/find_All/"+desde+"/"+hasta, TramitesDespacho[].class);
+    }
+    
+            @Override
+    public List<TramitesDespacho> getAllTramitesDespachoXDepartamento(String desde, String hasta,int departamento) {
+        return service.methodListGET(SisVars.ws + "reportes/departamento/" + desde+"/"+hasta+"/"+departamento, TramitesDespacho[].class);
+    } 
 }
