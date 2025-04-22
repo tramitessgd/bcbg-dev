@@ -112,19 +112,19 @@ public class TramitesDespachoService {
             TramitesDespacho terminados = new TramitesDespacho();
             TramitesDespacho pendientes = new TramitesDespacho();
             
-            pendientes = repository.findCustomerTramitesPendientes(format.parse(fechaDesde + " 00:00:00.000"),
+             pendientes = repository.findCustomerTramitesPendientes(format.parse(fechaDesde + " 00:00:00.000"),
                     format.parse(fechaHasta + " 23:59:59.000"),id);
              
-            terminados = repository.findCustomerTramitesTerminados(format.parse(fechaDesde + " 00:00:00.000"),
+             terminados = repository.findCustomerTramitesTerminados(format.parse(fechaDesde + " 00:00:00.000"),
                     format.parse(fechaHasta + " 23:59:59.000"),id);
             
             TramitesDespacho data = new TramitesDespacho();
             data.setPendientes(0L);
             data.setTerminados(0L);
             
-            data.setTerminados(data.getTerminados() + (terminados.getValue() != null ? terminados.getValue() : 0L));
+            data.setTerminados(terminados.getValue() != null ? terminados.getValue() : 0L);
 
-            data.setPendientes(data.getPendientes() + (pendientes.getValue() != null ? pendientes.getValue() : 0L));
+            data.setPendientes(pendientes.getValue() != null ? pendientes.getValue() : 0L);
         
             return data;
             
@@ -189,6 +189,15 @@ public class TramitesDespachoService {
         }
         return data;
     }
-
+    public List<TramitesDespacho> findDetalleTerminadosByDepartamento(String fechaDesde, String fechaHasta,int id) {
+        try {
+            List<TramitesDespacho> terminados = repository.getDetalleTramitesFinalizadosByDepartamento(format.parse(fechaDesde + " 00:00:00.000"),
+                            format.parse(fechaHasta + " 23:59:59.000"),id);
+                return  terminados;
+            } catch (Exception e) {
+                e.printStackTrace();
+                return null;
+        }
+    }
 
 }

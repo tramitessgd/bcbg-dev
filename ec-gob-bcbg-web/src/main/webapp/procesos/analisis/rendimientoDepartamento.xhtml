@@ -80,18 +80,26 @@
                     <br/>
                     <div class="ui-fluid">
                         <div class="ui-g">
-                            <div class="ui-g-12 ui-md-4 ui-lg-12">
+                            <div class="ui-g-4"></div>
+                            <div class="ui-g-4">
                                 <!--<h:panelGroup>
                                 </h:panelGroup>
-                            </div>
-                            <div class="ui-g-12 ui-md-8 ui-lg-8">-->
+                            </div>-->
+                            <!--<div class="ui-g-12 ui-md-8 ui-lg-6">
                              <h:panelGroup>
                                     <p:barChart model="#{rendimientoUsuarioMB.barModel}" style="width: 100%; height: 500px;">
                                         <p:ajax event="itemSelect" listener="#{rendimientoUsuarioMB.itemSelect}"/>
                                     </p:barChart>
                                 </h:panelGroup>
                             </div>
+                             <div class="ui-g-12 ui-md-8 ui-lg-6">-->
+                             <h:panelGroup>
+                                 <p:pieChart  model="#{rendimientoUsuarioMB.pieModel}" style="width: 40%; height: 50px;" />
+                             </h:panelGroup>
+                            <!--</div>-->
                         </div>
+                        <div class="ui-g-4"></div>
+                    </div>
                     </div>
                 </p:tab>
             </p:tabView>

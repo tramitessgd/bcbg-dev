@@ -49,6 +49,7 @@ import org.bcbg.models.DatosReporte;
 import org.bcbg.models.FirmaElectronicaModel;
 import org.bcbg.models.TareasAsignadas;
 import org.bcbg.models.TramitesDespacho;
+import org.bcbg.models.TramitesDespachoDetalle;
 import org.bcbg.models.TramiteUsuario;
 import org.bcbg.models.TramiteUsuarioDetalle;
 import org.bcbg.models.UsuarioTareas;
@@ -768,4 +769,14 @@ public class AppEjb implements AppServices {
     public List<TramitesDespacho> getAllTramitesDespachoXDepartamento(String desde, String hasta,int departamento) {
         return service.methodListGET(SisVars.ws + "reportes/departamento/" + desde+"/"+hasta+"/"+departamento, TramitesDespacho[].class);
     } 
+    
+        @Override
+    public List<TramitesDespacho> getDetalleTramitesDespachoFinalizadosByDepartamento(String desde, String hasta,int departamento) {
+        return service.methodListGET(SisVars.ws + "reportes/detalle/terminados/departamento/" + desde+"/"+hasta+"/"+departamento, TramitesDespacho[].class);
+    }
+    
+       @Override
+    public List<TramitesDespachoDetalle> getAllTramitesDespachoDetalle(String desde, String hasta) {
+        return service.methodListGET(SisVars.ws + "reportes/detalle/findAll/"+desde+"/"+hasta, TramitesDespachoDetalle[].class);
+    }
 }

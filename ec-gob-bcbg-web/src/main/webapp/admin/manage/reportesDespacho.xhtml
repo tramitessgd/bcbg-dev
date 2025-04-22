@@ -42,9 +42,13 @@
                 </p:selectOneMenu>--> 
                 <p:commandButton value="Generar Reporte" icon="fa fa-file-pdf-o" process="@form"
                                  actionListener="#{reportesDiarios.generarReporteDespacho()}"/>
+                
+                <p:commandButton value="Generar Detalle Reporte" icon="fa fa-file-pdf-o" process="@form"
+                                 actionListener="#{reportesDiarios.generarDetalleReporteDespacho()}" />
             </h:panelGrid>
         </h:form>
-        <div class="card">
+    <div class="card">
+    <div id="tramites" >
     <h:form id="formTramites">
         <p:commandButton value="XLS" styleClass="mr-2 mb-2">
             <p:dataExporter type="xlsxstream" target="tbl2" fileName="#{reportesDiarios.nombre}"
@@ -119,6 +123,78 @@
             </p:column>            
         </p:dataTable>
     </h:form>
+    </div>
+    <div id="tramitesDetalle" style="display: block;">
+        <h:form id="formTramitesDetalle">
+        <p:commandButton value="XLS" styleClass="mr-2 mb-2">
+            <p:dataExporter type="xlsxstream" target="tbl2" fileName="#{reportesDiarios.nombre}"
+                            options="#{reportesDiarios.excelOptDetalle}"/>
+        </p:commandButton>
+
+        <p:dataTable id="tbl" var="tramiteDetalle" value="#{reportesDiarios.tramitesDespachoDetalle}"
+                     paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+                     paginator="true" rows="10" styleClass="mt-2"> 
+            <p:column>
+                <f:facet name="header">
+                    <h:outputText value="Código"/>
+                </f:facet>
+                <h:outputText value="#{tramiteDetalle.codigo}"/>
+            </p:column>
+            <p:column>
+                <f:facet name="header">
+                    <h:outputText value="Descripción"/>
+                </f:facet>
+                <h:outputText value="#{tramiteDetalle.descripcion}"/>
+            </p:column>
+            <p:column>
+                <f:facet name="header">
+                    <h:outputText value="Diás"/>
+                </f:facet>
+                <h:outputText value="#{tramiteDetalle.dias}"/>
+            </p:column>
+            <p:column>
+                <f:facet name="header">
+                    <h:outputText value="Departamento"/>
+                </f:facet>
+                <h:outputText value="#{tramiteDetalle.nombre}"/>
+            </p:column>
+            <p:column>
+                <f:facet name="header">
+                    <h:outputText value="Asignado"/>
+                </f:facet>
+                <h:outputText value="#{tramiteDetalle.asignado}"/>
+            </p:column>
+            <p:column>
+                <f:facet name="header">
+                    <h:outputText value="Fecha Ingreso"/>
+                </f:facet>
+                <h:outputText value="#{tramiteDetalle.fechaIngreso}">
+                    <f:convertDateTime type="date" timeZone="CST" pattern="yyyy-MM-dd" />
+                </h:outputText>
+            </p:column>
+            <p:column>
+                <f:facet name="header">
+                    <h:outputText value="Fecha Entrega"/>
+                </f:facet>
+                <h:outputText value="#{tramiteDetalle.fechaEntrega}">
+                     <f:convertDateTime type="date" timeZone="CST" pattern="yyyy-MM-dd" />
+                </h:outputText>
+            </p:column> 
+            <p:column>
+                <f:facet name="header">
+                    <h:outputText value="Duración(diás)"/>
+                </f:facet>
+                <h:outputText value="#{tramiteDetalle.duracion}"/>
+            </p:column>  
+            <p:column>
+                <f:facet name="header">
+                    <h:outputText value="Estado"/>
+                </f:facet>
+                <h:outputText value="#{tramiteDetalle.terminado}"/>
+            </p:column>            
+        </p:dataTable>
+    </h:form>
+    </div>
 </div>
     </ui:define>
 </ui:composition>

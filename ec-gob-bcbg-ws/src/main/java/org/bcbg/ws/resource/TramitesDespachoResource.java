@@ -75,7 +75,7 @@ public class TramitesDespachoResource {
         }
     }
     
-        @RequestMapping(value = "reportes/findAllTramites/", method = RequestMethod.GET)
+    @RequestMapping(value = "reportes/findAllTramites/", method = RequestMethod.GET)
     public ResponseEntity<?> findAllTramitesDespacho(@Valid TramitesDespacho data) {
         try {
             return new ResponseEntity<>(service.findAllTramitesDespacho(data), HttpStatus.OK);
@@ -86,12 +86,21 @@ public class TramitesDespachoResource {
     
     @RequestMapping(value = "reportes/departamento/{fechaDesde}/{fechaHasta}/{id}", method = RequestMethod.GET)
     public ResponseEntity<?> TramitesByDepartamento(@PathVariable String fechaDesde, @PathVariable String fechaHasta,@PathVariable int id) {
-        return new ResponseEntity<>(service.findAllByDepartamento(fechaDesde, fechaHasta, id), HttpStatus.OK);
+       try{
+            return new ResponseEntity<>(service.findAllByDepartamento(fechaDesde, fechaHasta, id), HttpStatus.OK);
+         } catch (Exception e) {
+            return new ResponseEntity<>(null, HttpStatus.BAD_REQUEST);
+         }
     }  
     
     @RequestMapping(value = "analisis/reportes/", method = RequestMethod.GET)
     public ResponseEntity<?> TramitesPendientesTerminados() {
         return new ResponseEntity<>(service.findAllTramitesPendientesTerminados(), HttpStatus.OK);
     } 
+    
+    @RequestMapping(value = "reportes/detalle/terminados/departamento/{fechaDesde}/{fechaHasta}/{id}", method = RequestMethod.GET)
+    public ResponseEntity<?> DetalleTramitesTerminadosByDepartamento(@PathVariable String fechaDesde, @PathVariable String fechaHasta,@PathVariable int id) {
+        return new ResponseEntity<>(service.findDetalleTerminadosByDepartamento(fechaDesde, fechaHasta, id), HttpStatus.OK);
+    }  
     
 }

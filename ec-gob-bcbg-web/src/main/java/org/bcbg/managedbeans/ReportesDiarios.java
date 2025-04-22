@@ -36,6 +36,7 @@ import org.bcbg.entities.User;
 import org.bcbg.models.DatosReporte;
 import org.bcbg.models.DatosReporteDespacho;
 import org.bcbg.models.TramitesDespacho;
+import org.bcbg.models.TramitesDespachoDetalle;
 import org.bcbg.session.ServletSession;
 import org.bcbg.session.UserSession;
 import org.bcbg.util.JsfUti;
@@ -61,20 +62,6 @@ import org.primefaces.component.export.PDFOptions;
 @Named
 @ViewScoped
 public class ReportesDiarios implements Serializable {
-
-    /**
-     * @return the tramitesDespacho
-     */
-    public List<TramitesDespacho> getTramitesDespacho() {
-        return tramitesDespacho;
-    }
-
-    /**
-     * @param tramitesDespacho the tramitesDespacho to set
-     */
-    public void setTramitesDespacho(List<TramitesDespacho> tramitesDespacho) {
-        this.tramitesDespacho = tramitesDespacho;
-    }
 
     private static final Logger LOG = Logger.getLogger(ReportesDiarios.class.getName());
 
@@ -102,6 +89,7 @@ public class ReportesDiarios implements Serializable {
 //    protected RolUsuario rolUsuario;
     protected Departamento departamento;
     private List<TramitesDespacho> tramitesDespacho;
+    private List<TramitesDespachoDetalle> tramitesDespachoDetalle;
     protected Calendar ca;
     protected int mes, anio;
     protected Map map;
@@ -113,7 +101,10 @@ public class ReportesDiarios implements Serializable {
     protected List<TareaWF> taskWorkflow;
     private final SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd");
     private ExcelOptions excelOpt;
+    private ExcelOptions excelOptDetalle;
     private PDFOptions pdfOpt;
+    private String formTramites = "block";
+    private String formTramitesDetalle = "none";
  
     @PostConstruct
     protected void iniView() {
@@ -127,7 +118,9 @@ public class ReportesDiarios implements Serializable {
             desde1 = ca.getTime();
 
             departamentos = new ArrayList<>();
+            
             tramitesDespacho = appService.getAllTramitesDespacho(format.format(desde1) , format.format(hasta1));
+            
             customizationOptions();
             nombre="tramites_despacho";
             JsfUti.update("formTramites");
@@ -147,6 +140,7 @@ public class ReportesDiarios implements Serializable {
     
      public void customizationOptions() {
         excelOpt = new ExcelOptions();
+        excelOptDetalle = new ExcelOptions();
         pdfOpt = new PDFOptions();
     }
 
@@ -225,13 +219,14 @@ public class ReportesDiarios implements Serializable {
     public void generarReporteDespacho() {
         try {
             DatosReporteDespacho data;
-            if (reporte1 < 1) {
+            /*if (reporte1 < 1) {
                 JsfUti.messageWarning(null, "Advertencia", "Debe seleccionar el tipo de reporte");
                 return;
-            }
-              /*map = new HashMap();
-              map.put("DESDE", Utils.dateFormatPattern("yyyy-MM-dd", desde1));
-              map.put("HASTA", Utils.dateFormatPattern("yyyy-MM-dd", hasta1));*/
+            }*/  
+            
+            /*map = new HashMap();
+            map.put("DESDE", Utils.dateFormatPattern("yyyy-MM-dd", desde1));
+            map.put("HASTA", Utils.dateFormatPattern("yyyy-MM-dd", hasta1));*/
               
             switch (reporte1) {
                 case 1:                    
@@ -259,7 +254,57 @@ public class ReportesDiarios implements Serializable {
                     JsfUti.messageWarning(null, "Advertencia", "No se pudo generar el reporte.");
                     break;
                 default:
+                    //JsfUti.messageWarning(null, "Advertencia", "No se pudo generar el reporte.");
+                    String scriptShow = "$('#tramitesDetalle').hide();";
+                    JsfUti.executeJS(scriptShow);
+                    String script = "$('#tramites').show();";
+                    JsfUti.executeJS(script);
+                    JsfUti.update("formTramites");
+                    JsfUti.update("formTramitesDetalle"); 
+            }
+        } catch (Exception e) {
+           e.printStackTrace();
+        }
+    }
+    
+        public void generarDetalleReporteDespacho() {
+        try {
+            tramitesDespachoDetalle = appService.getAllTramitesDespachoDetalle(format.format(desde1) , format.format(hasta1));            
+            nombre="detalle_tramites";
+            
+            switch (reporte1) {
+                case 1:                      
+                    if (departamento != null) {
+                        nombre="tramites_finalizados "+departamento.getNombre();
+                        tramitesDespacho = appService.getTramitesDespachoFinalizadosByDepartamento(format.format(desde1) , format.format(hasta1),departamento.getId().intValue());
+                    }else{
+                        nombre="tramites_despacho_finalizados";    
+                        tramitesDespacho = appService.getTramitesDespachoFinalizados(format.format(desde1) , format.format(hasta1));
+                    }
+                     JsfUti.update("formTramites");
+                      break;                           
+                case 2:
+                    if (departamento != null) {
+                        nombre="tramites_pendientes "+departamento.getNombre();
+                        tramitesDespacho = appService.getTramitesDespachoPendientesByDepartamento(format.format(desde1) , format.format(hasta1),departamento.getId().intValue());
+                    }else{
+                    tramitesDespacho = appService.getTramitesDespachoPendientes(format.format(desde1) , format.format(hasta1));
+                    nombre="tramites_despacho_pendientes";
+                    }
+                    JsfUti.update("formTramites");
+                    break;
+                case 3:
                     JsfUti.messageWarning(null, "Advertencia", "No se pudo generar el reporte.");
+                    break;
+                default:
+                    
+                    String scriptShow = "$('#tramitesDetalle').show();";
+                    JsfUti.executeJS(scriptShow);
+                    String script = "$('#tramites').hide();";
+                    JsfUti.executeJS(script);
+                    JsfUti.update("formTramites");
+                    JsfUti.update("formTramitesDetalle");             
+
             }
         } catch (Exception e) {
            e.printStackTrace();
@@ -682,4 +727,65 @@ public class ReportesDiarios implements Serializable {
     public void setPdfOpt(PDFOptions pdfOpt) {
         this.pdfOpt = pdfOpt;
     }
+    
+    public List<TramitesDespacho> getTramitesDespacho() {
+        return tramitesDespacho;
+    }
+
+
+    public void setTramitesDespacho(List<TramitesDespacho> tramitesDespacho) {
+        this.tramitesDespacho = tramitesDespacho;
+    }
+    
+
+    public List<TramitesDespachoDetalle> getTramitesDespachoDetalle() {
+        return tramitesDespachoDetalle;
+    }
+
+    public void setTramitesDespachoDetalle (List<TramitesDespachoDetalle> tramitesDespachoDetalle) {
+        this.tramitesDespachoDetalle = tramitesDespachoDetalle;
+    }
+
+    /**
+     * @return the formTramites
+     */
+    public String getFormTramites() {
+        return formTramites;
+    }
+
+    /**
+     * @param formTramites the formTramites to set
+     */
+    public void setFormTramites(String formTramites) {
+        this.formTramites = formTramites;
+    }
+
+    /**
+     * @return the formTramitesDetalle
+     */
+    public String getFormTramitesDetalle() {
+        return formTramitesDetalle;
+    }
+
+    /**
+     * @param formTramitesDetalle the formTramitesDetalle to set
+     */
+    public void setFormTramitesDetalle(String formTramitesDetalle) {
+        this.formTramitesDetalle = formTramitesDetalle;
+    }
+
+    /**
+     * @return the excelOptDetalle
+     */
+    public ExcelOptions getExcelOptDetalle() {
+        return excelOptDetalle;
+    }
+
+    /**
+     * @param excelOptDetalle the excelOptDetalle to set
+     */
+    public void setExcelOptDetalle(ExcelOptions excelOptDetalle) {
+        this.excelOptDetalle = excelOptDetalle;
+    }
+
 }

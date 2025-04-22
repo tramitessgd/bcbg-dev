@@ -55,14 +55,16 @@ public interface TramitesDespachoRepository extends JpaRepository<TramitesDespac
             , @Param("fechaHasta") Date fechaHasta);
     
     @Query(value = "SELECT new org.bcbg.ws.entities.origami.TramitesDespacho(count(ta)) FROM TramitesDespacho ta " +
-          " WHERE CONVERT(date,ta.START_TIME_) between :fechaDesde AND :fechaHasta "+
-          " and ta.terminado=0 and ta.departamento_id=:id GROUP BY ta.terminado", nativeQuery = true)
+          " WHERE ta.fechaIngreso between :fechaDesde AND :fechaHasta "+
+          " AND ta.terminado=0 and ta.departamento_id=:id "+
+          " GROUP BY ta.terminado")
     TramitesDespacho findCustomerTramitesPendientes(@Param("fechaDesde") Date fechaDesde
             , @Param("fechaHasta") Date fechaHasta, int id);
 
-    @Query(value = "SELECT new org.bcbg.ws.entities.origami.TramitesDespacho(count(ta)) FROM TramitesDespacho ta " +
-          " WHERE CONVERT(date,ta.START_TIME_) between :fechaDesde AND :fechaHasta "+
-          " and ta.terminado=1 and ta.departamento_id=:id GROUP BY ta.terminado", nativeQuery = true)
+    @Query(value = "SELECT new org.bcbg.ws.entities.origami.TramitesDespacho(count(ta)) FROM TramitesDespacho ta  " +
+          " WHERE ta.fechaIngreso between :fechaDesde AND :fechaHasta "+
+          " AND ta.terminado=1 and ta.departamento_id=:id "+
+          " GROUP BY ta.terminado")
     TramitesDespacho findCustomerTramitesTerminados(@Param("fechaDesde") Date fechaDesde
             , @Param("fechaHasta") Date fechaHasta, int id);
     
@@ -84,4 +86,9 @@ public interface TramitesDespachoRepository extends JpaRepository<TramitesDespac
         "GROUP BY t.terminado ")
     TramitesDespacho findAllCustomerTramitesTerminados();
     
+        @Query(value = "select * from dbo.tramite_despacho ta where " +
+          "CONVERT(date,ta.START_TIME_) between :fechaDesde AND :fechaHasta "+
+          " and ta.terminado=1 and ta.departamento_id=:id", nativeQuery = true)
+    List<TramitesDespacho> getDetalleTramitesFinalizadosByDepartamento(@Param("fechaDesde") Date fechaDesde
+            , @Param("fechaHasta") Date fechaHasta,int id);    
 }
