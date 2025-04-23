@@ -218,16 +218,7 @@ public class ReportesDiarios implements Serializable {
     
     public void generarReporteDespacho() {
         try {
-            DatosReporteDespacho data;
-            /*if (reporte1 < 1) {
-                JsfUti.messageWarning(null, "Advertencia", "Debe seleccionar el tipo de reporte");
-                return;
-            }*/  
-            
-            /*map = new HashMap();
-            map.put("DESDE", Utils.dateFormatPattern("yyyy-MM-dd", desde1));
-            map.put("HASTA", Utils.dateFormatPattern("yyyy-MM-dd", hasta1));*/
-              
+            nombre="tramites_despacho";              
             switch (reporte1) {
                 case 1:                    
                      
@@ -296,8 +287,7 @@ public class ReportesDiarios implements Serializable {
                 case 3:
                     JsfUti.messageWarning(null, "Advertencia", "No se pudo generar el reporte.");
                     break;
-                default:
-                    
+                default:                    
                     String scriptShow = "$('#tramitesDetalle').show();";
                     JsfUti.executeJS(scriptShow);
                     String script = "$('#tramites').hide();";

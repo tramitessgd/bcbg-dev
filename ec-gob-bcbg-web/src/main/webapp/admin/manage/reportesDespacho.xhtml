@@ -55,20 +55,9 @@
                             options="#{reportesDiarios.excelOpt}"/>
         </p:commandButton>
 
-        <!--<p:commandButton value="PDF" styleClass="mr-2 mb-2">
-            <p:dataExporter type="pdf" target="tbl2" fileName="tramitesDespacho"
-                            options="#{reportesDiarios.pdfOpt}"/>
-        </p:commandButton>-->
-
         <p:dataTable id="tbl2" var="tramite" value="#{reportesDiarios.tramitesDespacho}"
                      paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
                      paginator="true" rows="10" styleClass="mt-2">
-            <!--<p:column>
-                <f:facet name="header">
-                    <h:outputText value="ID"/>
-                </f:facet>
-                <h:outputText value="#{tramite.id}"/>
-            </p:column>-->
             <p:column>
                 <f:facet name="header">
                     <h:outputText value="Código"/>
@@ -124,14 +113,13 @@
         </p:dataTable>
     </h:form>
     </div>
-    <div id="tramitesDetalle" style="display: block;">
-        <h:form id="formTramitesDetalle">
+    <div id="tramitesDetalle" style="display: none;">
+     <h:form id="formTramitesDetalle">
         <p:commandButton value="XLS" styleClass="mr-2 mb-2">
-            <p:dataExporter type="xlsxstream" target="tbl2" fileName="#{reportesDiarios.nombre}"
+            <p:dataExporter type="xlsxstream" target="tbl1" fileName="#{reportesDiarios.nombre}"
                             options="#{reportesDiarios.excelOptDetalle}"/>
         </p:commandButton>
-
-        <p:dataTable id="tbl" var="tramiteDetalle" value="#{reportesDiarios.tramitesDespachoDetalle}"
+        <p:dataTable id="tbl1" var="tramiteDetalle" value="#{reportesDiarios.tramitesDespachoDetalle}"
                      paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
                      paginator="true" rows="10" styleClass="mt-2"> 
             <p:column>
