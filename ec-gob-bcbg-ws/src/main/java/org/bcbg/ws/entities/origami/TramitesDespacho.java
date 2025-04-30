@@ -52,6 +52,11 @@ public class TramitesDespacho implements Serializable{
         this.value = value;
     }
     
+    public TramitesDespacho(String nombre, Long value) {
+        this.nombre = nombre;
+        this.value = value;
+    }
+    
     public TramitesDespacho(Long id,String codigo,String descripcion,int dias,String nombre,Date fechaIngreso,
             Date fechaEntrega,int duracion,String finalizado,int departamentoId){
         this.id = id;

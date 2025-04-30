@@ -45,6 +45,8 @@ public class TramitesDespachoDetalle implements Serializable{
     private String terminado;
     @Column(name = "duracion")
     private int  duracion = 0;
+    @Column(name = "departamento_id")
+    private int departamento_id;
     
     //PARA OBTENER EL VALOR DE LOS TERMINADOS O PENDIENTES
     @Transient
@@ -240,6 +242,20 @@ public class TramitesDespachoDetalle implements Serializable{
      */
     public void setTerminados(Long terminados) {
         this.terminados = terminados;
+    }
+
+    /**
+     * @return the departamento_id
+     */
+    public int getDepartamento_id() {
+        return departamento_id;
+    }
+
+    /**
+     * @param departamento_id the departamento_id to set
+     */
+    public void setDepartamento_id(int departamento_id) {
+        this.departamento_id = departamento_id;
     }
     
     

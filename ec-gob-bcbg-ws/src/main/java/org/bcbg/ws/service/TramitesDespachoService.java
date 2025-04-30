@@ -199,5 +199,15 @@ public class TramitesDespachoService {
                 return null;
         }
     }
+    
+    public List<TramitesDespacho> getAllDepartamentoTramites() {
+        try{
+            List<TramitesDespacho> tramites = repository.getAllDepartamentoTramites();
+         return tramites;
+        }catch (Exception e) {
+                e.printStackTrace();
+                return null;
+        }    
+    }
 
 }

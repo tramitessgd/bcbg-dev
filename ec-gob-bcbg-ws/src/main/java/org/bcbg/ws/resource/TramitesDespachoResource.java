@@ -56,7 +56,7 @@ public class TramitesDespachoResource {
         }
     }
     
-       @RequestMapping(value = "reportes/findAll/", method = RequestMethod.GET)
+    @RequestMapping(value = "reportes/findAll/", method = RequestMethod.GET)
     public ResponseEntity<?> findAll(@Valid TramitesDespacho data, Pageable pageable) {
         Map<String, List> map = service.findAll(data, pageable);
         List<String> pages = map.get("pages");
@@ -102,5 +102,10 @@ public class TramitesDespachoResource {
     public ResponseEntity<?> DetalleTramitesTerminadosByDepartamento(@PathVariable String fechaDesde, @PathVariable String fechaHasta,@PathVariable int id) {
         return new ResponseEntity<>(service.findDetalleTerminadosByDepartamento(fechaDesde, fechaHasta, id), HttpStatus.OK);
     }  
+    
+    @RequestMapping(value = "reportes/departamento/", method = RequestMethod.GET)
+    public ResponseEntity<?> DepartamentosTramites() {
+        return new ResponseEntity<>(service.getAllDepartamentoTramites(), HttpStatus.OK);
+    }
     
 }

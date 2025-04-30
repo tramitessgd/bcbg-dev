@@ -19,17 +19,29 @@ public interface TramitesDespachoDetalleRepository extends JpaRepository<Tramite
     
     @Query(value = "select * from dbo.tramite_despacho_detalle td where " +
       " td.START_TIME_ between :fechaDesde AND :fechaHasta "+
-      " and td.terminado=1", nativeQuery = true)
+      " and td.terminado='Finalizado' ", nativeQuery = true)
     List<TramitesDespachoDetalle> getTramitesDetalleFinalizados(@Param("fechaDesde") Date fechaDesde
             , @Param("fechaHasta") Date fechaHasta);
     
     @Query(value = "select * from dbo.tramite_despacho_detalle td where " +
       " td.START_TIME_ between :fechaDesde AND :fechaHasta "+
-      " and td.terminado=0", nativeQuery = true)
+      " and td.terminado='Pendiente'", nativeQuery = true)
     List<TramitesDespachoDetalle> getTramitesDetallePendientes(@Param("fechaDesde") Date fechaDesde
             , @Param("fechaHasta") Date fechaHasta);
     
-        @Query(value = "select * from dbo.tramite_despacho_detalle td where "+
+        @Query(value = "select * from dbo.tramite_despacho_detalle td where " +
+      " td.START_TIME_ between :fechaDesde AND :fechaHasta "+
+      " and td.terminado='Finalizado' and td.departamento_id=:id ", nativeQuery = true)
+    List<TramitesDespachoDetalle> getTramitesDetalleFinalizadosByDepartamento(@Param("fechaDesde") Date fechaDesde
+            , @Param("fechaHasta") Date fechaHasta,int id);
+    
+    @Query(value = "select * from dbo.tramite_despacho_detalle td where " +
+      " td.START_TIME_ between :fechaDesde AND :fechaHasta "+
+      " and td.terminado='Pendiente' and td.departamento_id=:id ", nativeQuery = true)
+    List<TramitesDespachoDetalle> getTramitesDetallePendientesByDepartamento(@Param("fechaDesde") Date fechaDesde
+            , @Param("fechaHasta") Date fechaHasta,int id);
+    
+    @Query(value = "select * from dbo.tramite_despacho_detalle td where "+
             " td.START_TIME_ between :fechaDesde AND :fechaHasta "+
             " order by td.codigo ", nativeQuery = true)
     List<TramitesDespachoDetalle> getAllTramites(@Param("fechaDesde") Date fechaDesde

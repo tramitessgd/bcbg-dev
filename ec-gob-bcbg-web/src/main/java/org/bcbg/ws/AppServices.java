@@ -338,5 +338,15 @@ public interface AppServices {
     public List<TramitesDespacho> getDetalleTramitesDespachoFinalizadosByDepartamento(String desde, String hasta,int departamento);
 
     public List<TramitesDespachoDetalle> getAllTramitesDespachoDetalle(String desde, String hasta);
+    
+    public List<TramitesDespacho> getAllDepartamentoTramites();
+    
+    public List<TramitesDespachoDetalle> getTramitesDespachoDetalleFinalizados(String desde, String hasta);
+    
+    public List<TramitesDespachoDetalle> getTramitesDespachoDetalleFinalizadosByDepartamento(String desde, String hasta,int departamento);
+    
+    public List<TramitesDespachoDetalle> getTramitesDespachoDetallePendientes(String desde, String hasta);
+    
+    public List<TramitesDespachoDetalle> getTramitesDespachoDetallePendientesByDepartamento(String desde, String hasta,int departamento);
 
 }

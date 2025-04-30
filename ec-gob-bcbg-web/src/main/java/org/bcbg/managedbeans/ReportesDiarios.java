@@ -260,26 +260,27 @@ public class ReportesDiarios implements Serializable {
     
         public void generarDetalleReporteDespacho() {
         try {
-            tramitesDespachoDetalle = appService.getAllTramitesDespachoDetalle(format.format(desde1) , format.format(hasta1));            
-            nombre="detalle_tramites";
-            
+            if(reporte1==0){
+                tramitesDespachoDetalle = appService.getAllTramitesDespachoDetalle(format.format(desde1) , format.format(hasta1));            
+                nombre="detalle_tramites";
+            }else{
             switch (reporte1) {
                 case 1:                      
                     if (departamento != null) {
                         nombre="tramites_finalizados "+departamento.getNombre();
-                        tramitesDespacho = appService.getTramitesDespachoFinalizadosByDepartamento(format.format(desde1) , format.format(hasta1),departamento.getId().intValue());
+                        tramitesDespachoDetalle = appService.getTramitesDespachoDetalleFinalizadosByDepartamento(format.format(desde1) , format.format(hasta1),departamento.getId().intValue());
                     }else{
                         nombre="tramites_despacho_finalizados";    
-                        tramitesDespacho = appService.getTramitesDespachoFinalizados(format.format(desde1) , format.format(hasta1));
+                        tramitesDespachoDetalle = appService.getTramitesDespachoDetalleFinalizados(format.format(desde1) , format.format(hasta1));
                     }
                      JsfUti.update("formTramites");
                       break;                           
                 case 2:
                     if (departamento != null) {
                         nombre="tramites_pendientes "+departamento.getNombre();
-                        tramitesDespacho = appService.getTramitesDespachoPendientesByDepartamento(format.format(desde1) , format.format(hasta1),departamento.getId().intValue());
+                        tramitesDespachoDetalle = appService.getTramitesDespachoDetallePendientesByDepartamento(format.format(desde1) , format.format(hasta1),departamento.getId().intValue());
                     }else{
-                    tramitesDespacho = appService.getTramitesDespachoPendientes(format.format(desde1) , format.format(hasta1));
+                    tramitesDespachoDetalle = appService.getTramitesDespachoDetallePendientes(format.format(desde1) , format.format(hasta1));
                     nombre="tramites_despacho_pendientes";
                     }
                     JsfUti.update("formTramites");
@@ -296,6 +297,13 @@ public class ReportesDiarios implements Serializable {
                     JsfUti.update("formTramitesDetalle");             
 
             }
+            }
+                    String scriptShow = "$('#tramitesDetalle').show();";
+                    JsfUti.executeJS(scriptShow);
+                    String script = "$('#tramites').hide();";
+                    JsfUti.executeJS(script);
+                    JsfUti.update("formTramites");
+                    JsfUti.update("formTramitesDetalle");   
         } catch (Exception e) {
            e.printStackTrace();
         }
