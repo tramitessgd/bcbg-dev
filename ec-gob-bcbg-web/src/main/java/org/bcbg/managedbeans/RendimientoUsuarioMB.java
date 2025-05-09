@@ -11,6 +11,8 @@ import java.math.BigDecimal;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
 import java.util.Random;
@@ -100,7 +102,7 @@ public class RendimientoUsuarioMB extends BpmManageBeanBaseRoot implements Seria
 
     public void loadData() {
         //lazyTareasHistoricas = new LazyModelWS<>(SisVars.ws + "tareas/historicas/find", TareasHistoricas[].class, session.getToken());
-        analisisTramiteDespacho = new ArrayList<>();
+        analisisTramiteDespacho = new ArrayList();
         analisisTramiteUsuario = new ArrayList<>();
         barModelUsuarioTramite = new BarChartModel();
         tipoTramites = appServices.getTipoTramites();
@@ -115,9 +117,14 @@ public class RendimientoUsuarioMB extends BpmManageBeanBaseRoot implements Seria
         public void createPieModel() {
             pieModel = new PieChartModel();
             ChartData data = new ChartData();
-
+            List<Number> values = new ArrayList<>();
+            
             PieChartDataSet dataSet = new PieChartDataSet();
-            List<Number> values = Arrays.asList(tramiteDespacho.getTerminados(), tramiteDespacho.getPendientes());
+            if(tramiteDespacho != null){
+                values = Arrays.asList(tramiteDespacho.getTerminados(), tramiteDespacho.getPendientes());
+            }else{
+                values = Arrays.asList(0,0);
+            }
             dataSet.setData(values);
 
             List<String> bgColors = Arrays.asList("rgb(230,230,250)", "rgb(176,196,222)");
@@ -150,8 +157,8 @@ public class RendimientoUsuarioMB extends BpmManageBeanBaseRoot implements Seria
         fechaHasta = new Date();
         fechaHastaUT = new Date();
         fechaDesdeUT = Utils.getFechaInit();
-        //loadBarModel();
-        createPieModel();
+        loadBarModel();
+        //createPieModel();
     }
 
     public void loadModelUsuarioTramite() {
@@ -170,7 +177,8 @@ public class RendimientoUsuarioMB extends BpmManageBeanBaseRoot implements Seria
         if(departamento != null){
             tramiteDespacho = (TramitesDespacho)service.methodGET(SisVars.ws + "reportes/departamento/"
                     + format.format(fechaDesde) + "/" + format.format(fechaHasta)+"/"+departamento.getId(), TramitesDespacho.class);
-            createPieModel();
+            //createPieModel();
+            createBarModelUsuarioTramite();
         }/*else{
             //tramiteDespacho = (TramitesDespacho)service.methodGET(SisVars.ws + "analisis/reportes/", TramitesDespacho.class);
              createBarModel();
@@ -194,7 +202,8 @@ public class RendimientoUsuarioMB extends BpmManageBeanBaseRoot implements Seria
         List<String> labels = new ArrayList<>();
         List<String> bgColor = new ArrayList<>();
         List<String> borderColor = new ArrayList<>();
-        
+        analisisTramiteDespacho.sort(Comparator.comparingLong(TramitesDespacho::getValue).reversed());
+        //Collections.sort(analisisTramiteDespacho, Collections.reverseOrder());
         for(TramitesDespacho i: analisisTramiteDespacho){
             values.add(i.getValue());
             labels.add(i.getNombre());
@@ -384,12 +393,16 @@ public class RendimientoUsuarioMB extends BpmManageBeanBaseRoot implements Seria
         List<Number> atendidos = new ArrayList<>();
         List<Number> pendientes = new ArrayList<>();
         List<String> labels = new ArrayList<>();
+        
+        atendidos.add(tramiteDespacho.getTerminados());
+        pendientes.add(tramiteDespacho.getPendientes());
 
-        analisisTramiteUsuario.forEach(a -> {
+        /*analisisTramiteUsuario.forEach(a -> {
             labels.add(a.getParticipants());
             atendidos.add(a.getTerminados());
             pendientes.add(a.getPendientes());
-        });
+        });*/
+        
         barDataSetAtendidos.setData(atendidos);
         barDataSetPendientes.setData(pendientes);
 
@@ -413,6 +426,12 @@ public class RendimientoUsuarioMB extends BpmManageBeanBaseRoot implements Seria
         title.setText("Tareas Trámites");
         options.setTitle(title);
         barModelUsuarioTramite.setOptions(options);
+        
+        String scriptShow = "$('#departamento').show();";
+        JsfUti.executeJS(scriptShow);
+        String script = "$('#departamentos').hide();";
+        JsfUti.executeJS(script);
+        JsfUti.update("formMain");
     }
 
     public void showDetalis(TareasHistoricas historicas) {

@@ -217,11 +217,12 @@ public class ReportesDiarios implements Serializable {
     }
     
     public void generarReporteDespacho() {
+        String scriptHide = "$('#tramitesDetalle').hide();";
+        String scriptShow = "$('#tramites').show();";
         try {
             nombre="tramites_despacho";              
             switch (reporte1) {
                 case 1:                    
-                     
                     if (departamento != null) {
                         nombre="tramites_finalizados "+departamento.getNombre();
                         tramitesDespacho = appService.getTramitesDespachoFinalizadosByDepartamento(format.format(desde1) , format.format(hasta1),departamento.getId().intValue());
@@ -229,7 +230,9 @@ public class ReportesDiarios implements Serializable {
                         nombre="tramites_despacho_finalizados";    
                         tramitesDespacho = appService.getTramitesDespachoFinalizados(format.format(desde1) , format.format(hasta1));
                     }
-                     JsfUti.update("formTramites");
+                     JsfUti.update("formTramites");                     
+                     JsfUti.executeJS(scriptShow);                     
+                     JsfUti.executeJS(scriptHide);
                       break;                           
                 case 2:
                     if (departamento != null) {
@@ -240,18 +243,18 @@ public class ReportesDiarios implements Serializable {
                     nombre="tramites_despacho_pendientes";
                     }
                     JsfUti.update("formTramites");
+                    JsfUti.executeJS(scriptShow);       
+                    JsfUti.executeJS(scriptHide);
                     break;
                 case 3:
                     JsfUti.messageWarning(null, "Advertencia", "No se pudo generar el reporte.");
                     break;
                 default:
                     //JsfUti.messageWarning(null, "Advertencia", "No se pudo generar el reporte.");
-                    String scriptShow = "$('#tramitesDetalle').hide();";
+                    scriptShow = "$('#tramitesDetalle').hide();";
                     JsfUti.executeJS(scriptShow);
-                    String script = "$('#tramites').show();";
-                    JsfUti.executeJS(script);
+                    JsfUti.executeJS(scriptHide);
                     JsfUti.update("formTramites");
-                    JsfUti.update("formTramitesDetalle"); 
             }
         } catch (Exception e) {
            e.printStackTrace();
@@ -259,6 +262,8 @@ public class ReportesDiarios implements Serializable {
     }
     
         public void generarDetalleReporteDespacho() {
+            String scriptShow = "$('#tramitesDetalle').show();";
+            String scriptHide = "$('#tramites').hide();";
         try {
             if(reporte1==0){
                 tramitesDespachoDetalle = appService.getAllTramitesDespachoDetalle(format.format(desde1) , format.format(hasta1));            
@@ -273,7 +278,9 @@ public class ReportesDiarios implements Serializable {
                         nombre="tramites_despacho_finalizados";    
                         tramitesDespachoDetalle = appService.getTramitesDespachoDetalleFinalizados(format.format(desde1) , format.format(hasta1));
                     }
-                     JsfUti.update("formTramites");
+                     JsfUti.update("formTramitesDetalle");
+                     JsfUti.executeJS(scriptShow);
+                     JsfUti.executeJS(scriptHide);
                       break;                           
                 case 2:
                     if (departamento != null) {
@@ -283,25 +290,22 @@ public class ReportesDiarios implements Serializable {
                     tramitesDespachoDetalle = appService.getTramitesDespachoDetallePendientes(format.format(desde1) , format.format(hasta1));
                     nombre="tramites_despacho_pendientes";
                     }
-                    JsfUti.update("formTramites");
+                    JsfUti.update("formTramitesDetalle");
+                    JsfUti.executeJS(scriptShow);
+                    JsfUti.executeJS(scriptHide);
                     break;
                 case 3:
                     JsfUti.messageWarning(null, "Advertencia", "No se pudo generar el reporte.");
                     break;
                 default:                    
-                    String scriptShow = "$('#tramitesDetalle').show();";
                     JsfUti.executeJS(scriptShow);
-                    String script = "$('#tramites').hide();";
-                    JsfUti.executeJS(script);
-                    JsfUti.update("formTramites");
+                    JsfUti.executeJS(scriptHide);      
                     JsfUti.update("formTramitesDetalle");             
 
+                }
             }
-            }
-                    String scriptShow = "$('#tramitesDetalle').show();";
                     JsfUti.executeJS(scriptShow);
-                    String script = "$('#tramites').hide();";
-                    JsfUti.executeJS(script);
+                    JsfUti.executeJS(scriptHide);
                     JsfUti.update("formTramites");
                     JsfUti.update("formTramitesDetalle");   
         } catch (Exception e) {

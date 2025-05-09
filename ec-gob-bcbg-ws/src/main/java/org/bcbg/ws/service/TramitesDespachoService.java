@@ -11,6 +11,7 @@ import org.springframework.data.domain.Pageable;
 
 import java.text.SimpleDateFormat;
 import java.util.*;
+import java.util.stream.Collectors;
 import javax.validation.Valid;
 import org.springframework.data.domain.Sort;
 
@@ -119,11 +120,10 @@ public class TramitesDespachoService {
                     format.parse(fechaHasta + " 23:59:59.000"),id);
             
             TramitesDespacho data = new TramitesDespacho();
-            data.setPendientes(0L);
-            data.setTerminados(0L);
+            //data.setPendientes(0L);
+            //data.setTerminados(0L);
             
             data.setTerminados(terminados.getValue() != null ? terminados.getValue() : 0L);
-
             data.setPendientes(pendientes.getValue() != null ? pendientes.getValue() : 0L);
         
             return data;
@@ -143,11 +143,10 @@ public class TramitesDespachoService {
             terminados = repository.findAllCustomerTramitesTerminados();
             
             TramitesDespacho data = new TramitesDespacho();
-            data.setPendientes(0L);
-            data.setTerminados(0L);
+            //data.setPendientes(0L);
+            //data.setTerminados(0L);
             
-            data.setTerminados(data.getTerminados() + (terminados.getValue() != null ? terminados.getValue() : 0L));
-        
+            data.setTerminados(data.getTerminados() + (terminados.getValue() != null ? terminados.getValue() : 0L));        
             data.setPendientes(data.getPendientes() + (pendientes.getValue() != null ? pendientes.getValue() : 0L));
             
             return data;
@@ -202,8 +201,8 @@ public class TramitesDespachoService {
     
     public List<TramitesDespacho> getAllDepartamentoTramites() {
         try{
-            List<TramitesDespacho> tramites = repository.getAllDepartamentoTramites();
-         return tramites;
+            List<TramitesDespacho> tramites = repository.getAllDepartamentoTramites();           
+            return tramites;
         }catch (Exception e) {
                 e.printStackTrace();
                 return null;
