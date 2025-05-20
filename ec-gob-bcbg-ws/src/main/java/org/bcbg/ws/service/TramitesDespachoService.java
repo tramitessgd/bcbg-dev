@@ -199,9 +199,9 @@ public class TramitesDespachoService {
         }
     }
     
-    public List<TramitesDespacho> getAllDepartamentoTramites() {
+    public List<TramitesDespacho> getAllDepartamentoTramites(int year) {
         try{
-            List<TramitesDespacho> tramites = repository.getAllDepartamentoTramites();           
+            List<TramitesDespacho> tramites = repository.getAllDepartamentoTramites(year);           
             return tramites;
         }catch (Exception e) {
                 e.printStackTrace();

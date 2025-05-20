@@ -1,5 +1,6 @@
 package org.bcbg.ws.resource;
 
+import java.util.Calendar;
 import javax.validation.Valid;
 import org.bcbg.ws.service.TramitesDespachoService;
 import org.bcbg.ws.entities.origami.TramitesDespacho;
@@ -105,7 +106,7 @@ public class TramitesDespachoResource {
     
     @RequestMapping(value = "reportes/departamento/", method = RequestMethod.GET)
     public ResponseEntity<?> DepartamentosTramites() {
-        return new ResponseEntity<>(service.getAllDepartamentoTramites(), HttpStatus.OK);
+        return new ResponseEntity<>(service.getAllDepartamentoTramites(Calendar.YEAR), HttpStatus.OK);
     }
     
 }

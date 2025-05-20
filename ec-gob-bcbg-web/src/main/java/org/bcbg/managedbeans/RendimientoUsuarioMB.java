@@ -377,54 +377,69 @@ public class RendimientoUsuarioMB extends BpmManageBeanBaseRoot implements Seria
     public void createBarModelUsuarioTramite() {
         barModelUsuarioTramite = new BarChartModel();
         ChartData data = new ChartData();
-
-        BarChartDataSet barDataSetAtendidos = new BarChartDataSet();
-        barDataSetAtendidos.setLabel("Atendidos");
-        barDataSetAtendidos.setBackgroundColor("rgba(113, 203, 87, 0.4)");
-        barDataSetAtendidos.setBorderColor("rgba(113, 203, 87, 0.4)");
-        barDataSetAtendidos.setBorderWidth(1);
-
-        BarChartDataSet barDataSetPendientes = new BarChartDataSet();
-        barDataSetPendientes.setLabel("Pendientes");
-        barDataSetPendientes.setBackgroundColor("rgb(205, 37, 0, 0.4)");
-        barDataSetPendientes.setBorderColor("rgb(205, 37, 0, 0.4)");
-        barDataSetPendientes.setBorderWidth(1);
-
-        List<Number> atendidos = new ArrayList<>();
-        List<Number> pendientes = new ArrayList<>();
+         
+        BarChartDataSet barDataSet = new BarChartDataSet();
+        barDataSet.setLabel("");
+         
+        List<Number> values = new ArrayList<>();
+        if(tramiteDespacho!=null){
+            values.add(tramiteDespacho.getTerminados());
+            values.add(tramiteDespacho.getPendientes());
+        }else{
+            values.add(0);
+            values.add(0);
+        }
+        barDataSet.setData(values);
+         
+        List<String> bgColor = new ArrayList<>();
+        bgColor.add("rgba(144, 202, 249, 0.2)");
+        bgColor.add("rgba(255, 159, 64, 0.2)");
+        barDataSet.setBackgroundColor(bgColor);
+         
+        List<String> borderColor = new ArrayList<>();
+        borderColor.add("rgb(144, 202, 249)");
+        borderColor.add("rgb(255, 159, 64)");
+        barDataSet.setBorderColor(borderColor);
+        barDataSet.setBorderWidth(2);
+         
+        data.addChartDataSet(barDataSet);
+         
         List<String> labels = new ArrayList<>();
-        
-        atendidos.add(tramiteDespacho.getTerminados());
-        pendientes.add(tramiteDespacho.getPendientes());
-
-        /*analisisTramiteUsuario.forEach(a -> {
-            labels.add(a.getParticipants());
-            atendidos.add(a.getTerminados());
-            pendientes.add(a.getPendientes());
-        });*/
-        
-        barDataSetAtendidos.setData(atendidos);
-        barDataSetPendientes.setData(pendientes);
-
-        data.addChartDataSet(barDataSetAtendidos);
-        data.addChartDataSet(barDataSetPendientes);
-
+        labels.add("Terminados");
+        labels.add("Pendientes");
         data.setLabels(labels);
         barModelUsuarioTramite.setData(data);
+         
         //Options
         BarChartOptions options = new BarChartOptions();
         CartesianScales cScales = new CartesianScales();
         CartesianLinearAxes linearAxes = new CartesianLinearAxes();
-        linearAxes.setOffset(true);
         CartesianLinearTicks ticks = new CartesianLinearTicks();
         ticks.setBeginAtZero(true);
         linearAxes.setTicks(ticks);
         cScales.addYAxesData(linearAxes);
         options.setScales(cScales);
+         
         Title title = new Title();
         title.setDisplay(true);
-        title.setText("Tareas Trámites");
+        title.setText(departamento!=null?departamento.getNombre():"");
         options.setTitle(title);
+ 
+        Legend legend = new Legend();
+        legend.setDisplay(true);
+        legend.setPosition("top");
+        LegendLabel legendLabels = new LegendLabel();
+        legendLabels.setFontStyle("italic");
+        legendLabels.setFontColor("#2980B9");
+        legendLabels.setFontSize(8);
+        legend.setLabels(legendLabels);
+        options.setLegend(legend);
+        
+        // disable animation
+        Animation animation = new Animation();
+        animation.setDuration(2);
+        options.setAnimation(animation);
+ 
         barModelUsuarioTramite.setOptions(options);
         
         String scriptShow = "$('#departamento').show();";

@@ -1,5 +1,6 @@
 package org.bcbg.ws.repository.origami;
 
+import java.util.Calendar;
 import org.bcbg.ws.entities.origami.TramitesDespacho;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
@@ -92,8 +93,9 @@ public interface TramitesDespachoRepository extends JpaRepository<TramitesDespac
     List<TramitesDespacho> getDetalleTramitesFinalizadosByDepartamento(@Param("fechaDesde") Date fechaDesde
             , @Param("fechaHasta") Date fechaHasta,int id);   
     
-    @Query(value = " SELECT  new org.bcbg.ws.entities.origami.TramitesDespacho(t.nombre, count(t)) FROM TramitesDespacho t " +
+    @Query(" SELECT  new org.bcbg.ws.entities.origami.TramitesDespacho(t.nombre, count(t)) FROM TramitesDespacho t " +
+      " WHERE FUNCTION('YEAR' , t.fechaIngreso)=:year "+
       " GROUP BY t.nombre ")
-    List<TramitesDespacho> getAllDepartamentoTramites(); 
+    List<TramitesDespacho> getAllDepartamentoTramites(@Param("year") int year); 
     
 }
