@@ -10,6 +10,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
 import java.text.SimpleDateFormat;
+import java.time.Year;
 import java.util.*;
 import java.util.stream.Collectors;
 import javax.validation.Valid;
@@ -199,9 +200,9 @@ public class TramitesDespachoService {
         }
     }
     
-    public List<TramitesDespacho> getAllDepartamentoTramites(int year) {
+    public List<TramitesDespacho> getAllDepartamentoTramites() {
         try{
-            List<TramitesDespacho> tramites = repository.getAllDepartamentoTramites(year);           
+            List<TramitesDespacho> tramites = repository.getAllDepartamentoTramites(Year.now().getValue());           
             return tramites;
         }catch (Exception e) {
                 e.printStackTrace();

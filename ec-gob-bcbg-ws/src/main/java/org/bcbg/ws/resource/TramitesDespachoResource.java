@@ -106,7 +106,11 @@ public class TramitesDespachoResource {
     
     @RequestMapping(value = "reportes/departamento/", method = RequestMethod.GET)
     public ResponseEntity<?> DepartamentosTramites() {
-        return new ResponseEntity<>(service.getAllDepartamentoTramites(Calendar.YEAR), HttpStatus.OK);
+        try{
+            return new ResponseEntity<>(service.getAllDepartamentoTramites(), HttpStatus.OK);
+         } catch (Exception e) {
+            return new ResponseEntity<>(null, HttpStatus.BAD_REQUEST);
+         }
     }
     
 }

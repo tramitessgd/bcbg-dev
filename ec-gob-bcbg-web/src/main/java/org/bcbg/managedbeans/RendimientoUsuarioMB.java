@@ -191,7 +191,8 @@ public class RendimientoUsuarioMB extends BpmManageBeanBaseRoot implements Seria
     }
 
     public void createBarModel() {
-        analisisTramiteDespacho = appServices.getAllDepartamentoTramites();
+        //analisisTramiteDespacho = appServices.getAllDepartamentoTramites();
+        analisisTramiteDespacho = service.methodListGET(SisVars.ws + "reportes/departamento/", TramitesDespacho[].class);
         barModel = new BarChartModel();
         ChartData data = new ChartData();
 

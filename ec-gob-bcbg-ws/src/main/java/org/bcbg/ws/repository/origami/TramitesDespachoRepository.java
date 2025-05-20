@@ -93,7 +93,7 @@ public interface TramitesDespachoRepository extends JpaRepository<TramitesDespac
     List<TramitesDespacho> getDetalleTramitesFinalizadosByDepartamento(@Param("fechaDesde") Date fechaDesde
             , @Param("fechaHasta") Date fechaHasta,int id);   
     
-    @Query(" SELECT  new org.bcbg.ws.entities.origami.TramitesDespacho(t.nombre, count(t)) FROM TramitesDespacho t " +
+    @Query("SELECT  new org.bcbg.ws.entities.origami.TramitesDespacho(t.nombre, count(t)) FROM TramitesDespacho t " +
       " WHERE FUNCTION('YEAR' , t.fechaIngreso)=:year "+
       " GROUP BY t.nombre ")
     List<TramitesDespacho> getAllDepartamentoTramites(@Param("year") int year); 
