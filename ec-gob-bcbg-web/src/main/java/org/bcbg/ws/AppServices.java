@@ -329,7 +329,11 @@ public interface AppServices {
     
     public List<TramitesDespacho> getTramitesDespachoPendientes(String desde, String hasta);
     
+    public List<TramitesDespacho> getTramitesDespachoPendientesFinalizados(String desde, String hasta);
+    
     public List<TramitesDespacho> getTramitesDespachoPendientesByDepartamento(String desde, String hasta,int departamento);
+    
+    public List<TramitesDespacho> getTramitesDespachoPendientesFinalizadosByDepartamento(String desde, String hasta,int departamento);
     
     public List<TramitesDespacho> getAllTramitesDespacho(String desde, String hasta);
     
@@ -347,6 +351,9 @@ public interface AppServices {
     
     public List<TramitesDespachoDetalle> getTramitesDespachoDetallePendientes(String desde, String hasta);
     
+    public List<TramitesDespachoDetalle> getTramitesDespachoDetallePendientesFinalizados(String desde, String hasta);
+    
     public List<TramitesDespachoDetalle> getTramitesDespachoDetallePendientesByDepartamento(String desde, String hasta,int departamento);
 
+    public List<TramitesDespachoDetalle> getTramitesDespachoDetallePendientesFinalizadosByDepartamento(String desde, String hasta,int departamento);
 }

@@ -31,6 +31,12 @@ public interface TramitesDespachoDetalleRepository extends JpaRepository<Tramite
     
         @Query(value = "select * from dbo.tramite_despacho_detalle td where " +
       " td.START_TIME_ between :fechaDesde AND :fechaHasta "+
+      " and (td.terminado='Pendiente' or td.terminado='Finalizado') ", nativeQuery = true)
+    List<TramitesDespachoDetalle> getTramitesDetallePendientesFinalizados(@Param("fechaDesde") Date fechaDesde
+            , @Param("fechaHasta") Date fechaHasta);
+    
+        @Query(value = "select * from dbo.tramite_despacho_detalle td where " +
+      " td.START_TIME_ between :fechaDesde AND :fechaHasta "+
       " and td.terminado='Finalizado' and td.departamento_id=:id ", nativeQuery = true)
     List<TramitesDespachoDetalle> getTramitesDetalleFinalizadosByDepartamento(@Param("fechaDesde") Date fechaDesde
             , @Param("fechaHasta") Date fechaHasta,int id);
@@ -39,6 +45,12 @@ public interface TramitesDespachoDetalleRepository extends JpaRepository<Tramite
       " td.START_TIME_ between :fechaDesde AND :fechaHasta "+
       " and td.terminado='Pendiente' and td.departamento_id=:id ", nativeQuery = true)
     List<TramitesDespachoDetalle> getTramitesDetallePendientesByDepartamento(@Param("fechaDesde") Date fechaDesde
+            , @Param("fechaHasta") Date fechaHasta,int id);
+    
+    @Query(value = "select * from dbo.tramite_despacho_detalle td where " +
+      " td.START_TIME_ between :fechaDesde AND :fechaHasta "+
+      " and (td.terminado='Pendiente' or td.terminado='Finalizado') and td.departamento_id=:id ", nativeQuery = true)
+    List<TramitesDespachoDetalle> getTramitesDetallePendientesFinalizadosByDepartamento(@Param("fechaDesde") Date fechaDesde
             , @Param("fechaHasta") Date fechaHasta,int id);
     
     @Query(value = "select * from dbo.tramite_despacho_detalle td where "+

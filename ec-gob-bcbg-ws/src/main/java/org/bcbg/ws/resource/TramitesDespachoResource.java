@@ -33,9 +33,18 @@ public class TramitesDespachoResource {
     public ResponseEntity<?> TramitesPendientes(@PathVariable String fechaDesde, @PathVariable String fechaHasta) {
         return new ResponseEntity<>(service.findAllPendientes(fechaDesde, fechaHasta), HttpStatus.OK);
     }
+    
+            @RequestMapping(value = "reportes/pendientes_finalizados/{fechaDesde}/{fechaHasta}", method = RequestMethod.GET)
+    public ResponseEntity<?> TramitesPendientesFinalizados(@PathVariable String fechaDesde, @PathVariable String fechaHasta) {
+        return new ResponseEntity<>(service.findAllPendientesFinalizados(fechaDesde, fechaHasta), HttpStatus.OK);
+    }
             @RequestMapping(value = "reportes/pendientes/departamento/{fechaDesde}/{fechaHasta}/{id}", method = RequestMethod.GET)
     public ResponseEntity<?> TramitesPendientesByDepartamento(@PathVariable String fechaDesde, @PathVariable String fechaHasta,@PathVariable int id) {
         return new ResponseEntity<>(service.findAllPendientesByDepartamento(fechaDesde, fechaHasta, id), HttpStatus.OK);
+    }
+                @RequestMapping(value = "reportes/pendientes_finalizados/departamento/{fechaDesde}/{fechaHasta}/{id}", method = RequestMethod.GET)
+    public ResponseEntity<?> TramitesPendientesFinalizadosByDepartamento(@PathVariable String fechaDesde, @PathVariable String fechaHasta,@PathVariable int id) {
+        return new ResponseEntity<>(service.findAllPendientesFinalizadosByDepartamento(fechaDesde, fechaHasta, id), HttpStatus.OK);
     }
     
         @RequestMapping(value = "reportes/terminados/{fechaDesde}/{fechaHasta}", method = RequestMethod.GET)

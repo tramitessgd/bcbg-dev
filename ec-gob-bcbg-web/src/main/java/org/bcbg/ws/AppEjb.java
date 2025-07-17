@@ -755,9 +755,19 @@ public class AppEjb implements AppServices {
         return service.methodListGET(SisVars.ws + "reportes/pendientes/" + desde+"/"+hasta, TramitesDespacho[].class);
     }
     
-    @Override
+        @Override
+    public List<TramitesDespacho> getTramitesDespachoPendientesFinalizados(String desde, String hasta) {
+        return service.methodListGET(SisVars.ws + "reportes/pendientes_finalizados/" + desde+"/"+hasta, TramitesDespacho[].class);
+    }
+    
+        @Override
     public List<TramitesDespacho> getTramitesDespachoPendientesByDepartamento(String desde, String hasta,int departamento) {
         return service.methodListGET(SisVars.ws + "reportes/pendientes/departamento/" + desde+"/"+hasta+"/"+departamento, TramitesDespacho[].class);
+    }
+    
+    @Override
+    public List<TramitesDespacho> getTramitesDespachoPendientesFinalizadosByDepartamento(String desde, String hasta,int departamento) {
+        return service.methodListGET(SisVars.ws + "reportes/pendientes_finalizados/departamento/" + desde+"/"+hasta+"/"+departamento, TramitesDespacho[].class);
     }    
     
     @Override
@@ -799,9 +809,19 @@ public class AppEjb implements AppServices {
     public List<TramitesDespachoDetalle> getTramitesDespachoDetallePendientes(String desde, String hasta) {
         return service.methodListGET(SisVars.ws + "reportes/detalle/pendientes/"+desde+"/"+hasta, TramitesDespachoDetalle[].class);
     }
+    
+        @Override
+    public List<TramitesDespachoDetalle> getTramitesDespachoDetallePendientesFinalizados(String desde, String hasta) {
+        return service.methodListGET(SisVars.ws + "reportes/detalle/pendientes_finalizados/"+desde+"/"+hasta, TramitesDespachoDetalle[].class);
+    }
 
     @Override
     public List<TramitesDespachoDetalle> getTramitesDespachoDetallePendientesByDepartamento(String desde, String hasta, int departamento) {
         return service.methodListGET(SisVars.ws + "reportes/detalle/pendientes/departamento/"+desde+"/"+hasta+"/"+departamento, TramitesDespachoDetalle[].class);
+    }
+    
+        @Override
+    public List<TramitesDespachoDetalle> getTramitesDespachoDetallePendientesFinalizadosByDepartamento(String desde, String hasta, int departamento) {
+        return service.methodListGET(SisVars.ws + "reportes/detalle/pendientes_finalizados/departamento/"+desde+"/"+hasta+"/"+departamento, TramitesDespachoDetalle[].class);
     }
 }

@@ -247,6 +247,18 @@ public class ReportesDiarios implements Serializable {
                     JsfUti.executeJS(scriptHide);
                     break;
                 case 3:
+                    if (departamento != null) {
+                        nombre="finalizados_pendientes "+departamento.getNombre();
+                        tramitesDespacho = appService.getTramitesDespachoPendientesFinalizadosByDepartamento(format.format(desde1) , format.format(hasta1),departamento.getId().intValue());
+                    }else{
+                        tramitesDespacho = appService.getTramitesDespachoPendientesFinalizados(format.format(desde1) , format.format(hasta1));
+                        nombre="tramites_despacho_pendientes_finalizados";
+                    }
+                    JsfUti.update("formTramites");
+                    JsfUti.executeJS(scriptShow);       
+                    JsfUti.executeJS(scriptHide);
+                    break;
+                case 4:
                     JsfUti.messageWarning(null, "Advertencia", "No se pudo generar el reporte.");
                     break;
                 default:
@@ -295,6 +307,18 @@ public class ReportesDiarios implements Serializable {
                     JsfUti.executeJS(scriptHide);
                     break;
                 case 3:
+                    if (departamento != null) {
+                        nombre="TramitesPendientesFinalizados "+departamento.getNombre();
+                        tramitesDespachoDetalle = appService.getTramitesDespachoDetallePendientesFinalizadosByDepartamento(format.format(desde1) , format.format(hasta1),departamento.getId().intValue());
+                    }else{
+                        tramitesDespachoDetalle = appService.getTramitesDespachoDetallePendientesFinalizados(format.format(desde1) , format.format(hasta1));
+                        nombre="TramitesDespachoPendientesFinalizados";
+                    }
+                    JsfUti.update("formTramitesDetalle");
+                    JsfUti.executeJS(scriptShow);
+                    JsfUti.executeJS(scriptHide);
+                    break;
+                case 4:
                     JsfUti.messageWarning(null, "Advertencia", "No se pudo generar el reporte.");
                     break;
                 default:                    

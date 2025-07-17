@@ -359,6 +359,7 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
     }
 
     public void iniciarTramiteActiviti() {
+        agregarDocumentoAdjunto(false, "");
         generarNumTramite();
         SolicitudServicios sol_serv = new SolicitudServicios();
         try {
@@ -390,12 +391,19 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
                         asunto = "";
                         
                         if (solicitudDepartamento != null && solicitudDepartamento.getId() != null) {
+                            /*agregarDocumentoAdjunto(false, "");
+                            generarNumTramite();
+                            historicoTramites.setNameUser(usuariosAsignados);
+                            historicoTramites.setIdProceso(p.getId());
+                            historicoTramites.setTipoTramite(tipoTramite);
+                            historicoTramites.setSolicitante(solicitante);
+                            historicoTramites.setNombreSolicitante(solicitante.getNombreCompleto());*/
                             solicitudDepartamentoDB = solicitudDepartamento;
                             historicoTramites = solicitudDepartamento.getSolicitud().getTramite();
                             JsfUti.messageInfo(null, Messages.iniciarProcesoOk, "");
                             JsfUti.executeJS("PF('continuarDlg').show()");
                             solicitudServicios = solicitudDepartamento.getSolicitud();
-                            agregarDocumentoAdjunto(false, "");
+                            //agregarDocumentoAdjunto(false, "");
                             if(notificar){
                                 enviarCorrreo(sol_serv);
                             }                            
@@ -838,7 +846,7 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
                 file = null;
                 setUploadedFile(null);
             } else {
-                JsfUti.messageError(null, "Debe subir un documento para continuar y escribir una despcripción", "");
+                JsfUti.messageError(null, "Error", "Debe subir un documento para continuar y escribir una despcripción");
             }
         } catch (Exception e) {
             e.printStackTrace();

@@ -40,6 +40,17 @@ public class TramitesDespachoDetalleService {
         }
     }
     
+        public List<TramitesDespachoDetalle> findAllPendientesFinalizadosDetalle(String fechaDesde, String fechaHasta) {
+        try {
+            List<TramitesDespachoDetalle> pendientesFinalizados = repository.getTramitesDetallePendientesFinalizados(format.parse(fechaDesde + " 00:00:00.000"),
+                    format.parse(fechaHasta + " 23:59:59.000"));
+                return  pendientesFinalizados;
+            } catch (Exception e) {
+                e.printStackTrace();
+                return null;
+        }
+    }
+    
     public List<TramitesDespachoDetalle> findAllTramitesDetalleFinalizadosByDepartamento(String fechaDesde, String fechaHasta,int id) {
         try {
             List<TramitesDespachoDetalle> terminados = repository.getTramitesDetalleFinalizadosByDepartamento(format.parse(fechaDesde + " 00:00:00.000"),
@@ -56,6 +67,17 @@ public class TramitesDespachoDetalleService {
             List<TramitesDespachoDetalle> pendientes = repository.getTramitesDetallePendientesByDepartamento(format.parse(fechaDesde + " 00:00:00.000"),
                     format.parse(fechaHasta + " 23:59:59.000"),id);
                 return  pendientes;
+            } catch (Exception e) {
+                e.printStackTrace();
+                return null;
+        }
+    }
+    
+        public List<TramitesDespachoDetalle> findAllTramitesDetallePendientesFinalizadosByDepartamento(String fechaDesde, String fechaHasta,int id) {
+        try {
+            List<TramitesDespachoDetalle> pendientesFinalizados = repository.getTramitesDetallePendientesFinalizadosByDepartamento(format.parse(fechaDesde + " 00:00:00.000"),
+                    format.parse(fechaHasta + " 23:59:59.000"),id);
+                return  pendientesFinalizados;
             } catch (Exception e) {
                 e.printStackTrace();
                 return null;

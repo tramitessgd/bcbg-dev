@@ -32,6 +32,12 @@ public interface TramitesDespachoRepository extends JpaRepository<TramitesDespac
     List<TramitesDespacho> getTramitesPendientesByDepartamento(@Param("fechaDesde") Date fechaDesde
             , @Param("fechaHasta") Date fechaHasta, int id);
     
+        @Query(value = "select * from dbo.tramite_despacho ta where " +
+      "CONVERT(date,ta.START_TIME_) between :fechaDesde AND :fechaHasta "+
+      " and (ta.terminado=0 or ta.terminado=1) and ta.departamento_id=:id", nativeQuery = true)
+    List<TramitesDespacho> getTramitesPendientesFinalizadosByDepartamento(@Param("fechaDesde") Date fechaDesde
+            , @Param("fechaHasta") Date fechaHasta, int id);
+    
     @Query(value = "select * from dbo.tramite_despacho ta where " +
       " ta.START_TIME_ between :fechaDesde AND :fechaHasta "+
       " and ta.terminado=1", nativeQuery = true)
@@ -42,6 +48,12 @@ public interface TramitesDespachoRepository extends JpaRepository<TramitesDespac
       " ta.START_TIME_ between :fechaDesde AND :fechaHasta "+
       " and ta.terminado=0", nativeQuery = true)
     List<TramitesDespacho> getTramitesPendientes(@Param("fechaDesde") Date fechaDesde
+            , @Param("fechaHasta") Date fechaHasta);
+    
+        @Query(value = "select * from dbo.tramite_despacho ta where " +
+      " ta.START_TIME_ between :fechaDesde AND :fechaHasta "+
+      " and (ta.terminado=0 or ta.terminado=1) ", nativeQuery = true)
+    List<TramitesDespacho> getTramitesPendientesFinalizados(@Param("fechaDesde") Date fechaDesde
             , @Param("fechaHasta") Date fechaHasta);
     
     @Query("SELECT new org.bcbg.ws.entities.origami.TramitesDespacho(th.id,th.codigo,th.descripcion,th.dias,"+
