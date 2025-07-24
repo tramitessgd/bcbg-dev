@@ -14,13 +14,13 @@
         <bean id="dataSource" class="com.mchange.v2.c3p0.ComboPooledDataSource" >
             <property name="driverClass" value="com.microsoft.sqlserver.jdbc.SQLServerDriver" />  
              
-            <property name="jdbcUrl" value="jdbc:sqlserver://192.168.4.32:1433;databaseName=db_activiti"/>
+            <!--<property name="jdbcUrl" value="jdbc:sqlserver://192.168.4.47:1433;databaseName=db_activiti"/>
             <property name="user" value="sa" /> 
-            <property name="password" value="bcbg@2007"/>
+            <property name="password" value="bcbg@2007"/>-->
             
-             <!--<property name="jdbcUrl" value="jdbc:sqlserver://192.168.4.32:1433;databaseName=activiti"/>
+             <property name="jdbcUrl" value="jdbc:sqlserver://192.168.4.32:1433;databaseName=db_activiti"/>
              <property name="user" value="sgd" /> 
-             <property name="password" value="u$erSGD2022"/>-->            
+             <property name="password" value="u$erSGD2022"/>           
          
             <property name="minPoolSize" value="1" />
             <property name="maxPoolSize" value="5" />

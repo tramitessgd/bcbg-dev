@@ -65,6 +65,7 @@ import org.primefaces.event.SelectEvent;
 import org.primefaces.event.UnselectEvent;
 import org.primefaces.model.file.UploadedFile;
 import java.util.stream.Collectors;
+import org.apache.commons.fileupload.RequestContext;
 import org.primefaces.PrimeFaces;
 
 
@@ -103,7 +104,7 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
     private String observacion, asunto;
     private String identificacion;
     private Boolean pasoUno, pasoDos, validarTipoServicio, categoriaTramite, tramiteInterno, eleccionUsuarios,
-            existeResponsable;
+            existeResponsable,disabledBtn;
     private String activarPaso;
     private SolicitudDepartamento solicitudDepartamentoDB;
     private List<Dominio> dominios;
@@ -120,6 +121,7 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
     private List<File> listFile;
     private List<SolicitudDocumentos> documentos, documentosNuevos;
     private ArchivoDocs docs;
+     
     
      @PostConstruct
     public void init() {
@@ -133,6 +135,7 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
         initListTramite();
         this.loadDominios();
         initServicios();
+        this.setDisabledBtn((Boolean) false);       
     }
 
     public void loadData() {
@@ -148,6 +151,7 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
         activarPaso = "0";
         pasoUno = Boolean.TRUE;
         pasoDos = Boolean.FALSE;
+        disabledBtn = Boolean.FALSE;
         validarTipoServicio = Boolean.TRUE;
         solicitante = new Persona();
         notificar = true;
@@ -183,15 +187,17 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
 
     public void mostrarPasoDos() {
         try {
-            loadIndices();
+            loadIndices();            
             System.out.println("usuariosSelect:"+usuariosSelect.size());
             if (validarPasoUno()) {
                 activarPaso = "1";
                 pasoUno = Boolean.FALSE;
                 pasoDos = Boolean.TRUE;
+                PrimeFaces.current().executeScript("disableButton();");
                 JsfUti.update("formMain");
                 JsfUti.update("dtUsuariosSelect");
             }
+             
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -359,15 +365,18 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
     }
 
     public void iniciarTramiteActiviti() {
-        agregarDocumentoAdjunto(false, "");
-        generarNumTramite();
-        SolicitudServicios sol_serv = new SolicitudServicios();
         try {
+            String usuariosAsignados = appServices.getCandidateUsuarioResponsable(usuariosSelect);
+            solicitudServicios = this.crearSolicitudServicio(usuariosAsignados);
+            
+            //agregarDocumentoAdjunto(false, "");
+            generarNumTramite();
+            SolicitudServicios sol_serv = new SolicitudServicios();
             String usuarioJefe = appServices
                     .getCandidateUserByList(appServices.getUserXDeptsXrevisores(departamento.getIdBcbg()));
             if (usuarioJefe != null && !usuarioJefe.isEmpty()) {
                 if (validacionesTramite()) {
-                    String usuariosAsignados = appServices.getCandidateUsuarioResponsable(usuariosSelect);
+                    //String usuariosAsignados = appServices.getCandidateUsuarioResponsable(usuariosSelect);
                     HashMap<String, Object> pars = this.getParamTramite(usuariosAsignados, usuarioJefe,"/procesos/gestionDespacho/atenderSolicitudTramite.xhtml");
                     ProcessInstance p = this.startProcessByDefinitionKey(tipoTramite.getActivitykey(), pars);                          
                     if (p != null) {
@@ -376,11 +385,13 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
                         historicoTramites.setTipoTramite(tipoTramite);
                         historicoTramites.setSolicitante(solicitante);
                         historicoTramites.setNombreSolicitante(solicitante.getNombreCompleto());
+                        historicoTramites.setCorreoNotificacion(solicitudServicios.getCorreoNotificacion());
+                        solicitudServicios.setTramite(historicoTramites);
                         // usuario_ingreso
                         SolicitudDepartamento solicitudDepartamento = new SolicitudDepartamento();
                         solicitudDepartamento.setEstado(Boolean.TRUE);
                         solicitudDepartamento.setDepartamento(departamento);
-                        solicitudDepartamento.setSolicitud(this.crearSolicitudServicio(usuariosAsignados));
+                        solicitudDepartamento.setSolicitud(solicitudServicios);
                         sol_serv = solicitudDepartamento.getSolicitud();
                         solicitudDepartamento.setResponsables(usuariosAsignados);
                         solicitudDepartamento.setFecha(new Date());
@@ -389,7 +400,7 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
                         solicitudDepartamento = appServices.guardarSolicitudDepartamento(solicitudDepartamento);
                         observacion = "";
                         asunto = "";
-                        
+                        agregarDocumentoAdjunto(false, "", solicitudDepartamento );
                         if (solicitudDepartamento != null && solicitudDepartamento.getId() != null) {
                             /*agregarDocumentoAdjunto(false, "");
                             generarNumTramite();
@@ -468,14 +479,14 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
         solicitudServicio.setStatus("A");
         solicitudServicio.setPrioridad(50);
         solicitudServicio.setCorreoNotificacion(solicitante.getCorreo());
-        historicoTramites.setCorreoNotificacion(solicitudServicio.getCorreoNotificacion());
+        //historicoTramites.setCorreoNotificacion(solicitudServicio.getCorreoNotificacion());
         solicitudServicio.setDepartamento(departamento);
         if (proceso != null) {
             solicitudServicio.setTipoProceso(proceso);
         }
         solicitudServicio.setTipoTramite(tipoTramite);
         solicitudServicio.setRepresentante(solicitante.getNombreCompleto());
-        solicitudServicio.setTramite(historicoTramites);
+        //solicitudServicio.setTramite(historicoTramites);
         solicitudServicio.setEnteSolicitante(solicitante);
         solicitudServicio.setDocumentos(initDocumentos());
         solicitudServicio.setUsuarioIngreso(appServices.getUsuario(new User(session.getUserId())));
@@ -824,7 +835,7 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
         }
     }
     
-    public void agregarDocumentoAdjunto(Boolean tieneFirma, String archivo) {
+    public void agregarDocumentoAdjunto(Boolean tieneFirma, String archivo,SolicitudDepartamento solicitudDepartamento ) {
         try {
             if (file != null && getUploadedFile() != null && documento != null) {
 //            SolicitudDocumentos documento = new SolicitudDocumentos();
@@ -837,7 +848,7 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
                 documento.setTieneFirmaElectronica(tieneFirma);
                 documento.setRutaArchivo(!archivo.isEmpty() ? archivo : file.getAbsolutePath());
                 documento.setUsuario(session.getName_user());
-                documento.setSolicitud(new SolicitudServicios(solicitudServicios.getId()));
+                documento.setSolicitud(new SolicitudServicios(solicitudDepartamento.getSolicitud().getId()));
                 documento.setEsfinal(true);
                 documento.setRequisito(requisitosModelList.get(0).getServiciosRequisitos());
                 documentosNuevos.add(documento);
@@ -918,7 +929,8 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
     public void GuardarDocs() throws IOException {
         if (Utils.isNotEmpty(documentosNuevos)) {
            try{
-            appServices.actualizarSolicitudDocumentos(documentosNuevos);        
+            appServices.actualizarSolicitudDocumentos(documentosNuevos);  
+            PrimeFaces.current().executeScript("enableButton();"); 
             }catch(Exception e){
                 System.out.print("GuardarDoscSinReasignar-"+e.getMessage());
             }
@@ -1823,5 +1835,19 @@ public class IniciarTramiteDespachoMB extends BpmManageBeanBaseRoot implements S
      */
     public void setLoadFile(UploadedFile loadFile) {
         this.loadFile = loadFile;
+    }
+
+    /**
+     * @return the disabledBtn
+     */
+    public Boolean getDisabledBtn() {
+        return disabledBtn;
+    }
+
+    /**
+     * @param disabledBtn the disabledBtn to set
+     */
+    public void setDisabledBtn(Boolean disabledBtn) {
+        this.disabledBtn = disabledBtn;
     }
 }

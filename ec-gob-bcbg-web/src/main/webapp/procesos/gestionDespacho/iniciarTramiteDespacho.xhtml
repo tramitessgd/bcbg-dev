@@ -172,7 +172,21 @@
                 </center>
             </h:form>
         </p:dialog> 
-   
+  <script type="text/javascript">
+    function disableButton() {
+        var widget = PF('saveBtn');
+        if(widget) {
+            widget.disable();
+        }
+    }
+    function enableButton() {
+        var widget = PF('saveBtn');
+        if(widget) {
+            widget.enable();
+        }
+    }
+    </script>   
     </ui:define>
 </ui:composition>
+
 

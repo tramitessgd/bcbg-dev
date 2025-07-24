@@ -53,9 +53,9 @@
                                  styleClass="p-mr-2 p-mb-2" />
             </td> 
             <td class="d3">
-                <p:commandButton value="Iniciar Trámite" icon="fa fa-play-circle"  
+                <p:commandButton value="Iniciar Trámite" icon="fa fa-play-circle"  disabled="#{iniciarTramiteDespachoMB.disabledBtn}"
                                  actionListener="#{iniciarTramiteDespachoMB.iniciarTramiteActiviti()}" 
-                                 process="@form"
+                                 process="@form"  widgetVar="saveBtn" id="btnSave"
                                  style="width: auto; margin-top: 10px" styleClass="p-mr-2"/>
 
             </td>
